@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.tapinak",
+    "appName":  "Taş Tapınağı",
+    "webDir":  "www",
+    "backgroundColor":  "#0c1a1f",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0c1a1f"
+            }
+}

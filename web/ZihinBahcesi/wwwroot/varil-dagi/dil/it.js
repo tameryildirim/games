@@ -1,0 +1,46 @@
+"use strict";
+DIL.it = {
+  ad: "Monte Botte", alt: "Sali in cima e salva il gatto!",
+  oyna: "GIOCA", seviyeler: "SCHERMATE", ayarlar: "IMPOSTAZIONI", seviye: "Schermata {n}", dunyaNo: "Mondo {w}", anaSayfa: "Home",
+  ses: "Suoni", muzik: "Musica", dil: "Lingua", acik: "Sì", kapali: "No", geri: "Indietro",
+  devam: "Riprendi", yenidenBasla: "Ricomincia", menu: "Menu", duraklat: "Pausa",
+  sonraki: "Schermata successiva", tekrar: "Riprova", kazandin: "Schermata superata!", kaybettin: "Peccato!",
+  skor: "PUNTI", rekor: "RECORD", bonus: "BONUS", toplam: "Totale", sure: "Bonus tempo",
+  zipla: "SALTA", ipucu1: "◀ ▶ cammina · SALTA sopra le botti", ipucu2: "Prendi il martello: spacca botti e fiamme!", ipucu3: "I nastri trasportatori ti trascinano",
+  ipucuMerdiven: "Tieni premuto ▲ ai piedi di una scala",
+  kontrol: "Frecce / WASD: muovi · Spazio: salta · P: pausa",
+  bitti: "Hai superato tutte le 100 schermate. Leggenda!", kilitli: "Bloccato",
+  nasil: "Come si gioca", demo: "Guarda una demo", atla: "Salta", tekrarIzle: "Guarda ancora", ileri: "Avanti", kapat: "Chiudi",
+  izle: "Guarda", simdiDegil: "Non ora", ilkBaslik: "Prima volta?", ilkMetin: "Vuoi guardare una breve demo per vedere come si gioca?",
+  misafirKip: "Schermata di un amico: i tuoi progressi non cambiano", gunlukKip: "Schermata del giorno", demoBitti: "Demo finita. Tocca a te!", hasarsiz: "Senza colpi",
+  dunya: ["Cantiere", "Piani in fiamme", "Fabbrica dei nastri", "I vuoti", "Botti rimbalzanti", "Due lanciatori", "Labirinto di scale", "Cornicioni stretti", "Travi di ghiaccio", "La vetta"],
+  dunyaIpucu: ["Salta le botti, sali le scale.", "Le fiamme ti inseguono sulle scale.", "I nastri trasportatori ti trascinano.", "Salta i vuoti nei piani.", "Le botti rimbalzano, alcune sono veloci!", "Un secondo lanciatore nel mezzo!", "Quasi tutte le scale sono rotte. Trova quella giusta.", "Cornicioni stretti, molti vuoti, fiamme.", "Ghiaccio: niente freni!", "Tutto insieme. La vetta ti aspetta!"],
+  yardim: [
+    ["Obiettivo", "Sali in cima e salva il gatto! L'orso lassù ti rotola addosso botti senza sosta."],
+    ["Comandi", "Touch: ◀ ▶ cammina, ▲ ▼ sali, SALTA salta. Tastiera: frecce o WASD, Spazio salta, P mette in pausa."],
+    ["Salta le botti", "Quando una botte si avvicina, SALTA proprio sopra. Ogni botte superata vale 100 punti. Troppo presto o troppo tardi e ti colpisce."],
+    ["Scale", "Tieni premuto ▲ ai piedi di una scala per salire. Alcune scale sono rotte e non si possono salire: trova quella giusta."],
+    ["Il martello", "Con il martello per 8 secondi spacchi botti e fiamme (300 punti). Con il martello non puoi salire le scale."],
+    ["Fiamme", "Le fiamme vagano sui piani e ti inseguono sulle scale. Saltale oppure spaccale con il martello."],
+    ["Pavimenti", "Un nastro trasportatore ti trascina nella sua direzione. Il ghiaccio è scivoloso: fermarsi e girare richiede tempo."],
+    ["Nuovi pericoli", "Salta i vuoti. Attento alle botti rimbalzanti e al secondo lanciatore: osserva prima i loro movimenti."],
+    ["Stelle ed errori", "Per 3 stelle non perdere nessun cuore e conserva più di metà del bonus tempo. Errori comuni: farsi prendere da una botte sulla scala e cadere da troppo in alto."]
+  ],
+  demoYazi: ["Obiettivo: arrivare in cima e salvare il gatto!", "Cammina con il pulsante ▶.", "Arriva una botte! SALTA sopra.", "Tieni premuto ▲ ai piedi della scala.", "Hai il martello: spacca le botti!", "Hai raggiunto il gatto! Veloce e senza colpi: 3 stelle."],
+  rAs: "Salta {n} botti", rKir: "Spacca {n} botti o fiamme con il martello", rKusur: "Supera {n} schermate senza essere colpito", rZirve: "Supera la schermata 100 e salva il gatto",
+  setAd: ["Collezione di botti", "Attrezzi da cantiere", "Amici della vetta"],
+  oge: ["Botte di quercia", "Botte di ferro", "Botte d'oro", "Botte gelata", "Botte infuocata", "Botte rosa", "Martello", "Elmetto", "Scala", "Trapano", "Gru", "Cazzuola", "Gatto", "Cucciolo d'orso", "Uccellino", "Stella", "Nuvola", "Montagna"],
+  yuva: ["Copricapo", "Occhiali", "Sciarpa"],
+  sus: ["Corona", "Cilindro", "Elmetto rosso", "Occhiali da sole", "Occhiali protettivi", "Sciarpa rossa", "Sciarpa blu", "Sciarpa verde"],
+  refleks: "Riflessi", maskotAd: "Elmo",
+  kart: [
+    ["Gravità", "Quando salti sali, poi la gravità ti tira di nuovo giù.", "Una palla lanciata in alto ricade per lo stesso motivo.", "Cosa ti tira giù dopo un salto?", ["La gravità", "Il vento", "La musica"]],
+    ["Rotolare", "Le cose rotonde rotolano da sole su una discesa, e più è ripida, più vanno veloci.", "Per questo ruote e palloni scendono facilmente da una salita.", "Perché una botte rotola su un pendio?", ["Pendenza e gravità", "Perché è marrone", "Per la musica"]],
+    ["Sicurezza sulla scala", "Sali lentamente e con regolarità, tenendoti saldo con mani e piedi.", "Su una scala vera, tre punti d'appoggio evitano le cadute.", "Qual è il modo più sicuro per salire?", ["Piano e ben saldo", "Correndo", "Su un piede solo"]],
+    ["Protezioni", "In cantiere si protegge la testa con l'elmetto. L'attrezzatura giusta evita gli incidenti.", "In bicicletta il casco funziona allo stesso modo.", "Cosa si mette in testa in cantiere?", ["Un elmetto", "Un fiocco", "Un asciugamano"]],
+    ["Sicurezza antincendio", "In caso di incendio, resta calmo, allontanati e chiedi aiuto a un adulto o ai soccorsi.", "Chiama il numero di emergenza locale. Non giocare mai col fuoco.", "Che fai se c'è un incendio?", ["Calmo, allontanarsi, chiedere aiuto", "Avvicinarsi al fuoco", "Nascondersi"]],
+    ["Nastro trasportatore", "Un nastro porta ciò che c'è sopra nella sua direzione. Se cammini con lui acceleri, contro rallenti.", "Le valigie viaggiano così in aeroporto.", "Cosa succede se il nastro va nella tua direzione?", ["Vai più veloce", "Rallenti", "Niente"]],
+    ["Attrito", "Sul ghiaccio l'attrito è minimo: i piedi non fanno presa e fermarsi è difficile.", "Per questo d'inverno si cammina piano sulle strade ghiacciate.", "Perché si scivola sul ghiaccio?", ["Pochissimo attrito", "Il ghiaccio è caldo", "La gravità sparisce"]],
+    ["Stimare la distanza", "Prima di saltare guarda quanto è largo il vuoto. Saltare troppo presto o tardi ti fa cadere.", "Anche prima di attraversare un ruscello o una pozzanghera stimiamo la distanza.", "Cosa fare prima di saltare?", ["Guardare bene la distanza", "Chiudere gli occhi", "Non guardare mai"]]
+  ]
+};

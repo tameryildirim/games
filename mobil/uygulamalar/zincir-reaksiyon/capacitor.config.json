@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.zincirreaksiyon",
+    "appName":  "Zincir Reaksiyon",
+    "webDir":  "www",
+    "backgroundColor":  "#140f1c",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#140f1c"
+            }
+}

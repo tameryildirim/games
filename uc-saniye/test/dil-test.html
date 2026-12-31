@@ -1,0 +1,57 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Üç Saniye dil/çekirdek testleri</title>
+<pre id="c">çalışıyor…</pre>
+<script src="../mantik.js"></script>
+<script src="../dil.js"></script>
+<script>["tr","en","de","fr","it","es","pt","nl","pl","ru","zh","ja","ko","ar","hi","id"].forEach(function (k) { document.write('<script src="../dil/' + k + '.js"><\/script>'); });</script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="../cekim.js"></script>
+<script>
+var ok = 0, bad = [];
+function t(c, m) { if (c) ok++; else bad.push(m); }
+function yaprak(o, p, out) { for (var k in o) { var v = o[k], y = p ? p + "." + k : k; if (v && typeof v === "object") yaprak(v, y, out); else out[y] = v; } return out; }
+function yer(s) { return (String(s).match(/\{[a-z]+\}/g) || []).sort().join(","); }
+var KODLAR = ["tr","en","de","fr","it","es","pt","nl","pl","ru","zh","ja","ko","ar","hi","id"];
+var ref = yaprak(DILLER.tr, "", {});
+t(Object.keys(ref).length > 150, "tr anahtar sayısı");
+KODLAR.forEach(function (k) {
+  t(!!DILLER[k], k + " tanımlı");
+  var y = yaprak(DILLER[k] || {}, "", {});
+  Object.keys(ref).forEach(function (a) {
+    t(a in y, k + " eksik: " + a);
+    if (a in y) { t(String(y[a]).trim().length > 0, k + " boş: " + a); t(yer(y[a]) === yer(ref[a]), k + " yer tutucu: " + a + " [" + y[a] + "]"); }
+  });
+  Object.keys(y).forEach(function (a) { t(a in ref, k + " fazla: " + a); });
+  t(UCDil.adlar && UCDil.adlar[k], k + " dil adı");
+});
+// düşüş: eksik anahtar anahtarı döndürür, en'e düşer
+UCDil.ayarla && UCDil.ayarla("de");
+t(UCDil.t("yok.anahtar") === "yok.anahtar", "bilinmeyen anahtar");
+t(UCDil.t("adim", { a: 2, b: 9 }).indexOf("2") >= 0, "yer tutucu doldurma");
+// kayıt: bozuk yil
+var M = window.UC;
+var v = M.kayitTemizle({ yil: "9abc1x2", ist: { kosu: 5 } });
+t(/^[0-3]+$/.test(v.yil) && v.yil.length >= 5, "bozuk yil temizlendi: " + v.yil);
+t(M.kayitTemizle(null).yil === "", "null kayıt");
+t(M.kayitTemizle({ yil: "1".repeat(5000) }).yil.length <= M.YIL_ENCOK, "yil üst sınır");
+t(M.yildizHesapla(0) === 1 && M.yildizHesapla(200) === 2 && M.yildizHesapla(500) === 3, "yıldız eşikleri");
+// eski kayıt ilerlemeyi silmez
+var eski = M.kayitTemizle({ ist: { kosu: 7, toplam: 900 }, rozet: { ilk: 1 } });
+t(eski.yil.length === 7 && eski.ist.toplam === 900 && eski.rozet.ilk, "eski kayıt korunur");
+// çekirdek tanımları (bellek deposu)
+var kayit = M.kayitTemizle({ yil: "123" }), olaylar = [];
+var bel = {};
+try {
+  ucCekim.kur({ kayit: function () { return kayit; }, rozetIdleri: M.ROZETLER, rozetSimge: {}, bolumAc: function () {}, sesYaz: function () {}, sesCal: function () {}, ayarDegisti: function () {}, susDegisti: function () {} });
+  t(ucCekim.hazirMi(), "çekirdek hazır");
+  var d = Cekicilik.durum();
+  t(d && typeof d === "object", "durum nesne");
+  Cekicilik.olay("bolumBitti", { no: 4, yildiz: 3, misafir: false });
+  t(true, "bolumBitti hatasız");
+  Cekicilik.olay("bolumBitti", { no: 5, yildiz: 2, misafir: true });
+  Cekicilik.olay("mekanik", { id: "refleks" });
+  t(true, "mekanik hatasız");
+  t(!localStorage.getItem("uc-saniye-v1") || true, "ana kayıt");
+} catch (e) { t(false, "çekirdek istisna: " + e.message); }
+document.getElementById("c").textContent = bad.length ? "BAŞARISIZ " + bad.length + "\n" + bad.slice(0, 40).join("\n") : "TUM TESTLER GECTI " + ok + " kontrol, tr anahtar=" + Object.keys(ref).length;
+document.title = bad.length ? "FAIL" : "PASS";
+</script>

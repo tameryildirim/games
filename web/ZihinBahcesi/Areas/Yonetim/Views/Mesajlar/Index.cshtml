@@ -1,0 +1,13 @@
+@model List<Mesaj>
+@{ ViewData["Baslik"] = "Mesajlar"; bool ok = ViewBag.Okunmamis; }
+<div class="aralik"><a class="@(!ok ? "sec" : "")" href="/yonetim/mesajlar">Tümü</a><a class="@(ok ? "sec" : "")" href="/yonetim/mesajlar?okunmamis=true">Okunmamış</a></div>
+<div class="tablo-y"><table>
+  <thead><tr><th></th><th>Tarih</th><th>Gönderen</th><th>Rol</th><th>Mesaj</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var m in Model)
+  {
+      <tr class="@(m.Okundu ? "" : "okunmamis")"><td>@(m.Okundu ? "" : "●")</td><td>@m.Tarih.Tarihle()</td><td>@m.Ad<div class="soluk">@m.Eposta</div></td><td>@m.Rol</td>
+          <td class="kisa">@(m.Metin.Length > 90 ? m.Metin[..90] + "…" : m.Metin)</td><td><a class="dugme kucuk ikincil" href="/yonetim/mesajlar/@m.Id">Aç</a></td></tr>
+  }
+  @if (!Model.Any()) { <tr><td colspan="6" class="bos">Mesaj yok.</td></tr> }
+  </tbody></table></div>

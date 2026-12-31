@@ -1,0 +1,13 @@
+{
+  "name": "Varil Dağı",
+  "short_name": "Varil Dağı",
+  "description": "Pixel arcade tırmanış: fıçıları aş, merdivenleri çık, kediyi kurtar.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0820",
+  "theme_color": "#0b0820",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.tamyari",
+    "appName":  "Tam Yarı",
+    "webDir":  "www",
+    "backgroundColor":  "#2a0a0a",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#2a0a0a"
+            }
+}

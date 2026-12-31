@@ -1,0 +1,16 @@
+{
+  "name": "Fener Adası",
+  "short_name": "Fener Adası",
+  "description": "Aynaları çevir, fenerin ışığıyla gemileri limana getir, adanı büyüt.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1828",
+  "theme_color": "#0f2238",
+  "icons": [
+    { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

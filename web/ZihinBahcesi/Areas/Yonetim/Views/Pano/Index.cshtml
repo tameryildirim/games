@@ -1,0 +1,51 @@
+@model PanoModel
+@{
+    ViewData["Baslik"] = "Panel";
+    var en = Math.Max(1, Model.Seri.Max(s => s.Goruntuleme));}
+<div class="aralik">
+  @foreach (var g in new[] { 7, 30, 90 }) { <a class="@(Model.Gun == g ? "sec" : "")" href="/yonetim?gun=@g">Son @g gün</a> }
+</div>
+<div class="kutular">
+  <div class="kutu"><span>Sayfa görüntüleme</span><b>@Model.Goruntuleme.ToString("N0")</b><small>@Model.BotGoruntuleme bot hariç tutuldu</small></div>
+  <div class="kutu"><span>Tekil ziyaretçi</span><b>@Model.TekilZiyaretci.ToString("N0")</b><small>çerez izni verenler</small></div>
+  <div class="kutu"><span>Yeni ziyaretçi</span><b>@Model.YeniZiyaretci.ToString("N0")</b><small>toplam @Model.ToplamZiyaretci.ToString("N0")</small></div>
+  <div class="kutu"><span>Anonim görüntüleme</span><b>@Model.AnonimGoruntuleme.ToString("N0")</b><small>izin vermeyenler</small></div>
+  <div class="kutu"><span>Oyun tıklaması</span><b>@Model.OyunTiklama.ToString("N0")</b><small>“Oyna” düğmesi</small></div>
+  <a class="kutu" href="/yonetim/mesajlar?okunmamis=true"><span>Okunmamış mesaj</span><b>@Model.OkunmamisMesaj</b><small>iletişim formu</small></a>
+</div>
+
+<section class="kart-y">
+  <h2>Günlük trafik</h2>
+  <div class="grafik" role="img" aria-label="Günlük sayfa görüntüleme grafiği">
+    @foreach (var s in Model.Seri)
+    {
+        <div class="sutun" title="@s.Etiket: @s.Goruntuleme görüntüleme, @s.Tekil tekil"><i style="height:@(Math.Max(2, 100 * s.Goruntuleme / en))%"></i><span>@(Model.Gun <= 30 || Model.Seri.IndexOf(s) % 7 == 0 ? s.Etiket : "")</span></div>
+    }
+  </div>
+</section>
+
+<div class="ikili">
+  <section class="kart-y"><h2>En çok gezilen sayfalar</h2><partial name="_Liste" model="(Model.Sayfalar, false)" /></section>
+  <section class="kart-y"><h2>Trafik kaynakları</h2><partial name="_Liste" model="(Model.Kaynaklar, false)" /></section>
+  <section class="kart-y"><h2>Oyun tıklamaları</h2><partial name="_Liste" model="(Model.Oyunlar, false)" /></section>
+  <section class="kart-y"><h2>Kampanyalar (UTM)</h2><partial name="_Liste" model="(Model.Kampanyalar, false)" /></section>
+  <section class="kart-y"><h2>Cihazlar</h2><partial name="_Liste" model="(Model.Cihazlar, true)" /></section>
+  <section class="kart-y"><h2>Tarayıcılar</h2><partial name="_Liste" model="(Model.Tarayicilar, true)" /></section>
+  <section class="kart-y"><h2>Diller</h2><partial name="_Liste" model="(Model.Diller, true)" /></section>
+</div>
+
+<section class="kart-y">
+  <h2>Son hareketler</h2>
+  <div class="tablo-y"><table>
+    <thead><tr><th>Zaman</th><th>Sayfa</th><th>Ziyaretçi</th><th>Cihaz</th><th>Kaynak</th></tr></thead>
+    <tbody>
+    @foreach (var g in Model.Son)
+    {
+        <tr><td title="@g.Tarih.Tarihle()">@g.Tarih.Goreli()</td><td>@g.Yol</td>
+            <td>@if (g.ZiyaretciId != null) { <a href="/yonetim/ziyaretciler/@g.ZiyaretciId">#@g.ZiyaretciId · @g.Ip</a> } else { <span class="soluk">anonim · @g.Ip</span> }</td>
+            <td>@g.Cihaz · @g.Tarayici</td><td>@Yardimci.Host(g.Referrer)</td></tr>
+    }
+    @if (!Model.Son.Any()) { <tr><td colspan="5" class="bos">Henüz hareket yok.</td></tr> }
+    </tbody></table></div>
+</section>
+

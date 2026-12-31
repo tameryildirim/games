@@ -1,0 +1,10 @@
+{
+  "name": "Gece Treni",
+  "short_name": "Gece Treni",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120e1c",
+  "theme_color": "#120e1c",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

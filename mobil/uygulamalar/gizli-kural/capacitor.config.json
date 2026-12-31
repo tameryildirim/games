@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.gizlikural",
+    "appName":  "Gizli Kural",
+    "webDir":  "www",
+    "backgroundColor":  "#09121f",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#09121f"
+            }
+}

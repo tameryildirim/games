@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çekicilik çekirdeği · testler ve gösterim</title>
+<link rel="stylesheet" href="../cekicilik.css">
+<style>
+  /* Örnek oyun teması: oyunlar yalnız bu --ck-* değişkenlerini kendi style.css'inde verir */
+  :root {
+    color-scheme: light;
+    --oyun-zemin: linear-gradient(180deg, #ffe9c9 0%, #ffd3e0 100%);
+    --oyun-yazi: #3b2a4d;
+    --ck-yuzey: #fffaf3; --ck-yuzey2: #f6ecdf; --ck-yazi: #2f2541; --ck-soluk: #6a5f7e;
+    --ck-vurgu: #ffb347; --ck-vurgu-yazi: #3a1f08; --ck-vurgu2: #6c4cf0; --ck-cizgi: rgba(47, 37, 65, .16);
+    --ck-iyi: #23955a; --ck-uyari: #c9402a; --ck-yildiz: #f2a900; --ck-perde: rgba(40, 22, 50, .5);
+    --ck-maskot: #8fd0ff; --ck-giris-zemin: rgba(255, 255, 255, .7); --ck-giris-cizgi: rgba(59, 42, 77, .18);
+  }
+  html.tema-koyu {
+    color-scheme: dark;
+    --oyun-zemin: radial-gradient(circle at 30% 10%, #2d3561 0%, #141729 70%);
+    --oyun-yazi: #efeaff;
+    --ck-yuzey: #232842; --ck-yuzey2: #2f3556; --ck-yazi: #f4f1ff; --ck-soluk: #b9b5d6;
+    --ck-vurgu: #ffc15e; --ck-vurgu-yazi: #2a1a05; --ck-vurgu2: #a594ff; --ck-cizgi: rgba(255, 255, 255, .17);
+    --ck-iyi: #3cbf7a; --ck-uyari: #ff8c78; --ck-yildiz: #ffcf4a; --ck-perde: rgba(5, 6, 16, .62);
+    --ck-golge: 0 18px 50px rgba(0, 0, 0, .55); --ck-maskot: #7cc6ff;
+    --ck-giris-zemin: rgba(255, 255, 255, .1); --ck-giris-cizgi: rgba(255, 255, 255, .22);
+  }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; background: var(--oyun-zemin); color: var(--oyun-yazi);
+    font-family: "Trebuchet MS", "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", Tahoma, sans-serif; }
+  .oyun-ust { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .oyun-ad { font-weight: 800; font-size: 20px; margin-inline-end: auto; }
+  .oyun-dugmeler { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tahta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 14px auto; padding: 0 16px; }
+  .tahta i { aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .08); }
+  html.tema-koyu .tahta i { background: rgba(255, 255, 255, .09); }
+  .tahta i:nth-child(3n) { background: #ffcf7a; } .tahta i:nth-child(7n) { background: #9fd9ff; }
+  #sonuc { max-width: 760px; margin: 0 auto 30px; padding: 0 16px; font: 13px/1.45 Consolas, ui-monospace, monospace; }
+  #sonuc h2 { font: 800 18px/1.3 inherit; margin: 6px 0; }
+  #sonuc .kaldi { color: #c00; font-weight: 700; }
+  #sonuc details { margin-top: 6px; }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <span class="oyun-ad">🦉 <span id="oyunAd">Örnek Oyun</span></span>
+  <nav class="oyun-dugmeler" id="dugmeler" aria-label="Menü"></nav>
+</header>
+<main>
+  <div class="tahta" id="tahta" aria-hidden="true"></div>
+  <section id="sonuc" aria-live="polite"><h2>Testler çalışıyor…</h2></section>
+</main>
+<script src="../cekicilik.js"></script>
+<script src="testler.js"></script>
+</body>
+</html>

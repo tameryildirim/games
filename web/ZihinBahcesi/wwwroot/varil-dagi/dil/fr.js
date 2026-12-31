@@ -1,0 +1,46 @@
+"use strict";
+DIL.fr = {
+  ad: "Mont Tonneau", alt: "Grimpe au sommet et sauve le chat !",
+  oyna: "JOUER", seviyeler: "ÉCRANS", ayarlar: "RÉGLAGES", seviye: "Écran {n}", dunyaNo: "Monde {w}", anaSayfa: "Accueil",
+  ses: "Son", muzik: "Musique", dil: "Langue", acik: "Oui", kapali: "Non", geri: "Retour",
+  devam: "Reprendre", yenidenBasla: "Recommencer", menu: "Menu", duraklat: "Pause",
+  sonraki: "Écran suivant", tekrar: "Réessayer", kazandin: "Écran réussi !", kaybettin: "Raté !",
+  skor: "SCORE", rekor: "RECORD", bonus: "BONUS", toplam: "Total", sure: "Bonus de temps",
+  zipla: "SAUT", ipucu1: "◀ ▶ marcher · SAUT par-dessus les tonneaux", ipucu2: "Prends le marteau : brise tonneaux et flammes !", ipucu3: "Les tapis roulants t'entraînent",
+  ipucuMerdiven: "Maintiens ▲ au pied d'une échelle",
+  kontrol: "Flèches / WASD : bouger · Espace : sauter · P : pause",
+  bitti: "Tu as terminé les 100 écrans. Légendaire !", kilitli: "Verrouillé",
+  nasil: "Comment jouer", demo: "Voir une démo", atla: "Passer", tekrarIzle: "Revoir", ileri: "Suivant", kapat: "Fermer",
+  izle: "Regarder", simdiDegil: "Pas maintenant", ilkBaslik: "Première partie ?", ilkMetin: "Veux-tu voir une courte démo pour comprendre comment jouer ?",
+  misafirKip: "Écran d'un ami : ta progression n'est pas modifiée", gunlukKip: "Écran du jour", demoBitti: "Démo terminée. À toi de jouer !", hasarsiz: "Sans coup",
+  dunya: ["Chantier", "Étages en flammes", "Usine à tapis", "Les trous", "Tonneaux bondissants", "Deux lanceurs", "Labyrinthe d'échelles", "Corniches étroites", "Poutres glacées", "Le sommet"],
+  dunyaIpucu: ["Saute les tonneaux, monte les échelles.", "Les flammes te poursuivent dans les échelles.", "Les tapis roulants t'entraînent.", "Saute par-dessus les trous des étages.", "Les tonneaux rebondissent, certains sont rapides !", "Un deuxième lanceur au milieu !", "La plupart des échelles sont cassées. Trouve la bonne.", "Corniches étroites, beaucoup de trous, des flammes.", "Glace : pas de freins !", "Tout en même temps. Le sommet t'attend !"],
+  yardim: [
+    ["But", "Grimpe au sommet et sauve le chat ! L'ours tout en haut te lance sans cesse des tonneaux."],
+    ["Commandes", "Tactile : ◀ ▶ marcher, ▲ ▼ grimper, SAUT saute. Clavier : flèches ou WASD, Espace saute, P met en pause."],
+    ["Sauter les tonneaux", "Quand un tonneau approche, SAUTE juste au-dessus. Chaque tonneau franchi vaut 100 points. Trop tôt ou trop tard, et il te touche."],
+    ["Échelles", "Maintiens ▲ au pied d'une échelle pour grimper. Certaines échelles sont cassées et inutilisables : trouve la bonne."],
+    ["Le marteau", "Avec le marteau, tu brises tonneaux et flammes pendant 8 secondes (300 points). Impossible de monter à l'échelle avec."],
+    ["Flammes", "Les flammes se promènent sur les étages et te poursuivent dans les échelles. Saute par-dessus ou brise-les au marteau."],
+    ["Sols", "Un tapis roulant t'entraîne dans son sens. La glace glisse : s'arrêter et tourner prend du temps."],
+    ["Nouveaux dangers", "Saute par-dessus les trous. Méfie-toi des tonneaux bondissants et du deuxième lanceur : observe d'abord leurs mouvements."],
+    ["Étoiles et erreurs", "Pour 3 étoiles, ne perds aucun cœur et garde plus de la moitié du bonus de temps. Erreurs fréquentes : se faire prendre par un tonneau dans une échelle et tomber de trop haut."]
+  ],
+  demoYazi: ["But : monter et sauver le chat !", "Avance avec le bouton ▶.", "Un tonneau arrive ! SAUTE par-dessus.", "Maintiens ▲ au pied de l'échelle.", "Tu as le marteau : brise les tonneaux !", "Tu as atteint le chat ! Rapide et sans coup : 3 étoiles."],
+  rAs: "Saute {n} tonneaux", rKir: "Brise {n} tonneaux ou flammes au marteau", rKusur: "Réussis {n} écrans sans être touché", rZirve: "Réussis l'écran 100 et sauve le chat",
+  setAd: ["Collection de tonneaux", "Outils de chantier", "Amis du sommet"],
+  oge: ["Tonneau de chêne", "Tonneau de fer", "Tonneau d'or", "Tonneau glacé", "Tonneau en feu", "Tonneau rose", "Marteau", "Casque de chantier", "Échelle", "Perceuse", "Grue", "Truelle", "Chat", "Ourson", "Oiseau", "Étoile", "Nuage", "Montagne"],
+  yuva: ["Couvre-chef", "Lunettes", "Écharpe"],
+  sus: ["Couronne", "Haut-de-forme", "Casque rouge", "Lunettes de soleil", "Lunettes de protection", "Écharpe rouge", "Écharpe bleue", "Écharpe verte"],
+  refleks: "Réflexes", maskotAd: "Casquette",
+  kart: [
+    ["Gravité", "Quand tu sautes, tu montes, puis la gravité te ramène vers le bas.", "Une balle lancée en l'air retombe pour la même raison.", "Qu'est-ce qui te tire vers le bas après un saut ?", ["La gravité", "Le vent", "La musique"]],
+    ["Rouler", "Les objets ronds roulent tout seuls sur une pente, et plus elle est raide, plus ils vont vite.", "C'est pourquoi roues et balles descendent facilement une côte.", "Pourquoi un tonneau roule-t-il sur une pente ?", ["La pente et la gravité", "Parce qu'il est marron", "À cause de la musique"]],
+    ["Sécurité à l'échelle", "Monte lentement et régulièrement, en te tenant fermement des mains et des pieds.", "Sur une vraie échelle, trois points d'appui évitent la chute.", "Quelle est la façon la plus sûre de monter ?", ["Lentement, bien accroché", "En courant", "Sur un pied"]],
+    ["Équipement de protection", "Sur un chantier, on protège sa tête avec un casque. Le bon équipement évite les accidents.", "À vélo, le casque joue le même rôle.", "Que met-on sur la tête sur un chantier ?", ["Un casque", "Un nœud", "Une serviette"]],
+    ["Sécurité incendie", "En cas d'incendie, reste calme, éloigne-toi et demande de l'aide à un adulte ou aux secours.", "Appelle le numéro d'urgence local. Ne joue jamais avec le feu.", "Que faire s'il y a un incendie ?", ["Rester calme, s'éloigner, appeler à l'aide", "Aller vers le feu", "Se cacher"]],
+    ["Tapis roulant", "Un tapis emporte ce qu'il porte dans son sens. Marche avec lui et tu accélères, à contre-sens tu ralentis.", "Les valises voyagent ainsi à l'aéroport.", "Que se passe-t-il si le tapis va dans ton sens ?", ["Tu vas plus vite", "Tu ralentis", "Rien"]],
+    ["Frottement", "Sur la glace, le frottement est très faible : tes pieds n'adhèrent pas et s'arrêter est difficile.", "C'est pourquoi on marche doucement sur une route verglacée.", "Pourquoi glisse-t-on sur la glace ?", ["Très peu de frottement", "La glace est chaude", "La gravité disparaît"]],
+    ["Estimer la distance", "Avant de sauter, regarde la largeur du trou. Sauter trop tôt ou trop tard te fait tomber.", "On estime aussi la distance avant de traverser un ruisseau ou une flaque.", "Que faire avant de sauter ?", ["Bien regarder la distance", "Fermer les yeux", "Ne jamais regarder"]]
+  ]
+};

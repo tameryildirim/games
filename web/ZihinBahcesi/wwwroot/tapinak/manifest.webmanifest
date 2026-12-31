@@ -1,0 +1,13 @@
+{
+  "name": "Taş Tapınağı",
+  "short_name": "Taş Tapınağı",
+  "description": "Kristalleri topla, kapıya ulaş. Pixel platform bulmacası.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1a1f",
+  "theme_color": "#0c1a1f",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

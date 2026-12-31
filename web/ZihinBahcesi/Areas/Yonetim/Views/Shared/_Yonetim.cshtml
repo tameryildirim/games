@@ -1,0 +1,49 @@
+@inject ZihinBahcesi.Data.AppDb Db
+@{
+    var yol = Context.Request.Path.Value ?? "";
+    string Aktif(string p) => (p == "/yonetim" ? yol.TrimEnd('/') == "/yonetim" : yol.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "aktif" : "";
+    var okunmamis = Db.Mesajlar.Count(m => !m.Okundu);
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>@(ViewData["Baslik"] ?? "Yönetim") · Zihin Bahçesi Yönetim</title>
+<link rel="stylesheet" href="~/css/yonetim.css" asp-append-version="true">
+<script>try{if(localStorage.getItem("zb-ytema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+</head>
+<body>
+<div class="duzen">
+  <aside class="yan" id="yan">
+    <a class="marka" href="/yonetim"><span>🌱</span> Yönetim</a>
+    <nav>
+      <a class="@Aktif("/yonetim")" href="/yonetim">📊 Panel</a>
+      <a class="@Aktif("/yonetim/ziyaretciler")" href="/yonetim/ziyaretciler">👥 Ziyaretçiler</a>
+      <a class="@Aktif("/yonetim/oyunlar")" href="/yonetim/oyunlar">🎮 Oyunlar</a>
+      <a class="@Aktif("/yonetim/mesajlar")" href="/yonetim/mesajlar">✉️ Mesajlar @if (okunmamis > 0) { <b class="rozet">@okunmamis</b> }</a>
+      <a class="@Aktif("/yonetim/ayarlar")" href="/yonetim/ayarlar">⚙️ Ayarlar</a>
+    </nav>
+    <div class="yan-alt">
+      <a href="/" target="_blank" rel="noopener">↗ Siteyi aç</a>
+      <button type="button" id="ytema" class="bag">🌙 Tema</button>
+      <form method="post" action="/yonetim/cikis">@Html.AntiForgeryToken()<button class="bag" type="submit">⎋ Çıkış (@User.Identity?.Name)</button></form>
+    </div>
+  </aside>
+  <div class="ana">
+    <header class="ust-bar"><button class="menu-d" id="menuD" type="button" aria-label="Menü">☰</button><h1>@ViewData["Baslik"]</h1></header>
+    <div class="icerik">
+      @if (TempData["Bilgi"] is string b) { <div class="not iyi" role="status">@b</div> }
+      @if (TempData["Hata"] is string h) { <div class="not kotu" role="alert">@h</div> }
+      @RenderBody()
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById("menuD").onclick=function(){document.getElementById("yan").classList.toggle("acik")};
+  document.getElementById("ytema").onclick=function(){var k=document.documentElement,t=k.dataset.tema==="koyu"?"":"koyu";if(t)k.dataset.tema=t;else delete k.dataset.tema;try{localStorage.setItem("zb-ytema",t||"acik")}catch(e){}};
+  document.querySelectorAll("[data-onay]").forEach(function(f){f.addEventListener("submit",function(e){if(!confirm(f.dataset.onay))e.preventDefault()})});
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

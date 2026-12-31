@@ -1,0 +1,12 @@
+﻿{
+  "name": "Kör Tünel",
+  "short_name": "Kör Tünel",
+  "description": "Top tünelde kaybolur: zemin haritasını oku, hızı hesapla, görünmez çizgide tam zamanında dokun.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e293b",
+  "theme_color": "#1e293b",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

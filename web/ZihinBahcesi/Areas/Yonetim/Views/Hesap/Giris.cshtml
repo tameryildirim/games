@@ -1,0 +1,16 @@
+@model string?
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Yönetim girişi</title><link rel="stylesheet" href="~/css/yonetim.css" asp-append-version="true"></head>
+<body class="giris-sayfa">
+<form class="giris-kutu" method="post" action="/yonetim/giris">
+  @Html.AntiForgeryToken()
+  <div class="giris-logo">🌱</div>
+  <h1>Yönetim girişi</h1>
+  @if (ViewBag.Hata is string h) { <div class="not kotu" role="alert">@h</div> }
+  <input type="hidden" name="donus" value="@Model">
+  <label for="k">Kullanıcı adı</label><input id="k" name="kullanici" autocomplete="username" required autofocus>
+  <label for="p">Parola</label><input id="p" name="parola" type="password" autocomplete="current-password" required>
+  <button class="dugme" type="submit">Giriş yap</button>
+</form></body></html>

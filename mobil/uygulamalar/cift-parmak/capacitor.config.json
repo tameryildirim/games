@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.ciftparmak",
+    "appName":  "Çift Parmak",
+    "webDir":  "www",
+    "backgroundColor":  "#0a161e",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0a161e"
+            }
+}

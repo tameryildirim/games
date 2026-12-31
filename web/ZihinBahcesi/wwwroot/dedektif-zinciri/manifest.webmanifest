@@ -1,0 +1,12 @@
+{
+  "name": "Dedektif Zinciri",
+  "short_name": "Dedektif",
+  "description": "Her gün tek vaka. Zinciri kırma.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

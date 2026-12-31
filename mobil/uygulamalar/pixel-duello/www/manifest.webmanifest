@@ -1,0 +1,13 @@
+{
+  "name": "Pixel Düello",
+  "short_name": "Pixel Düello",
+  "description": "Aynı bulmaca, iki rakip. İlk bitiren turu alır.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f2a",
+  "theme_color": "#0a0f2a",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

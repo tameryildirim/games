@@ -1,0 +1,13 @@
+{
+  "name": "Hangi Torba",
+  "short_name": "Hangi Torba",
+  "description": "Bilyeler tek tek çekilirken hangi torbadan geldiklerini en az bilyeyle, yanılmadan bil. Olasılık ve kanıt oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a0a1c",
+  "theme_color": "#2a0a1c",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,5 @@
+﻿const ONBELLEK = "gece-treni-v21";
+const DOSYALAR = ["./", "./index.html", "./style.css", "/cekicilik/cekicilik.css", "./dil/dil.js", "./dil/isimler.js", "./dil/tr.js", "./dil/en.js", "./dil/de.js", "./dil/fr.js", "./dil/it.js", "./dil/es.js", "./dil/pt.js", "./dil/nl.js", "./dil/pl.js", "./dil/ru.js", "./dil/zh.js", "./dil/ja.js", "./dil/ko.js", "./dil/ar.js", "./dil/hi.js", "./dil/id.js", "./dil/mantik.js", "./dil/cekim-metin.js", "./dil/cekim-metin2.js", "./dil/cekim-metin3.js", "./dil/cekim-metin4.js", "./veri.js", "./zorluk.js", "./karakter.js", "/cekicilik/cekicilik.js", "./game.js", "./hak.js", "./hava.js", "./ayarlar.js", "./egitim/ornek-oynanis.js", "./gorunum.js", "./egitim.js", "./cekim.js", "./manifest.webmanifest", "./ikon.svg"];
+self.addEventListener("install", e => e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(DOSYALAR))));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== ONBELLEK).map(x => caches.delete(x))))));
+self.addEventListener("fetch", e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));

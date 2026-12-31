@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.yorungesekmesi",
+    "appName":  "Yörünge Sekmesi",
+    "webDir":  "www",
+    "backgroundColor":  "#4338ca",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#4338ca"
+            }
+}

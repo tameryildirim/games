@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b2a17">
+<meta name="description" content="Bukalemun — renkli şeritlerde yürüyen bukalemunun rengini çarkta ilerlet. Her dokunuş bir adım, geri dönüş yok: say ve dokun. Döngüsel sayma ve ritim oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Bukalemun</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne" class="menu">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik" aria-hidden="true">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">BUKALEMUN</div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div class="hb" id="hb-yaprak">
+      <svg id="tomurcuk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="tm-iz"/><circle cx="20" cy="20" r="17" class="tm-dolu" id="tm-dolu"/><text x="20" y="25" text-anchor="middle" class="tm-ic">🌱</text></svg>
+      <span class="hb-ic"><small id="l-yaprak">YAPRAK</small><b id="v-yaprak">🍃🍃🍃</b></span>
+    </div>
+    <div class="hb" id="hb-mesafe"><span class="hb-ic"><small id="l-mesafe">MESAFE</small><b id="v-mesafe">0</b><i id="v-rekora"></i></span></div>
+    <div class="hb gizli" id="hb-seri"><span class="hb-ic"><small id="l-seri">SERİ</small><b id="v-seri">0</b></span></div>
+  </section>
+  <div id="yol" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Yol"><div id="yol-ic"></div><div id="yol-im"></div></div>
+  <main id="alan" dir="ltr" tabindex="0">
+    <canvas id="tuval" aria-hidden="true"></canvas>
+    <div id="durum" role="status" aria-live="polite"></div>
+    <div id="egitim" class="gizli" aria-hidden="true"></div>
+    <div id="sonuc" class="gizli"></div>
+    <div id="katman" class="gizli"></div>
+  </main>
+</div>
+<script src="zorluk.js"></script>
+<script src="mantik.js"></script>
+<script src="bot.js"></script>
+<script src="ciz.js"></script>
+<script src="ses.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="ogretici.js"></script>
+<script>if (window.BUKA) BUKA.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Günlük Seri ve Rozetler · Zihin Bahçesi</title>
+<meta name="description" content="Günlük serini ve rozetlerini gör.">
+<style>
+:root{--bg:#0d1020;--yz:#171b33;--yz2:#20264a;--yazi:#f4f1ea;--soluk:#a9aecb;--vurgu:#f2c14e;--ok:#5bd68a;--kirmizi:#ff7a59;--cizgi:#2d3466}
+@media (prefers-color-scheme:light){:root{--bg:#f6f3ec;--yz:#ffffff;--yz2:#efe9dc;--yazi:#231f33;--soluk:#645e78;--vurgu:#c27d0a;--ok:#1f9d55;--kirmizi:#d2501f;--cizgi:#ddd3be}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:0 0 calc(32px + env(safe-area-inset-bottom,0px))}
+.kap{max-width:760px;margin:0 auto;padding:0 16px}
+.ust{display:flex;align-items:center;gap:10px;padding:14px 0}
+.ust a.geri{color:var(--soluk);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--yz)}
+.ust h1{font-size:1.1rem;margin:0;flex:1;text-align:center}
+.ust select{font:inherit;font-weight:600;color:var(--soluk);background:var(--yz);border:0;border-radius:999px;padding:8px 10px;cursor:pointer;max-width:42vw}
+.kart{background:var(--yz);border:1px solid var(--cizgi);border-radius:20px;padding:18px;margin:14px 0}
+.hero{text-align:center}
+.alev{font-size:64px;line-height:1}
+.sayi{font-size:3.2rem;font-weight:800;line-height:1.1;color:var(--vurgu)}
+.alt{color:var(--soluk);font-size:.95rem}
+.dinlen{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--yz2);font-size:.9rem;color:var(--soluk)}
+.bugun{display:flex;align-items:center;gap:16px}
+.halka{flex:0 0 96px;height:96px;position:relative}
+.halka svg{width:96px;height:96px;transform:rotate(-90deg)}
+.halka b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.bugun h2{margin:0 0 4px;font-size:1.1rem}
+.hafta{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.hafta div{flex:1;text-align:center;font-size:.8rem;color:var(--soluk)}
+.hafta i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 4px;background:var(--yz2);border:2px solid var(--cizgi);line-height:30px;font-style:normal}
+.hafta i.tamam{background:var(--ok);border-color:var(--ok);color:#06210f}
+.hafta i.bugunki{border-color:var(--vurgu)}
+h2.baslik{font-size:1.05rem;margin:22px 0 8px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.oyun{display:flex;gap:10px;align-items:center;background:var(--yz);border:1px solid var(--cizgi);border-radius:16px;padding:10px 12px;text-decoration:none;color:inherit}
+.oyun:hover{border-color:var(--vurgu)}
+.oyun span.ik{font-size:26px}
+.oyun small{display:block;color:var(--soluk);font-size:.78rem}
+.oyun .tik{margin-inline-start:auto;color:var(--ok);font-weight:800}
+.rozetler{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rozet{background:var(--yz);border:1px solid var(--cizgi);border-radius:16px;padding:12px;text-align:center}
+.rozet .ik{font-size:34px;line-height:1.1}
+.rozet b{display:block;margin-top:4px;font-size:.95rem}
+.rozet small{display:block;color:var(--soluk);font-size:.78rem;margin-top:2px}
+.rozet.kilit{opacity:.55}
+.rozet.kilit .ik{filter:grayscale(1)}
+.cubuk{height:6px;border-radius:99px;background:var(--yz2);margin-top:8px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:var(--vurgu)}
+.not{color:var(--soluk);font-size:.85rem;margin-top:20px}
+.not button{font:inherit;color:var(--kirmizi);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.oneri{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:14px;background:var(--vurgu);color:#1d1500;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="kap">
+  <div class="ust"><a class="geri" id="geri" href="/#oyunlar">←</a><h1 id="baslik"></h1><select id="dilSec" aria-label="Language"></select></div>
+  <div class="kart hero">
+    <div class="alev" id="alev">🔥</div>
+    <div class="sayi" id="sayi">0</div>
+    <div id="sayiEtiket"></div>
+    <div class="alt" id="enUzun"></div>
+    <div class="dinlen" id="dinlen"></div>
+  </div>
+  <div class="kart">
+    <div class="bugun">
+      <div class="halka"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--yz2)" stroke-width="10"/><circle id="halkaIc" cx="48" cy="48" r="40" fill="none" stroke="var(--vurgu)" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg><b id="halkaYazi"></b></div>
+      <div><h2 id="bugunBaslik"></h2><div class="alt" id="bugunAlt"></div></div>
+    </div>
+    <div class="hafta" id="hafta"></div>
+    <a class="oneri" id="oneri" href="#"></a>
+  </div>
+  <h2 class="baslik" id="oyunBaslik"></h2>
+  <div class="izgara" id="oyunlar"></div>
+  <h2 class="baslik" id="rozetBaslik"></h2>
+  <div class="rozetler" id="rozetler"></div>
+  <p class="not" id="not"></p>
+</div>
+<script src="/ortak/seri.js"></script>
+<script>
+(function () {
+  "use strict";
+  var Z = window.ZBSERI, $ = function (i) { return document.getElementById(i); };
+  var dil = Z.dil();
+  function T(k, v) { return Z.cevir(dil, k, v); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ciz() {
+    var d = Z.yukle(), now = new Date(), k = Z.anahtar(now);
+    document.documentElement.lang = dil; document.documentElement.dir = Z.yon(dil);
+    document.title = T("baslik") + " · Zihin Bahçesi";
+    $("baslik").textContent = T("baslik"); $("geri").textContent = T("geri"); $("dilSec").setAttribute("aria-label", T("dilEtiket"));
+    var n = Z.gorunenSeri(d, now);
+    $("alev").textContent = n > 0 ? "🔥" : "💤"; $("sayi").textContent = Z.sayiFmt(dil, n); $("sayiEtiket").textContent = T("gun");
+    $("enUzun").textContent = T("enUzun", { n: Z.sayiFmt(dil, Math.max(d.seri.en, d.seri.sayi)) });
+    $("dinlen").textContent = d.seri.dinlenme > 0 ? T("dinVar") : T("dinYok");
+    var g = d.gun[k], bsn = g ? g.sn : 0, tam = Z.bugunTamam(d, now);
+    var oran = Math.min(1, bsn / Z.HEDEF);
+    $("halkaIc").setAttribute("stroke-dashoffset", String(251.3 * (1 - oran)));
+    $("halkaYazi").textContent = tam ? "✓" : Z.sayiFmt(dil, Math.min(bsn, Z.HEDEF)) + "/" + Z.sayiFmt(dil, Z.HEDEF);
+    $("bugunBaslik").textContent = tam ? T("tamamB") : T("bugun");
+    $("bugunAlt").textContent = tam ? T("tamamA") : T("devamA", { s: Z.sayiFmt(dil, Z.HEDEF) });
+    var h = ""; for (var i = 6; i >= 0; i--) {
+      var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), gg = d.gun[Z.anahtar(dt)];
+      h += "<div><i class='" + (gg && gg.tamam ? "tamam" : "") + (i === 0 ? " bugunki" : "") + "'>" + (gg && gg.tamam ? "✓" : "") + "</i>" + esc(Z.gunKisa(dil, dt)) + "</div>";
+    }
+    $("hafta").innerHTML = h;
+    var bugunOyna = [], oh = "";
+    Z.OYUNLAR.forEach(function (o) {
+      var top = d.oyun[o.id] || 0, bo = g && g.o[o.id] >= 10;
+      if (!bo) bugunOyna.push(o);
+      oh += "<a class='oyun' href='/" + o.id + "/'><span class='ik'>" + o.ikon + "</span><span>" + esc(o.ad) + "<small>" + (top ? esc(Z.sureFmt(dil, top)) : esc(T("hic"))) + "</small></span>" + (bo ? "<span class='tik'>✓</span>" : "") + "</a>";
+    });
+    $("oyunlar").innerHTML = oh;
+    var on = $("oneri");
+    if (tam) on.style.display = "none"; else {
+      on.style.display = "block";
+      var sec = bugunOyna[Math.floor(Math.abs(Z.gunNo(k)) % Math.max(1, bugunOyna.length))] || Z.OYUNLAR[0];
+      on.href = "/" + sec.id + "/"; on.textContent = T("oneri", { oyun: sec.ikon + " " + sec.ad });
+    }
+    var acik = 0, rh = "";
+    Z.ROZET.forEach(function (r) {
+      var acildi = d.rozet[r.id], ad = Z.rozetAd(r, dil), alt, bar = "";
+      if (acildi) { acik++; alt = T("acildi", { d: Z.tarihFmt(dil, acildi) }); }
+      else { alt = Z.rozetAc(r, dil); if (r.ilerleme) { var p = r.ilerleme(d), yz = Math.min(100, Math.round(100 * p[0] / p[1])); bar = "<div class='cubuk'><i style='width:" + yz + "%'></i></div>"; } }
+      rh += "<div class='rozet" + (acildi ? "" : " kilit") + "'><div class='ik'>" + r.ikon + "</div><b>" + esc(ad) + "</b><small>" + esc(alt) + "</small>" + bar + "</div>";
+    });
+    $("rozetBaslik").textContent = T("rozetB", { a: Z.sayiFmt(dil, acik), b: Z.sayiFmt(dil, Z.ROZET.length) }); $("rozetler").innerHTML = rh;
+    $("oyunBaslik").textContent = T("oyunB");
+    $("not").textContent = T("not") + " ";
+    var bt = document.createElement("button"); bt.id = "sifirla"; bt.type = "button"; bt.textContent = T("sifirla");
+    bt.onclick = function () { if (confirm(T("onay"))) { Z.sifirla(); ciz(); } };
+    $("not").appendChild(bt);
+  }
+  var sec = $("dilSec");
+  Z.DILLER.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = Z.DIL_ADI[c]; sec.appendChild(o); });
+  sec.value = dil;
+  sec.onchange = function () { dil = sec.value; Z.dilYaz(dil); ciz(); };
+  ciz();
+})();
+</script>
+
+</body>
+</html>

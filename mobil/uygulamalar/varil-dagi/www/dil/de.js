@@ -1,0 +1,46 @@
+"use strict";
+DIL.de = {
+  ad: "Fassberg", alt: "Klettere nach oben und rette die Katze!",
+  oyna: "SPIELEN", seviyeler: "BILDSCHIRME", ayarlar: "EINSTELLUNGEN", seviye: "Bild {n}", dunyaNo: "Welt {w}", anaSayfa: "Startseite",
+  ses: "Ton", muzik: "Musik", dil: "Sprache", acik: "An", kapali: "Aus", geri: "Zurück",
+  devam: "Weiter", yenidenBasla: "Neustart", menu: "Menü", duraklat: "Pause",
+  sonraki: "Nächstes Bild", tekrar: "Nochmal", kazandin: "Bild geschafft!", kaybettin: "Schade!",
+  skor: "PUNKTE", rekor: "REKORD", bonus: "BONUS", toplam: "Gesamt", sure: "Zeitbonus",
+  zipla: "SPRUNG", ipucu1: "◀ ▶ laufen · SPRUNG über Fässer", ipucu2: "Schnapp den Hammer: Zerschlage Fässer und Flammen!", ipucu3: "Förderbänder ziehen dich mit",
+  ipucuMerdiven: "Halte ▲ am Fuß einer Leiter gedrückt",
+  kontrol: "Pfeiltasten / WASD: bewegen · Leertaste: springen · P: Pause",
+  bitti: "Du hast alle 100 Bilder geschafft. Legende!", kilitli: "Gesperrt",
+  nasil: "Spielanleitung", demo: "Demo ansehen", atla: "Überspringen", tekrarIzle: "Nochmal ansehen", ileri: "Weiter", kapat: "Schließen",
+  izle: "Ansehen", simdiDegil: "Nicht jetzt", ilkBaslik: "Zum ersten Mal hier?", ilkMetin: "Möchtest du eine kurze Demo ansehen, um zu sehen, wie es geht?",
+  misafirKip: "Bild eines Freundes: dein Fortschritt bleibt unverändert", gunlukKip: "Tagesbild", demoBitti: "Demo zu Ende. Du bist dran!", hasarsiz: "Ohne Treffer",
+  dunya: ["Baustelle", "Flammenböden", "Förderbandfabrik", "Die Lücken", "Hüpfende Fässer", "Zwei Werfer", "Leiterlabyrinth", "Schmale Simse", "Eisträger", "Der Gipfel"],
+  dunyaIpucu: ["Spring über Fässer, steig die Leitern hoch.", "Flammen jagen dich die Leitern hinauf.", "Förderbänder ziehen dich mit.", "Spring über die Lücken in den Böden.", "Fässer hüpfen, manche sind schnell!", "Ein zweiter Werfer in der Mitte!", "Die meisten Leitern sind kaputt. Finde die richtige.", "Schmale Simse, viele Lücken, Flammen.", "Eis: keine Bremsen!", "Alles auf einmal. Der Gipfel wartet!"],
+  yardim: [
+    ["Ziel", "Klettere nach oben und rette die Katze! Der Bär ganz oben rollt dir ständig Fässer entgegen."],
+    ["Steuerung", "Touch: ◀ ▶ laufen, ▲ ▼ klettern, SPRUNG springt. Tastatur: Pfeiltasten oder WASD, Leertaste springt, P pausiert."],
+    ["Fässer überspringen", "Kommt ein Fass nah, springe direkt darüber. Jedes übersprungene Fass gibt 100 Punkte. Zu früh oder zu spät, und es trifft dich."],
+    ["Leitern", "Halte am Fuß einer Leiter ▲ gedrückt, um zu klettern. Manche Leitern sind kaputt und nicht kletterbar: finde die richtige."],
+    ["Der Hammer", "Mit dem Hammer zerschlägst du 8 Sekunden lang Fässer und Flammen (300 Punkte). Mit Hammer kannst du keine Leiter erklimmen."],
+    ["Flammen", "Flammen wandern über die Böden und jagen dich die Leitern hinauf. Spring drüber oder zerschlag sie mit dem Hammer."],
+    ["Böden", "Ein Förderband zieht dich in seine Richtung. Eis ist glatt: Anhalten und Wenden dauert."],
+    ["Neue Gefahren", "Spring über die Lücken. Achte auf hüpfende Fässer und den zweiten Werfer: beobachte erst ihre Bewegungen."],
+    ["Sterne und Fehler", "Für 3 Sterne verliere kein Herz und behalte mehr als die Hälfte des Zeitbonus. Häufige Fehler: auf der Leiter von einem Fass erwischt werden und zu tief fallen."]
+  ],
+  demoYazi: ["Ziel: nach oben und die Katze retten!", "Lauf mit der ▶-Taste.", "Ein Fass kommt! Spring mit SPRUNG darüber.", "Halte ▲ am Fuß der Leiter gedrückt.", "Hammer geschnappt: zerschlage Fässer!", "Du hast die Katze erreicht! Schnell und ohne Treffer gibt 3 Sterne."],
+  rAs: "{n} Fässer überspringen", rKir: "{n} Fässer oder Flammen mit dem Hammer zerschlagen", rKusur: "{n} Bilder ohne Treffer schaffen", rZirve: "Bild 100 schaffen und die Katze retten",
+  setAd: ["Fass-Sammlung", "Baustellenwerkzeug", "Freunde des Gipfels"],
+  oge: ["Eichenfass", "Eisenfass", "Goldfass", "Frostfass", "Feuerfass", "Rosa Fass", "Hammer", "Bauhelm", "Leiter", "Bohrer", "Kran", "Kelle", "Katze", "Bärenjunges", "Vogel", "Stern", "Wolke", "Berg"],
+  yuva: ["Kopfbedeckung", "Brille", "Schal"],
+  sus: ["Krone", "Zylinder", "Roter Bauhelm", "Sonnenbrille", "Schutzbrille", "Roter Schal", "Blauer Schal", "Grüner Schal"],
+  refleks: "Reflexe", maskotAd: "Helmi",
+  kart: [
+    ["Schwerkraft", "Beim Sprung steigst du auf, dann zieht dich die Schwerkraft wieder nach unten.", "Ein hochgeworfener Ball fällt aus demselben Grund zurück.", "Was zieht dich nach dem Sprung nach unten?", ["Die Schwerkraft", "Der Wind", "Die Musik"]],
+    ["Rollen", "Runde Dinge rollen auf einer Schräge von allein, und je steiler, desto schneller.", "Deshalb rollen Räder und Bälle bergab so leicht.", "Warum rollt ein Fass auf einer Schräge?", ["Wegen Schräge und Schwerkraft", "Weil es braun ist", "Wegen der Musik"]],
+    ["Leitersicherheit", "Steig langsam und gleichmäßig auf die Leiter und halte dich mit Händen und Füßen fest.", "Auf einer echten Leiter schützen dich drei Haltepunkte vor dem Sturz.", "Wie steigt man am sichersten die Leiter hoch?", ["Langsam und fest haltend", "Rennend", "Auf einem Fuß"]],
+    ["Schutzausrüstung", "Auf Baustellen schützen Arbeiter den Kopf mit einem Helm. Die richtige Ausrüstung verhindert Unfälle.", "Beim Radfahren schützt dich der Helm genauso.", "Was trägt man auf der Baustelle auf dem Kopf?", ["Einen Bauhelm", "Eine Schleife", "Ein Handtuch"]],
+    ["Brandschutz", "Bleib bei einem Brand ruhig, geh weg vom Feuer und hol dir Hilfe bei Erwachsenen oder dem Notruf.", "Wähle die örtliche Notrufnummer. Spiel nie mit Feuer.", "Was tust du, wenn es brennt?", ["Ruhig bleiben, weggehen, Hilfe rufen", "Zum Feuer gehen", "Verstecken"]],
+    ["Förderband", "Ein Band trägt alles in seine Richtung. Läufst du mit, wirst du schneller; gegen die Richtung langsamer.", "Am Flughafen reisen Koffer so.", "Was passiert, wenn das Band in deine Richtung läuft?", ["Du wirst schneller", "Du wirst langsamer", "Nichts"]],
+    ["Reibung", "Auf Eis gibt es kaum Reibung, deine Füße greifen nicht und Anhalten fällt schwer.", "Darum geht man im Winter auf vereisten Wegen langsam.", "Warum rutscht man auf Eis?", ["Sehr wenig Reibung", "Eis ist warm", "Die Schwerkraft verschwindet"]],
+    ["Entfernung schätzen", "Schau vor dem Sprung, wie breit die Lücke ist. Zu früh oder zu spät springen lässt dich fallen.", "Auch vor einem Bach oder einer Pfütze schätzen wir erst die Entfernung.", "Was tust du vor dem Sprung?", ["Genau die Entfernung ansehen", "Die Augen schließen", "Nie hinschauen"]]
+  ]
+};

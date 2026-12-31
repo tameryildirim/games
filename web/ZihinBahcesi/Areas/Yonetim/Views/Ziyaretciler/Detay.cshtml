@@ -1,0 +1,37 @@
+@model Ziyaretci
+@{
+    ViewData["Baslik"] = "Ziyaretçi #" + Model.Id;
+    var gor = (List<SayfaGoruntuleme>)ViewBag.Goruntulemeler;
+    var tik = (List<OyunTiklama>)ViewBag.Tiklamalar;
+    var mes = (List<Mesaj>)ViewBag.Mesajlar;
+}
+<p><a href="/yonetim/ziyaretciler">← Listeye dön</a></p>
+<section class="kart-y"><h2>Profil</h2>
+<dl class="ozet">
+  <dt>İlk ziyaret</dt><dd>@Model.IlkZiyaret.Tarihle()</dd>
+  <dt>Son ziyaret</dt><dd>@Model.SonZiyaret.Tarihle()</dd>
+  <dt>IP adresi</dt><dd>@Model.Ip</dd>
+  <dt>Cihaz</dt><dd>@Model.Cihaz@(Model.Bot ? " (bot)" : "")</dd>
+  <dt>Tarayıcı / işletim sistemi</dt><dd>@Model.Tarayici · @Model.Isletim</dd>
+  <dt>Dil</dt><dd>@Model.Dil</dd>
+  <dt>Ekran</dt><dd>@(Model.EkranGenislik != null ? $"{Model.EkranGenislik} × {Model.EkranYukseklik}" : "—")</dd>
+  <dt>Saat dilimi</dt><dd>@(Model.ZamanDilimi ?? "—")</dd>
+  <dt>İlk referans</dt><dd>@(Model.IlkReferrer ?? "(doğrudan)")</dd>
+  <dt>Kampanya (UTM)</dt><dd>@(Model.UtmKaynak == null ? "—" : $"{Model.UtmKaynak} / {Model.UtmOrtam} / {Model.UtmKampanya}")</dd>
+  <dt>Sayfa görüntüleme</dt><dd>@Model.SayfaSayisi</dd>
+  <dt>Oturum sayısı</dt><dd>@Model.OturumSayisi</dd>
+  <dt>User-Agent</dt><dd class="uzun">@Model.UserAgent</dd>
+</dl>
+<form method="post" action="/yonetim/ziyaretciler/@Model.Id/sil" data-onay="Bu ziyaretçi ve tüm kayıtları kalıcı olarak silinecek. Emin misiniz?">@Html.AntiForgeryToken()<button class="dugme tehlike" type="submit">Ziyaretçiyi ve kayıtlarını sil</button></form>
+</section>
+<div class="ikili">
+<section class="kart-y"><h2>Gezdiği sayfalar (@gor.Count)</h2><div class="tablo-y"><table><thead><tr><th>Zaman</th><th>Sayfa</th><th>Kaynak</th></tr></thead><tbody>
+@foreach (var g in gor) { <tr><td>@g.Tarih.Tarihle()</td><td>@g.Yol@g.Sorgu</td><td>@Yardimci.Host(g.Referrer)</td></tr> }
+@if (!gor.Any()) { <tr><td colspan="3" class="bos">Kayıt yok.</td></tr> }
+</tbody></table></div></section>
+<section class="kart-y"><h2>Oyun tıklamaları (@tik.Count)</h2><div class="tablo-y"><table><thead><tr><th>Zaman</th><th>Oyun</th></tr></thead><tbody>
+@foreach (var t in tik) { <tr><td>@t.Tarih.Tarihle()</td><td>@t.Oyun?.Ad</td></tr> }
+@if (!tik.Any()) { <tr><td colspan="2" class="bos">Kayıt yok.</td></tr> }
+</tbody></table></div>
+@if (mes.Any()) { <h2 style="margin-top:20px">Gönderdiği mesajlar</h2><ul>@foreach (var m in mes) { <li><a href="/yonetim/mesajlar/@m.Id">@m.Tarih.Tarihle() — @m.Ad</a></li> }</ul> }
+</section></div>

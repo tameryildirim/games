@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.bukalemun",
+    "appName":  "Bukalemun",
+    "webDir":  "www",
+    "backgroundColor":  "#0a2a14",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0a2a14"
+            }
+}

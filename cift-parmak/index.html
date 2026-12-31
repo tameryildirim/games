@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a1a22">
+<meta name="description" content="Çift Parmak — ekran ikiye bölünür: sol elin sürükler, sağ elin dokunur. İki iş, iki el, tek dikkat. 100 bölüm, günlük bulmaca, antrenman.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Çift Parmak</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne" class="tek menu">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik"></div>
+    <button id="b-duraklat" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <div id="hud" role="status" aria-live="off"></div>
+  <div id="zaman" role="progressbar" aria-label="Süre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="zaman-ic"></div></div>
+  <main id="alan">
+    <section class="yan" id="yan-sol" aria-label="Sol alan"><div class="kutu" id="kutu-sol"><canvas class="cv" id="cv-sol" aria-hidden="true"></canvas><div class="izg" id="iz-sol"></div></div></section>
+    <div id="orta" aria-hidden="true"></div>
+    <section class="yan" id="yan-sag" aria-label="Sağ alan"><div class="kutu" id="kutu-sag"><canvas class="cv" id="cv-sag" aria-hidden="true"></canvas><div class="izg" id="iz-sag"></div></div></section>
+    <div id="afis" class="gizli" aria-hidden="true"></div>
+    <div id="durum" role="status" aria-live="polite"></div>
+  </main>
+  <div id="katman" class="gizli"></div>
+</div>
+<script src="zorluk.js"></script>
+<script src="mantik.js"></script>
+<script src="bot.js"></script>
+<script src="dil.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="ogretici.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

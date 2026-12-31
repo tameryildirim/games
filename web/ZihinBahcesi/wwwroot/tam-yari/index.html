@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1a0d0e">
+<meta name="description" content="Tam Yarı — düzensiz şekil çizginin altından kayar; tek dokunuşla tam hedef oranında kes. Göz kararı, alan sezgisi ve zamanlama oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tam Yarı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">TAM YARI</div>
+    <button id="b-yeniden" type="button" aria-label="Baştan başla" title="Baştan başla">↻</button>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div id="havuz" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Havuz"><div id="havuz-ic"></div><small id="l-havuz">HAVUZ</small><b id="v-havuz" dir="ltr"></b></div>
+    <div id="hud2">
+      <div id="noktalar" dir="ltr" aria-hidden="true"></div>
+      <div class="hb" id="hb-seri"><small id="l-seri">SERİ</small><b id="v-seri" dir="ltr">×1</b></div>
+      <div class="hb" id="hb-puan"><small id="l-puan">PUAN</small><b id="v-puan" dir="ltr">0</b></div>
+    </div>
+  </section>
+  <main id="alan">
+    <div id="oyun-kap" class="gizli">
+      <div id="sahne-kap" dir="ltr">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div id="hedef" role="img"><span id="hedef-pasta"></span><span id="hedef-cubuk"></span><b id="hedef-kesir" dir="ltr"></b></div>
+        <div id="serbest-ipucu" class="gizli"></div>
+        <div id="geri-bildirim" role="status"></div>
+        <div id="bant" class="gizli" role="status"></div>
+        <div id="sonuc-yazi" role="status" aria-live="polite"></div>
+      </div>
+      <div id="araclar" class="gizli"></div>
+    </div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="demo.js"></script>
+<script src="ogretici.js"></script>
+<script>TYIC.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

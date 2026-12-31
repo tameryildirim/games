@@ -1,0 +1,24 @@
+# Gizli: imza anahtarı ve parolası ASLA depoya girmez
+mobil/anahtar/
+*.jks
+*.keystore
+imza.properties
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+mobil/uygulamalar/*/android/.gradle/
+mobil/uygulamalar/*/android/build/
+mobil/uygulamalar/*/android/app/build/
+mobil/uygulamalar/*/android/local.properties
+mobil/uygulamalar/*/android/.idea/
+mobil/cikti/
+mobil/test/
+mobil/*.txt
+web/**/bin/
+web/**/obj/
+deploy/
+_eski/
+*.bak
+*.tmp
+*.yeni
+*.orig

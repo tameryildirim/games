@@ -1,0 +1,46 @@
+"use strict";
+DIL.es = {
+  ad: "Monte Barril", alt: "¡Sube a la cima y salva al gato!",
+  oyna: "JUGAR", seviyeler: "PANTALLAS", ayarlar: "AJUSTES", seviye: "Pantalla {n}", dunyaNo: "Mundo {w}", anaSayfa: "Inicio",
+  ses: "Sonido", muzik: "Música", dil: "Idioma", acik: "Sí", kapali: "No", geri: "Atrás",
+  devam: "Continuar", yenidenBasla: "Reiniciar", menu: "Menú", duraklat: "Pausa",
+  sonraki: "Siguiente pantalla", tekrar: "Reintentar", kazandin: "¡Pantalla superada!", kaybettin: "¡Ay!",
+  skor: "PUNTOS", rekor: "RÉCORD", bonus: "BONUS", toplam: "Total", sure: "Bonus de tiempo",
+  zipla: "SALTO", ipucu1: "◀ ▶ caminar · SALTO sobre los barriles", ipucu2: "Coge el martillo: ¡rompe barriles y llamas!", ipucu3: "Las cintas transportadoras te arrastran",
+  ipucuMerdiven: "Mantén ▲ al pie de una escalera",
+  kontrol: "Flechas / WASD: mover · Espacio: saltar · P: pausa",
+  bitti: "Has superado las 100 pantallas. ¡Leyenda!", kilitli: "Bloqueado",
+  nasil: "Cómo se juega", demo: "Ver una demo", atla: "Saltar", tekrarIzle: "Ver otra vez", ileri: "Siguiente", kapat: "Cerrar",
+  izle: "Ver", simdiDegil: "Ahora no", ilkBaslik: "¿Primera vez?", ilkMetin: "¿Quieres ver una demo corta para saber cómo se juega?",
+  misafirKip: "Pantalla de un amigo: tu progreso no cambia", gunlukKip: "Pantalla del día", demoBitti: "Fin de la demo. ¡Te toca!", hasarsiz: "Sin golpes",
+  dunya: ["Obra", "Pisos en llamas", "Fábrica de cintas", "Los huecos", "Barriles saltarines", "Dos lanzadores", "Laberinto de escaleras", "Cornisas estrechas", "Vigas de hielo", "La cima"],
+  dunyaIpucu: ["Salta los barriles, sube las escaleras.", "Las llamas te persiguen por las escaleras.", "Las cintas transportadoras te arrastran.", "Salta los huecos de los pisos.", "¡Los barriles botan y algunos son rápidos!", "¡Un segundo lanzador en medio!", "La mayoría de las escaleras están rotas. Encuentra la buena.", "Cornisas estrechas, muchos huecos, llamas.", "Hielo: ¡sin frenos!", "Todo a la vez. ¡La cima te espera!"],
+  yardim: [
+    ["Objetivo", "¡Sube a la cima y salva al gato! El oso de arriba del todo te lanza barriles sin parar."],
+    ["Controles", "Táctil: ◀ ▶ caminar, ▲ ▼ trepar, SALTO salta. Teclado: flechas o WASD, Espacio salta, P pausa."],
+    ["Salta los barriles", "Cuando un barril se acerque, SALTA justo encima. Cada barril superado da 100 puntos. Muy pronto o muy tarde y te golpea."],
+    ["Escaleras", "Mantén ▲ al pie de una escalera para subir. Algunas están rotas y no se pueden subir: encuentra la buena."],
+    ["El martillo", "Con el martillo rompes barriles y llamas durante 8 segundos (300 puntos). Con él no puedes subir escaleras."],
+    ["Llamas", "Las llamas pasean por los pisos y te persiguen por las escaleras. Sáltalas o rómpelas con el martillo."],
+    ["Suelos", "Una cinta transportadora te arrastra en su dirección. El hielo resbala: parar y girar cuesta."],
+    ["Nuevos peligros", "Salta los huecos. Cuidado con los barriles saltarines y el segundo lanzador: observa antes sus movimientos."],
+    ["Estrellas y errores", "Para 3 estrellas no pierdas ningún corazón y conserva más de la mitad del bonus de tiempo. Errores comunes: que te alcance un barril en la escalera y caer desde muy alto."]
+  ],
+  demoYazi: ["Objetivo: ¡llegar arriba y salvar al gato!", "Camina con el botón ▶.", "¡Viene un barril! SALTA por encima.", "Mantén ▲ al pie de la escalera.", "Tienes el martillo: ¡rompe barriles!", "¡Llegaste al gato! Rápido y sin golpes: 3 estrellas."],
+  rAs: "Salta {n} barriles", rKir: "Rompe {n} barriles o llamas con el martillo", rKusur: "Supera {n} pantallas sin que te golpeen", rZirve: "Supera la pantalla 100 y salva al gato",
+  setAd: ["Colección de barriles", "Herramientas de obra", "Amigos de la cima"],
+  oge: ["Barril de roble", "Barril de hierro", "Barril de oro", "Barril helado", "Barril ardiente", "Barril rosa", "Martillo", "Casco", "Escalera", "Taladro", "Grúa", "Llana", "Gato", "Osezno", "Pájaro", "Estrella", "Nube", "Montaña"],
+  yuva: ["Sombrero", "Gafas", "Bufanda"],
+  sus: ["Corona", "Chistera", "Casco rojo", "Gafas de sol", "Gafas de protección", "Bufanda roja", "Bufanda azul", "Bufanda verde"],
+  refleks: "Reflejos", maskotAd: "Casquito",
+  kart: [
+    ["Gravedad", "Al saltar subes, y luego la gravedad te devuelve hacia abajo.", "Una pelota lanzada al aire cae de vuelta por lo mismo.", "¿Qué te tira hacia abajo tras un salto?", ["La gravedad", "El viento", "La música"]],
+    ["Rodar", "Las cosas redondas ruedan solas por una pendiente, y cuanto más empinada, más rápido.", "Por eso ruedas y balones bajan fácil una cuesta.", "¿Por qué rueda un barril en una pendiente?", ["La pendiente y la gravedad", "Porque es marrón", "Por la música"]],
+    ["Seguridad en la escalera", "Sube despacio y con calma, agarrándote bien con manos y pies.", "En una escalera real, tres puntos de apoyo evitan caídas.", "¿Cuál es la forma más segura de subir?", ["Despacio y bien agarrado", "Corriendo", "Con un solo pie"]],
+    ["Equipo de protección", "En una obra se protege la cabeza con casco. El equipo adecuado evita accidentes.", "En bici, el casco funciona igual.", "¿Qué se pone en la cabeza en una obra?", ["Un casco", "Un lazo", "Una toalla"]],
+    ["Seguridad contra incendios", "En un incendio mantén la calma, aléjate y pide ayuda a un adulto o a emergencias.", "Llama al número de emergencias local. Nunca juegues con fuego.", "¿Qué haces si hay un incendio?", ["Calma, alejarte y pedir ayuda", "Acercarte al fuego", "Esconderte"]],
+    ["Cinta transportadora", "Una cinta lleva lo que hay encima en su dirección. Si caminas con ella, aceleras; en contra, frenas.", "Así viajan las maletas en el aeropuerto.", "¿Qué pasa si la cinta va en tu dirección?", ["Vas más rápido", "Vas más lento", "Nada"]],
+    ["Fricción", "En el hielo hay muy poca fricción: los pies no agarran y cuesta parar.", "Por eso en invierno se camina despacio por calles heladas.", "¿Por qué resbalas en el hielo?", ["Hay muy poca fricción", "El hielo está caliente", "Desaparece la gravedad"]],
+    ["Calcular distancias", "Antes de saltar, mira lo ancho que es el hueco. Saltar muy pronto o muy tarde te hace caer.", "También calculamos la distancia antes de cruzar un arroyo o un charco.", "¿Qué haces antes de saltar?", ["Mirar bien la distancia", "Cerrar los ojos", "No mirar nunca"]]
+  ]
+};

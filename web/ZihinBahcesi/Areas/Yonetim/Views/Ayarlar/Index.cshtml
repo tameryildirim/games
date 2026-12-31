@@ -1,0 +1,33 @@
+@model Dictionary<string, string>
+@{
+    ViewData["Baslik"] = "Ayarlar";
+    string A(string k, string v = "") => Model.TryGetValue(k, out var x) ? x : v;
+    var kayitlar = ((string, int)[])ViewBag.Kayitlar;
+    bool zorunlu = ViewBag.ParolaZorunlu == true;
+}
+@if (zorunlu) { <div class="not uyari" role="alert">İlk girişte oluşturulan parolayı değiştirmeniz gerekiyor. Sonra <code>App_Data/ilk-yonetici.txt</code> dosyasını silin.</div> }
+<div class="ikili">
+<section class="kart-y"><h2>Site ve izleme</h2>
+<form class="form-y" method="post" action="/yonetim/ayarlar/kaydet">
+  @Html.AntiForgeryToken()
+  <div class="alan"><label for="sb">Site başlığı</label><input id="sb" name="siteBasligi" value="@A("SiteBasligi")" maxlength="60"></div>
+  <div class="alan"><label for="sa">Site açıklaması</label><textarea id="sa" name="siteAciklamasi" rows="2" maxlength="300">@A("SiteAciklamasi")</textarea></div>
+  <div class="alan"><label for="ie">İletişim e-postası (gizlilik sayfası için bilgi)</label><input id="ie" name="iletisimEposta" type="email" value="@A("IletisimEposta")"></div>
+  <div class="alan"><label for="sg">Kayıt saklama süresi (gün, 0 = silme)</label><input id="sg" name="saklamaGunu" type="number" min="0" max="3650" value="@A("SaklamaGunu", "365")"></div>
+  <label class="onay"><input type="checkbox" name="takipAcik" value="true" @(A("TakipAcik", "1") == "1" ? "checked" : "")> Ziyaretçi takibi açık</label>
+  <label class="onay"><input type="checkbox" name="ipAnonimlestir" value="true" @(A("IpAnonimlestir") == "1" ? "checked" : "")> İzinli ziyaretçilerde de IP'nin son bölümünü maskele</label>
+  <div class="islem"><button class="dugme" type="submit">Kaydet</button></div>
+</form></section>
+<section class="kart-y" id="parola"><h2>Parola değiştir</h2>
+<form class="form-y" method="post" action="/yonetim/ayarlar/parola">
+  @Html.AntiForgeryToken()
+  <div class="alan"><label for="m">Mevcut parola</label><input id="m" name="mevcut" type="password" autocomplete="current-password" required></div>
+  <div class="alan"><label for="y">Yeni parola (en az 10 karakter)</label><input id="y" name="yeni" type="password" autocomplete="new-password" minlength="10" required></div>
+  <div class="alan"><label for="t">Yeni parola (tekrar)</label><input id="t" name="tekrar" type="password" autocomplete="new-password" minlength="10" required></div>
+  <div class="islem"><button class="dugme" type="submit">Parolayı değiştir</button></div>
+</form></section>
+<section class="kart-y"><h2>Veri durumu</h2>
+<ul>@foreach (var (ad, n) in kayitlar) { <li>@ad: <b>@n.ToString("N0")</b></li> }</ul>
+<p class="soluk">Saklama süresini aşan kayıtlar günde bir kez kendiliğinden silinir. İsterseniz şimdi çalıştırabilirsiniz.</p>
+<form method="post" action="/yonetim/ayarlar/temizle" data-onay="Saklama süresini aşan kayıtlar silinecek. Emin misiniz?">@Html.AntiForgeryToken()<button class="dugme ikincil" type="submit">Eski kayıtları şimdi sil</button></form>
+</section></div>

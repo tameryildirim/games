@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14294a"/>
+      <stop offset=".62" stop-color="#3a4f86"/>
+      <stop offset="1" stop-color="#f0a46a"/>
+    </linearGradient>
+    <linearGradient id="deniz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a5f8c"/>
+      <stop offset="1" stop-color="#0f2b47"/>
+    </linearGradient>
+    <linearGradient id="isin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff2b8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff2b8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="hale" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset=".35" stop-color="#ffd36e" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffd36e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ada" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb35a"/>
+      <stop offset=".45" stop-color="#3f7d46"/>
+      <stop offset="1" stop-color="#7a5a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#gok)"/>
+  <!-- yıldızlar -->
+  <g fill="#fff6dc">
+    <circle cx="70" cy="74" r="3"/><circle cx="132" cy="44" r="2"/><circle cx="420" cy="62" r="3"/>
+    <circle cx="462" cy="128" r="2"/><circle cx="96" cy="150" r="2"/><circle cx="372" cy="34" r="2"/>
+  </g>
+  <!-- ay -->
+  <circle cx="404" cy="112" r="26" fill="#fff1c9"/>
+  <circle cx="416" cy="104" r="24" fill="#2a3e6c"/>
+  <!-- ışık hüzmeleri -->
+  <path d="M262 166 L512 104 L512 222 Z" fill="url(#isin)"/>
+  <path d="M250 166 L0 118 L0 220 Z" fill="url(#isin)" opacity=".55"/>
+  <!-- deniz -->
+  <rect y="352" width="512" height="160" fill="url(#deniz)"/>
+  <g stroke="#9cc8ea" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M44 420 q16 -8 32 0"/><path d="M404 440 q16 -8 32 0"/><path d="M120 470 q16 -8 32 0"/><path d="M330 482 q16 -8 32 0"/>
+  </g>
+  <!-- ada -->
+  <path d="M86 372 Q120 300 200 290 Q256 280 312 292 Q392 306 426 372 Z" fill="url(#ada)"/>
+  <path d="M86 372 Q256 392 426 372 Q256 404 86 372 Z" fill="#0b2238" opacity=".35"/>
+  <!-- palmiye -->
+  <path d="M364 322 q4 -26 -6 -50" stroke="#7a5236" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#3f9a52"><path d="M358 272 q-26 -6 -40 12 q22 -4 40 -12"/><path d="M358 272 q24 -12 42 2 q-22 0 -42 -2"/><path d="M358 272 q-6 -24 10 -34 q-2 20 -10 34"/></g>
+  <!-- kulübe -->
+  <rect x="140" y="304" width="48" height="36" rx="3" fill="#e9d6b4"/>
+  <path d="M134 308 L164 284 L194 308 Z" fill="#b8553f"/>
+  <rect x="158" y="318" width="12" height="22" fill="#6b4a33"/>
+  <rect x="174" y="314" width="9" height="9" fill="#ffd36e"/>
+  <!-- fener kulesi -->
+  <path d="M232 300 L242 186 L270 186 L280 300 Z" fill="#f7f1e6"/>
+  <path d="M235 268 L277 268 L278.6 286 L233.4 286 Z" fill="#c8443a"/>
+  <path d="M238.5 228 L273.5 228 L275 246 L237 246 Z" fill="#c8443a"/>
+  <rect x="234" y="178" width="44" height="10" rx="3" fill="#33435c"/>
+  <circle cx="256" cy="166" r="56" fill="url(#hale)"/>
+  <rect x="242" y="150" width="28" height="28" rx="4" fill="#fff4c4" stroke="#33435c" stroke-width="4"/>
+  <path d="M238 152 L256 132 L274 152 Z" fill="#33435c"/>
+  <circle cx="256" cy="129" r="4" fill="#33435c"/>
+  <!-- küçük yelkenli -->
+  <path d="M96 444 L156 444 L148 458 L104 458 Z" fill="#8a5a3c"/>
+  <path d="M124 442 L124 398 L150 440 Z" fill="#fff4de"/>
+  <path d="M120 442 L120 408 L102 440 Z" fill="#ffd36e"/>
+</svg>

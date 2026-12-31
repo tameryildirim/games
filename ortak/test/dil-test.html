@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>…</title>
+<body><pre id="o"></pre>
+<script src="../seri.js"></script>
+<script>
+var Z = ZBSERI, g = 0, b = 0, log = [];
+function ok(c, m) { if (c) g++; else { b++; log.push("HATA: " + m); } }
+var yt = function (s) { return (String(s).match(/\{\w+\}/g) || []).sort().join(","); };
+ok(Z.DILLER.length === 16, "16 dil");
+var en = Z.SOZLUK.en;
+Z.DILLER.forEach(function (l) {
+  var d = Z.SOZLUK[l];
+  ok(!!d, l + " sözlüğü var"); if (!d) return;
+  ok(d.length === Z.ANAHTAR.length, l + " uzunluk " + d.length + "/" + Z.ANAHTAR.length);
+  ok(!!Z.DIL_ADI[l], l + " ad");
+  Z.ANAHTAR.forEach(function (k, i) {
+    ok(typeof d[i] === "string" && d[i].trim() !== "", l + "." + k + " boş");
+    ok(yt(d[i]) === yt(en[i]), l + "." + k + " yer tutucu: " + yt(d[i]) + " ≠ " + yt(en[i]));
+  });
+  Z.ROZET.forEach(function (r) {
+    ok(Z.rozetAd(r, l).trim() !== "" && !/\{\w+\}/.test(Z.rozetAd(r, l)), l + " rozet ad " + r.id);
+    ok(Z.rozetAc(r, l).trim() !== "" && !/\{\w+\}/.test(Z.rozetAc(r, l)), l + " rozet açıklama " + r.id);
+  });
+  ok(Z.tarihFmt(l, "2026-03-05").length > 3, l + " tarih");
+  ok(Z.sureFmt(l, 90).length > 0 && Z.sureFmt(l, 7200).length > 0, l + " süre");
+  ok(Z.gunKisa(l, new Date(2026, 2, 5)).length > 0, l + " gün");
+});
+ok(Z.ROZET.length === 20, "20 rozet");
+ok(Z.yon("ar") === "rtl" && Z.yon("tr") === "ltr", "yön");
+ok(Z.cevir("xx", "baslik") === en[0], "bilinmeyen dil en'e düşer");
+ok(Z.norm("pt-BR") === "pt" && Z.norm("xx") === null, "norm");
+document.title = b ? "BASARISIZ" : "TAMAM";
+document.getElementById("o").textContent = "gecen: " + g + ", basarisiz: " + b + "\n" + log.slice(0, 40).join("\n");
+</script>

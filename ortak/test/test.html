@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset="utf-8"><title>seri testleri</title><body><pre id="o"></pre>
+<script src="../seri.js"></script>
+<script>
+var Z=ZBSERI,ok=0,bad=[];function eq(a,b,m){if(JSON.stringify(a)===JSON.stringify(b))ok++;else bad.push(m+": "+JSON.stringify(a)+" != "+JSON.stringify(b))}
+function T(y,m,d,h){return new Date(y,m-1,d,h||12,0,0)}
+function gun(d,oyun,t,sn){return Z.sureEkle(d,oyun,sn===undefined?60:sn,t)}
+// 1) hedef altı sayılmaz
+var d=Z.bos(); gun(d,"kok",T(2026,1,1),59); eq(d.seri.sayi,0,"59sn seri yok"); eq(Z.bugunTamam(d,T(2026,1,1)),false,"tamam değil");
+var o=gun(d,"kok",T(2026,1,1),1); eq(d.seri.sayi,1,"60sn seri 1"); eq(o.seri,true,"olay seri");
+o=gun(d,"kok",T(2026,1,1),600); eq(d.seri.sayi,1,"aynı gün artmaz"); eq(o.seri,false,"aynı gün olay yok");
+// 2) ardışık günler
+for(var i=2;i<=7;i++)gun(d,"kok",T(2026,1,i));
+eq(d.seri.sayi,7,"7 gün"); eq(d.seri.dinlenme,1,"7. günde dinlenme kazanıldı"); eq(!!d.rozet.seri7,true,"seri7 rozeti"); eq(!!d.rozet.seri3,true,"seri3 rozeti");
+// 3) bir gün atla -> dinlenme harcanır
+gun(d,"kok",T(2026,1,9)); eq(d.seri.sayi,8,"dinlenmeyle devam"); eq(d.seri.dinlenme,0,"dinlenme harcandı"); eq(!!d.rozet.nefes,true,"nefes rozeti");
+// 4) ardından bir gün atla -> sıfırlanır
+gun(d,"kok",T(2026,1,11)); eq(d.seri.sayi,1,"dinlenme yok sıfırlandı"); eq(d.seri.en,8,"en uzun korundu");
+// 5) görünen seri
+var e=Z.bos(); gun(e,"kok",T(2026,2,1)); eq(Z.gorunenSeri(e,T(2026,2,1)),1,"aynı gün"); eq(Z.gorunenSeri(e,T(2026,2,2)),1,"ertesi gün hala yaşıyor"); eq(Z.gorunenSeri(e,T(2026,2,3)),0,"iki gün sonra dinlenmesiz 0");
+// 6) ay/yıl sınırı, artık yıl
+var f=Z.bos(); gun(f,"kok",T(2025,12,31)); gun(f,"kok",T(2026,1,1)); eq(f.seri.sayi,2,"yıl sınırı");
+var g2=Z.bos(); gun(g2,"kok",T(2028,2,28)); gun(g2,"kok",T(2028,2,29)); gun(g2,"kok",T(2028,3,1)); eq(g2.seri.sayi,3,"artık yıl");
+// 7) saat geri alınırsa bozulmaz
+var h=Z.bos(); gun(h,"kok",T(2026,5,10)); gun(h,"kok",T(2026,5,11)); gun(h,"kok",T(2026,5,9)); eq(h.seri.sayi,2,"geri saat seri düşmez");
+// 8) bilinmeyen oyun / negatif / NaN
+var i2=Z.bos(); gun(i2,"hack",T(2026,1,1),999); gun(i2,"kok",T(2026,1,1),-5); gun(i2,"kok",T(2026,1,1),NaN); eq(i2.toplam,0,"geçersiz girdi yok sayılır");
+var j=Z.bos(); gun(j,"kok",T(2026,1,1),99999); eq(j.toplam,3600,"tek çağrı 1 saat ile sınırlı");
+// 9) rozetler: oyun çeşitliliği, saat, gece/erken
+var k=Z.bos(); ["kok","uykucu","varil-dagi"].forEach(function(x){gun(k,x,T(2026,3,1),30)}); eq(!!k.rozet.oyun3,true,"3 oyun rozeti");
+var l=Z.bos(); gun(l,"kok",T(2026,3,1,23)); eq(!!l.rozet.gece,true,"gece kuşu"); eq(!!l.rozet.erken,false,"erken değil");
+var m=Z.bos(); gun(m,"kok",T(2026,3,1,6)); eq(!!m.rozet.erken,true,"erken kalkan");
+var n=Z.bos(); gun(n,"kule-kum",T(2026,3,1),1800); eq(!!n.rozet.sadik,true,"sadık"); eq(!!n.rozet.maraton,true,"maraton");
+// 10) temizle: bozuk kayıtlar
+[null,undefined,[],"x",42,{},{seri:"a"},{gun:{"__proto__":{sn:5},"2026-01-01":{sn:"abc",o:{"kok":-1,"zz":5}}}},{seri:{sayi:-5,en:1e99,son:"bozuk"},rozet:{x:"y",ilk:5},toplam:"9e99"}].forEach(function(r,ix){
+  var c; try{c=Z.temizle(r);eq(typeof c.toplam==="number"&&isFinite(c.toplam)&&c.toplam>=0,true,"temiz toplam "+ix);eq(c.seri.sayi>=0&&c.seri.sayi<=100000,true,"temiz seri "+ix)}catch(x){bad.push("istisna "+ix+": "+x)}});
+eq(({}).sn,undefined,"prototip kirlenmedi");
+// 11) localStorage kayıt-yükle bozuk JSON
+localStorage.setItem(Z.KEY,"{bozuk"); eq(Z.yukle().seri.sayi,0,"bozuk JSON → boş"); localStorage.setItem(Z.KEY,"null"); eq(Z.yukle().toplam,0,"null → boş");
+var q=Z.bos(); gun(q,"kok",T(2026,6,1)); Z.kaydet(q); eq(Z.yukle().seri.sayi,1,"kaydet-yükle"); Z.sifirla(); eq(Z.yukle().toplam,0,"sıfırla");
+// 12) gün geçmişi kırpma
+var r=Z.bos(); for(var s=0;s<200;s++){gun(r,"kok",new Date(2026,0,1+s,12))} eq(Object.keys(r.gun).length<=120,true,"geçmiş 120 gün ile sınırlı"); eq(r.seri.sayi,200,"200 gün seri"); eq(!!r.rozet.seri100,true,"seri100");
+// 13) rozet tanımları: benzersiz id, tr+en, her test fonksiyonu boş kayıtta false
+var ids={};Z.ROZET.forEach(function(x){eq(!!ids[x.id],false,"tekrarlı id "+x.id);ids[x.id]=1;eq(!!(x.tr&&x.en&&x.atr&&x.aen&&x.ikon),true,"metin eksik "+x.id);eq(x.test(Z.bos()),false,"boşta açık "+x.id)});
+eq(Z.OYUNLAR.length,15,"15 oyun");
+document.getElementById("o").textContent="gecen: "+ok+"\nbasarisiz: "+bad.length+"\n"+bad.join("\n");document.title=bad.length?"BASARISIZ":"TAMAM";
+</script>

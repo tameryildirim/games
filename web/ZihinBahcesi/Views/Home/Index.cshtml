@@ -1,0 +1,178 @@
+@model List<Oyun>
+@inject ZihinBahcesi.Services.AyarServisi Ayar
+@{
+    var mesaj = TempData["Mesaj"] as string;
+    var hata = TempData["Hata"] as string;
+    int Say(Seviye s) => Model.Count(o => o.Seviye == s);
+    string SayiEtiket(Seviye s) => Say(s) > 0 ? Say(s) + " oyun" : "Yakında";
+    var vitrin = Model.Where(o => !string.IsNullOrEmpty(o.Resim)).Take(3).ToList();
+    string Nokta(int n) => new string('●', n) + new string('○', 3 - n);
+}
+
+<div class="hero">
+  <div class="kap">
+    <div>
+      <span class="etiket">Öğreten · düşündüren · eğlendiren</span>
+      <h1>Oynarken <em>düşünmeyi</em> öğreten oyunlar</h1>
+      <p class="alt">Ortaokuldan yetişkinliğe her yaş için mantık, planlama ve örüntü becerilerini geliştiren, bin bölümlük zihin oyunları. Reklam yok, kayıt yok, internet olmadan da çalışır.</p>
+      <div class="dugmeler">
+        <a class="btn ana" href="#oyunlar">▶ Oyunları keşfet</a>
+        <a class="btn ikinci" href="#ogretmen">Öğretmen ve veliler için</a>
+      </div>
+      <div class="rakamlar">
+        <div><b>@Model.Count</b><span>hazır oyun</span></div>
+        <div><b>1000</b><span>bölüm / oyun</span></div>
+        <div><b>16</b><span>dil</span></div>
+        <div><b>0</b><span>reklam</span></div>
+      </div>
+    </div>
+    <div class="hero-gorsel" aria-hidden="true">
+      @for (var i = 0; i < vitrin.Count; i++)
+      {
+          <div class="tel t@(i + 1)"><img src="@vitrin[i].Resim" alt="" @(i == 1 ? "fetchpriority=high" : "")></div>
+      }
+    </div>
+  </div>
+</div>
+
+<section id="oyunlar">
+  <div class="kap">
+    <span class="etiket">Oyun kütüphanesi</span>
+    <h2>Seviyeni seç, oynamaya başla</h2>
+    <p class="giris">Oyunlar üç seviyede toplanır. Her seviye bir öncekinin üzerine kurulur; öğrenci hazır olduğunda bir üst basamağa geçer.</p>
+
+    <div class="sekmeler" role="tablist" aria-label="Oyun seviyeleri" id="sekmeler">
+      <button class="sekme" role="tab" data-seviye="basit" aria-selected="true"><span class="sim" aria-hidden="true">🌱</span><span><strong>Basit</strong><small>Ortaokul ve lise · başlangıç</small></span><span class="sayi">@SayiEtiket(Seviye.Basit)</span></button>
+      <button class="sekme" role="tab" data-seviye="orta" aria-selected="false"><span class="sim" aria-hidden="true">🌿</span><span><strong>Orta</strong><small>Daha uzun düşünme gerektirir</small></span><span class="sayi">@SayiEtiket(Seviye.Orta)</span></button>
+      <button class="sekme" role="tab" data-seviye="gelismis" aria-selected="false"><span class="sim" aria-hidden="true">🌳</span><span><strong>Gelişmiş</strong><small>Kapsamlı, derin oyunlar</small></span><span class="sayi">@SayiEtiket(Seviye.Gelismis)</span></button>
+    </div>
+    <div class="seviye-not" id="seviyeNot"></div>
+
+    <div class="filtre" id="filtre" role="group" aria-label="Beceriye göre süz">
+      <button class="fil" data-b="hepsi" aria-pressed="true">Hepsi</button>
+      <button class="fil" data-b="mantik" aria-pressed="false">🧠 Mantık</button>
+      <button class="fil" data-b="planlama" aria-pressed="false">🗺️ Planlama</button>
+      <button class="fil" data-b="uzamsal" aria-pressed="false">🧩 Uzamsal düşünme</button>
+      <button class="fil" data-b="oruntu" aria-pressed="false">🔁 Örüntü</button>
+      <button class="fil" data-b="sabir" aria-pressed="false">⏳ Sabır</button>
+    </div>
+
+    <div class="izgara" id="izgara" aria-live="polite">
+      @foreach (var o in Model)
+      {
+          var guclu = o.Beceriler.Where(b => b.puan >= 3).ToList();
+          <article class="kart" style="--renk:@o.Renk" data-seviye="@o.Seviye.ToString().ToLowerInvariant()" data-beceri="@string.Join(' ', guclu.Select(b => b.anahtar))">
+            <div class="gor">
+              @if (!string.IsNullOrEmpty(o.Resim)) { <img src="@o.Resim" alt="@o.Ad oyununun ana ekranı" loading="lazy" width="1290" height="2700"> }
+            </div>
+            <div class="ic">
+              <div class="tur">@o.Tur</div>
+              <h3>@o.Ad</h3>
+              <div class="beceri" aria-label="Öne çıkan beceriler">@foreach (var b in guclu) { <span>@b.ad</span> }</div>
+              <p>@o.Ozet</p>
+              <ul>@foreach (var x in o.OzellikListesi) { <li>@x</li> }</ul>
+              <div class="alt"><a class="btn ana" href="/oyna/@o.Slug">▶ Oyna</a><span class="yas">@o.Yas</span></div>
+            </div>
+          </article>
+      }
+      <div class="kart yakinda gizle" id="bosSonuc" data-seviye="*"><div class="b">🔍</div><h3>Bu beceride oyun yok</h3><p>Süzgeci değiştirin ya da "Hepsi" seçin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="neden" id="neden">
+  <div class="kap">
+    <span class="etiket">Neden @(Ayar.Al("SiteBasligi", "Zihin Bahçesi"))?</span>
+    <h2>Eğlence ile öğrenmeyi bir arada tutan altı şey</h2>
+    <p class="giris">Her oyun aynı çekirdek üzerinde çalışır; bu yüzden hangisini açarsanız açın aynı rahatlığı ve güveni bulursunuz.</p>
+    <div class="nedenler">
+      <div class="neden-k"><div class="s">♾️</div><h3>1000 bölüm, yavaş yavaş zorlaşan</h3><p>Zorluk bir merdiven gibi yükselir: arada nefes alınan kolay bölümler, ara sıra zor sınavlar. Çocuk bunalmaz, sıkılmaz.</p></div>
+      <div class="neden-k"><div class="s">📅</div><h3>Günün bulmacası ve seri</h3><p>Her gün herkese aynı bulmaca. Çözenler sonucu emojiyle arkadaşlarına gönderir, seri tutmak alışkanlık olur.</p></div>
+      <div class="neden-k"><div class="s">🗺️</div><h3>Harita, sandık ve koleksiyon</h3><p>Yirmişer bölümlük bölgeler, yıldızla açılan sandıklar, albüm ve rozetler küçük hedefler koyar.</p></div>
+      <div class="neden-k"><div class="s">💡</div><h3>Öğreten bilgi kartları</h3><p>Yeni bir mekanik tanıtılırken kısa bir bilgi kartı ve mini soru çıkar. Oyun, öğretici bir ders gibi akar.</p></div>
+      <div class="neden-k"><div class="s">♿</div><h3>Herkes için erişilebilir</h3><p>Büyük yazı, yüksek karşıtlık, renk körü modu ve azaltılmış hareket. Dokunma hedefleri rahat, 44 piksel ve üstü.</p></div>
+      <div class="neden-k"><div class="s">🔒</div><h3>Güvenli ve çevrimdışı</h3><p>Hesap yok, reklam yok; oyun ilerlemesi yalnızca cihazınızda saklanır. İsteğe bağlı hava durumu özelliği açılırsa yalnızca şehir adı bir hava servisine gönderilir. Bir kez açıldıktan sonra internet olmadan da oynanır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beceri">
+  <div class="kap">
+    <span class="etiket">Hangi oyun neyi geliştirir?</span>
+    <h2>Beceri haritası</h2>
+    <p class="giris">Oyunlar tek bir beceriye odaklanmaz, ama her birinin öne çıkan yönleri vardır. Öğretmenler ders hedefine göre oyun seçebilir.</p>
+    <div class="tablo">
+      <table>
+        <thead><tr><th>Oyun</th><th>🧠 Mantık</th><th>🗺️ Planlama</th><th>🧩 Uzamsal</th><th>🔁 Örüntü</th><th>⏳ Sabır</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model)
+        {
+            <tr><td>@o.Ad</td>@foreach (var b in o.Beceriler) { <td><span class="nokta" aria-label="@b.puan / 3">@Nokta(b.puan)</span></td> }</tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="neden ogretmen" id="ogretmen">
+  <div class="kap">
+    <div>
+      <span class="etiket">Öğretmen &amp; veli</span>
+      <h2>Çocuğunuzun ne öğrendiğini görün</h2>
+      <p class="giris" style="margin-bottom:0">Her oyunda, çarpım işlemi sorulan bir kapının arkasında bir öğretmen/veli ekranı bulunur. Çocuk yanlışlıkla açamaz.</p>
+      <ul>
+        <li><span class="i">📊</span><span><b>Beceri puanları</b>Mantık, planlama, örüntü gibi becerilerde ilerleme.</span></li>
+        <li><span class="i">⏱️</span><span><b>Oyun süresi</b>Ne kadar oynandığı; ekran süresi konusunda şeffaflık.</span></li>
+        <li><span class="i">☕</span><span><b>Mola hatırlatıcısı</b>Uzun oyunda kendiliğinden mola önerir.</span></li>
+        <li><span class="i">🧭</span><span><b>Öğretmenin hedef bölümü</b>Arkadaş bağlantısı ile belirli bir bölüm paylaşılır; öğrencinin kendi ilerlemesi bozulmaz.</span></li>
+      </ul>
+    </div>
+    <div class="pano" aria-label="Örnek öğretmen ekranı">
+      <h4>Örnek öğretmen ekranı</h4>
+      <div class="cubuk"><span>🧠 Mantık</span><i><b style="width:78%"></b></i><span>78</span></div>
+      <div class="cubuk"><span>🗺️ Planlama</span><i><b style="width:62%"></b></i><span>62</span></div>
+      <div class="cubuk"><span>🧩 Uzamsal</span><i><b style="width:85%"></b></i><span>85</span></div>
+      <div class="cubuk"><span>🔁 Örüntü</span><i><b style="width:54%"></b></i><span>54</span></div>
+      <div class="cubuk"><span>⏳ Sabır</span><i><b style="width:70%"></b></i><span>70</span></div>
+      <small>Örnek değerlerdir; gerçek ekran oyunun içindedir.</small>
+    </div>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="kap" style="max-width:820px">
+    <span class="etiket">Sıkça sorulanlar</span>
+    <h2>Merak edilenler</h2>
+    <details><summary>Oyunlar ücretsiz mi, reklam var mı?</summary><p>Hiç reklam yok ve oyunların içinde satın alma yok. Oyun içi ödüller yalnızca bölüm bitirince kazanılır.</p></details>
+    <details><summary>Telefona yüklemem gerekiyor mu?</summary><p>Hayır. Tarayıcıdan açılır. İsterseniz tarayıcı menüsünden "Ana ekrana ekle" ile uygulama gibi kullanabilirsiniz.</p></details>
+    <details><summary>İnternetsiz çalışır mı?</summary><p>Evet. Oyun bir kez açıldıktan sonra çevrimdışı da çalışır. İlerleme cihazda saklanır.</p></details>
+    <details><summary>Hangi yaşlar için uygun?</summary><p>Basit seviye ortaokul ve lise öğrencileri için tasarlandı. Daha küçük çocuklar da bir yetişkinle birlikte oynayabilir.</p></details>
+    <details><summary>Hangi dillerde?</summary><p>Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, İspanyolca, Portekizce, Felemenkçe, Lehçe, Rusça, Çince, Japonca, Korece, Arapça, Hintçe ve Endonezce. Her oyunun içinden dil değiştirilir.</p></details>
+    <details><summary>İlerlemem kaybolur mu?</summary><p>İlerleme bu cihazın tarayıcısında saklanır. Tarayıcı verilerini temizlerseniz silinir. Başka cihaza otomatik aktarılmaz.</p></details>
+    <details><summary>Bu site hakkımda hangi bilgileri saklıyor?</summary><p>Çerez izni verirseniz ziyaret istatistikleri (IP adresi, cihaz, tarayıcı, dil, gezilen sayfalar) saklanır. Reddederseniz yalnızca anonim sayım yapılır. Oyunların içindeki ilerleme sunucuya gönderilmez. Ayrıntılar için <a href="/gizlilik">Gizlilik ve çerezler</a> sayfasına bakın.</p></details>
+  </div>
+</section>
+
+<section class="neden iletisim" id="iletisim">
+  <div class="kap">
+    <div>
+      <span class="etiket">İletişim</span>
+      <h2>Bize yazın</h2>
+      <p class="giris" style="margin-bottom:0">Öneri, hata bildirimi ya da okulunuzda kullanım için sorularınızı yazabilirsiniz. Hangi oyunların eklenmesini istediğinizi de söyleyin.</p>
+    </div>
+    <form class="iletisim-form" method="post" action="/iletisim">
+      @Html.AntiForgeryToken()
+      @if (!string.IsNullOrEmpty(mesaj)) { <div class="bildirim iyi" role="status">@mesaj</div> }
+      @if (!string.IsNullOrEmpty(hata)) { <div class="bildirim kotu" role="alert">@hata</div> }
+      <div class="alan"><label for="ad">Adınız</label><input id="ad" name="Ad" maxlength="80" required autocomplete="name"></div>
+      <div class="alan"><label for="ep">E-posta</label><input id="ep" name="Eposta" type="email" maxlength="160" required autocomplete="email"></div>
+      <div class="alan"><label for="rol">Siz kimsiniz?</label>
+        <select id="rol" name="Rol"><option>Veli</option><option>Öğretmen</option><option>Öğrenci</option><option>Diğer</option></select></div>
+      <div class="alan"><label for="mt">Mesajınız</label><textarea id="mt" name="Metin" maxlength="3000" required></textarea></div>
+      <div class="bal" aria-hidden="true"><label>Bu alanı boş bırakın<input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn ana" type="submit">Gönder</button>
+      <span class="kucuk-not">Mesajınız yalnızca size dönüş yapmak için saklanır. <a href="/gizlilik">Gizlilik</a></span>
+    </form>
+  </div>
+</section>

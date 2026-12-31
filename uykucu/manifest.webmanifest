@@ -1,0 +1,13 @@
+{
+  "name": "Uykucu",
+  "short_name": "Uykucu",
+  "description": "Uyuyan kedinin rüyalarında gez. Her gün beş yeni rüya.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d1838",
+  "theme_color": "#2b2350",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

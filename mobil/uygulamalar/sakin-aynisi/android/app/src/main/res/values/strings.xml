@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sakın Aynısı</string>
+    <string name="title_activity_main">Sakın Aynısı</string>
+    <string name="package_name">com.bygatech.sakinaynisi</string>
+    <string name="custom_url_scheme">com.bygatech.sakinaynisi</string>
+</resources>

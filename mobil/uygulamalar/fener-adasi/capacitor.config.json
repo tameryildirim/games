@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.feneradasi",
+    "appName":  "Fener Adası",
+    "webDir":  "www",
+    "backgroundColor":  "#0a1828",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0a1828"
+            }
+}

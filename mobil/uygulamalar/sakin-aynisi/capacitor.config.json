@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.sakinaynisi",
+    "appName":  "Sakın Aynısı",
+    "webDir":  "www",
+    "backgroundColor":  "#7c3aed",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#7c3aed"
+            }
+}

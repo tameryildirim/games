@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0f2a">
+<meta name="description" content="Pixel Düello — aynı bulmaca, iki rakip. İlk bitiren turu alır. Bota karşı, iki kişi, günlük düello ve meydan okuma.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pixel Düello</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne" class="tek menu">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik"></div>
+    <button id="b-duraklat" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <div id="hud" role="status" aria-live="off"></div>
+  <main id="alan">
+    <section class="tahta" id="t2"><div class="ic" id="ic2"></div><div class="afis" id="af2"></div></section>
+    <div id="arenaK"><canvas id="arena" width="160" height="56" aria-hidden="true"></canvas></div>
+    <section class="tahta" id="t1"><div class="ic" id="ic1"></div><div class="afis" id="af1"></div></section>
+  </main>
+  <div id="katman" class="gizli"></div>
+</div>
+<script src="bulmaca.js"></script>
+<script src="dil.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="ogretici.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

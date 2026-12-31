@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2a0a1c">
+<meta name="description" content="Hangi Torba — bilyeler tek tek çekilirken hangi torbadan geldiklerini en az bilyeyle, yanılmadan bil. Olasılık ve kanıt oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Hangi Torba</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+<style>a#b-ana[href="/"]{visibility:hidden;pointer-events:none}a.ck-ana{display:none!important}</style></head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">HANGİ TORBA</div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div class="hb"><small id="l-puan">PUAN</small><b id="v-puan">0</b></div>
+    <div class="hb"><small id="l-soru">SORU</small><b id="v-soru">1/8</b></div>
+    <div class="hb"><small id="l-seri">SERİ</small><b id="v-seri">0</b></div>
+    <div class="hb can"><small id="l-can">CAN</small><b id="v-can">♥♥♥</b></div>
+  </section>
+  <div id="seri-cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Seri"><div id="seri-ic"></div><span id="seri-x"></span></div>
+  <main id="alan">
+    <div id="oyun-kap" class="gizli">
+      <div id="gizli-satir" dir="ltr">
+        <div id="kip" role="status"></div>
+        <div id="gizli-torba" role="img" aria-label="Gizli torba"><span class="soru-isareti">?</span></div>
+        <div id="cip"></div>
+      </div>
+      <div id="torbalar" dir="ltr" role="group"></div>
+      <div id="cikis" aria-hidden="true"></div>
+      <div id="serit-kap" dir="ltr">
+        <div id="bayraklar" aria-hidden="true"><div class="bayrak-ust"></div><div class="bayrak-alt"></div></div>
+        <ol id="serit" role="log" aria-live="polite"></ol>
+      </div>
+      <div id="son-cubuk" class="gizli"><div id="son-ic"></div></div>
+      <div id="geri-bildirim" role="status" aria-live="polite"></div>
+      <div id="araclar" dir="ltr">
+        <button id="b-mercek" type="button" class="arac"><span class="ik">🔍</span><span id="b-mercek-ad">Mercek</span><i id="b-mercek-n"></i></button>
+        <button id="b-atla" type="button" class="arac" aria-label="Geç">▶</button>
+        <button id="b-onay" type="button" class="arac onay gizli"><span class="ik">✓</span><span id="b-onay-ad">Onayla</span></button>
+      </div>
+      <div id="geri" class="gizli"></div>
+      <div id="kavram" class="gizli" role="status"></div>
+    </div>
+    <div id="ipucu" class="gizli" role="status"></div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="demo.js"></script>
+<script src="ogretici.js"></script>
+<script>HTIC.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>
+

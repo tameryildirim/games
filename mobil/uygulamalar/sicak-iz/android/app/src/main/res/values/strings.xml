@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sıcak İz</string>
+    <string name="title_activity_main">Sıcak İz</string>
+    <string name="package_name">com.bygatech.sicakiz</string>
+    <string name="custom_url_scheme">com.bygatech.sicakiz</string>
+</resources>

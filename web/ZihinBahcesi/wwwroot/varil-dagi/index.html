@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0820">
+<meta name="description" content="Varil Dağı — pixel arcade tırmanış. Fıçıları aş, merdivenleri çık, kediyi kurtar.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Varil Dağı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" class="ub" href="/" aria-label="Ana sayfa" title="Ana sayfa">🏠</a>
+    <div id="baslik">VARİL DAĞI</div>
+    <button id="b-duraklat" class="ub" type="button" aria-label="Duraklat">⏸</button>
+  </header>
+  <main id="alan"><canvas id="tuval" width="224" height="256"></canvas><div id="hud-et" class="gizli" aria-hidden="true"><span></span><span></span><span></span></div><div id="ipucu" class="gizli"></div>
+    <div id="oto" class="gizli"><div id="oto-yazi" role="status" aria-live="polite"></div><button id="oto-atla" type="button" data-t="atla">Skip</button></div>
+  </main>
+  <div id="kontrol" class="gizli">
+    <div class="grup">
+      <button class="kb" data-k="l" type="button" aria-label="◀">◀</button>
+      <button class="kb" data-k="r" type="button" aria-label="▶">▶</button>
+    </div>
+    <div class="grup dikey">
+      <button class="kb" data-k="u" type="button" aria-label="▲">▲</button>
+      <button class="kb" data-k="d" type="button" aria-label="▼">▼</button>
+    </div>
+    <button class="kb buyuk" data-k="z" type="button">ZIPLA</button>
+  </div>
+  <div id="katman" class="gizli"></div>
+</div>
+<div id="parmak" class="gizli" aria-hidden="true">👆</div>
+<script src="dil/dil.js"></script>
+<script src="dil/tr.js"></script><script src="dil/en.js"></script><script src="dil/de.js"></script><script src="dil/fr.js"></script>
+<script src="dil/it.js"></script><script src="dil/es.js"></script><script src="dil/pt.js"></script><script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script><script src="dil/ru.js"></script><script src="dil/zh.js"></script><script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script><script src="dil/ar.js"></script><script src="dil/hi.js"></script><script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="cekim.js"></script>
+<script src="yardim.js"></script>
+<script src="ornek.js"></script>
+<script src="game.js"></script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

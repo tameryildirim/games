@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2350">
+<meta name="description" content="Uykucu — uyuyan kedinin rüyalarında gez. Her gün beş yeni rüya.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Uykucu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <canvas id="tuval"></canvas>
+
+  <header id="ust" class="gizli">
+    <button id="b-geri" class="ust-dugme gizli" type="button" data-t-aria="ui.odayaDon">✕</button>
+    <div id="baslik-kutu">
+      <div id="baslik"></div>
+      <div id="alt-baslik"></div>
+      <div id="sure-cubuk" class="gizli"><div id="sure-dolu"></div></div>
+      <div id="sure-sn" aria-hidden="true"></div>
+    </div>
+    <span id="can" class="can" role="status">🐾 5</span>
+    <button id="b-ses" class="ust-dugme" type="button" data-t-aria="ui.ses">🔊</button>
+    <button id="b-ayar" class="ust-dugme" type="button" data-t-aria="ui.ayarlar">⚙️</button>
+  </header>
+
+  <div id="bilgi" class="gizli" aria-live="polite"></div>
+
+  <footer id="alt" class="gizli">
+    <button id="b-ipucu" class="yuvarlak" type="button" data-t-aria="ui.ipucu">💡</button>
+    <button id="b-bastan" class="yuvarlak" type="button" data-t-aria="ui.bastanBasla">⟲</button>
+  </footer>
+
+  <footer id="oda-alt" class="gizli">
+    <button id="b-album" class="yuvarlak" type="button" data-t-aria="ui.album">📓</button>
+    <button id="b-sonraki" class="birincil" type="button">💭 <span id="b-sonraki-yazi"></span></button>
+    <button id="b-paylas" class="birincil gizli" type="button"><span data-t="ui.paylas"></span></button>
+    <!-- 🗺️ harita düğmesi buraya cekim.js ile eklenir (Cekicilik.dugme); aşağıdaki iki düğme tuvaldeki sandığın ve çerçevenin üstünde durur -->
+    <button id="b-sandik-oda" class="cek-tuval-dugme" type="button" data-t-aria="cek.oyuncakSandik"></button>
+    <button id="b-cerceve" class="cek-tuval-dugme" type="button" data-t-aria="ui.album"></button>
+    <!-- asılı kâğıt ay (Ay Rüyası): ilk rüya bitince görünür; etiket durumla değişir (cekim.js) -->
+    <button id="b-ay" class="cek-tuval-dugme gizli" type="button"></button>
+  </footer>
+
+  <div id="ipucu" class="gizli" aria-live="polite"></div>
+  <div id="egitim-yazi" class="gizli" aria-live="polite"></div>
+  <button id="b-ornek-gec" class="gizli" type="button" data-t="demo.gec"></button>
+
+  <section id="giris" class="katman">
+    <div class="giris-kutu">
+      <div class="logo">🌙</div>
+      <h1 data-t="ui.baslik">Uykucu</h1>
+      <p class="giris-alt" data-t="ui.giris1"></p>
+      <p class="giris-alt2" data-t="ui.giris2"></p>
+      <label class="ad-etiket" for="ad-giris" data-t="ui.adSor"></label>
+      <input id="ad-giris" type="text" maxlength="24" autocomplete="off" spellcheck="false" data-t-yer="ui.adYer">
+      <button id="b-basla" class="birincil buyuk" type="button" data-t="ui.basla"></button>
+      <button id="b-ornek" class="ikincil" type="button" data-t="ui.ornek"></button>
+      <div class="giris-sira">
+        <button id="b-giris-album" class="ikincil" type="button">📓 <span data-t="ui.album"></span></button>
+        <button id="b-ayarlar" class="ikincil" type="button">⚙️ <span data-t="ui.ayarlar"></span></button>
+      </div>
+      <button id="b-dil" class="dil-dugme" type="button">🌐</button>
+    </div>
+  </section>
+
+  <section id="kart" class="alt-kart gizli" role="dialog" aria-modal="false">
+    <div class="kart">
+      <div id="kart-ust"></div>
+      <div id="kart-rozet" class="gizli"></div>
+      <div id="kart-ikon"></div>
+      <h2 id="kart-baslik"></h2>
+      <div id="yildizlar"></div>
+      <p id="kart-metin"></p>
+      <p id="kart-serit" class="kart-serit gizli"></p>
+      <div id="kart-dugmeler"></div>
+    </div>
+  </section>
+
+  <section id="album" class="katman gizli" role="dialog" aria-labelledby="album-baslik">
+    <div class="kart album-kart">
+      <div class="album-ust">
+        <h2 id="album-baslik"></h2>
+        <button id="b-album-kapat" class="album-kapat" type="button" data-t-aria="ui.kapat">✕</button>
+      </div>
+      <button id="b-album-cek" class="album-cek" type="button" hidden></button>
+      <div id="album-liste"></div>
+    </div>
+  </section>
+
+  <!-- Sayfa paylaşımı, paylaşım menüsü resim alamıyorsa: yazı panoya gider, resim yalnız "Resmi kaydet"e basınca iner (album.js) -->
+  <section id="paylas-kutu" class="katman gizli" role="dialog" aria-modal="true" aria-labelledby="paylas-baslik">
+    <div class="kart paylas-kart">
+      <h2 id="paylas-baslik" data-t="ui.paylas"></h2>
+      <img id="paylas-resim" alt="">
+      <div class="paylas-dugmeler">
+        <button id="b-resim-kaydet" class="birincil" type="button" data-t="cek.resmiKaydet"></button>
+        <button id="b-paylas-kapat" class="ikincil" type="button" data-t="ui.kapat"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="dil-liste" class="gizli" role="listbox"></div>
+</div>
+
+<script src="dil/dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="dil/ek.js"></script>
+<script src="dil/mantik.js"></script>
+<script src="dil/cekim.js"></script>
+<script src="dil/egitim.js"></script>
+<script src="dil/karakter.js"></script>
+<script src="can.js"></script>
+<script src="zorluk.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="ruya/arac.js"></script>
+<script src="ruya/yun.js"></script>
+<script src="ruya/yercekimi.js"></script>
+<script src="ruya/golge.js"></script>
+<script src="ruya/kutular.js"></script>
+<script src="ruya/kanepe.js"></script>
+<script src="ruya/balik.js"></script>
+<script src="ruya/yastik.js"></script>
+<script src="ruya/tektas.js"></script>
+<script src="ruya/mobilya.js"></script>
+<script src="ruya/sifre.js"></script>
+<script src="hava.js"></script>
+<script src="oda.js"></script>
+<script src="album.js"></script>
+<script src="cekim.js"></script>
+<script src="game.js"></script>
+<script src="ayarlar.js"></script>
+<script src="egitim/ornek-oynanis.js"></script>
+<script>dilUygula(); metinleriYenile();</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.ucsaniye",
+    "appName":  "Üç Saniye",
+    "webDir":  "www",
+    "backgroundColor":  "#0d1424",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0d1424"
+            }
+}

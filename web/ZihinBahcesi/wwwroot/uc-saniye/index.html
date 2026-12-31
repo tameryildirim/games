@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1424">
+<meta name="description" content="Üç Saniye — her turda üç saniyen var. Kurallar birikir, eskileri unutma. Pixel refleks ve mantık oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Üç Saniye</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tema="gece">
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">ÜÇ SANİYE</div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div class="hb"><small id="l-puan">PUAN</small><b id="v-puan">0</b></div>
+    <div class="hb"><small id="l-tur">TUR</small><b id="v-tur">1</b></div>
+    <div class="hb"><small id="l-seri">SERİ</small><b id="v-seri">x1</b></div>
+    <div class="hb can"><small id="l-can">CAN</small><b id="v-can">♥♥♥</b></div>
+  </section>
+  <div id="zaman" role="progressbar" aria-label="Süre"><div id="zaman-ic"></div><span id="zaman-sn">3.0</span></div>
+  <div id="kurallar" aria-label="Kurallar"></div>
+  <main id="alan">
+    <div id="tahta" class="gizli"></div>
+    <button id="b-atla" type="button" class="gizli">ATLA</button>
+    <div id="ipucu" class="gizli" role="status"></div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="cekim.js"></script>
+<script src="game.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

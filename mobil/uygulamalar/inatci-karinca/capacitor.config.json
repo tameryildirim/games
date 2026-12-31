@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.inatcikarinca",
+    "appName":  "İnatçı Karınca",
+    "webDir":  "www",
+    "backgroundColor":  "#b45309",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#b45309"
+            }
+}

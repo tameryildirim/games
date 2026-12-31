@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Taş Tapınağı</string>
+    <string name="title_activity_main">Taş Tapınağı</string>
+    <string name="package_name">com.bygatech.tapinak</string>
+    <string name="custom_url_scheme">com.bygatech.tapinak</string>
+</resources>

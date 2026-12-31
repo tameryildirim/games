@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Simit Sarayı · İstanbul'da bir simit tezgâhı: aynı ürünleri birleştir, müşterilere yetiştir.">
+<title>Simit Sarayı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+<style>a#b-ana[href="/"]{visibility:hidden;pointer-events:none}a.ck-ana{display:none!important}</style></head>
+<body>
+<div id="uygulama">
+  <header id="ust">
+    <div id="baslik-kutu">
+      <div id="tezgah-ad" role="button" tabindex="0">Tezgâhım ✏️</div>
+      <div id="mahalle-ad">Balat Sabahı</div>
+    </div>
+    <div id="ust-dugmeler">
+      <span id="hava" class="hava"></span>
+      <button id="b-ses" type="button" aria-label="Ses" data-t-aria="ui.ses">🔊</button>
+      <button id="b-defter" type="button" aria-label="Defter" data-t-aria="ui.defter">📒</button>
+      <button id="b-dil-oyun" type="button" aria-label="Dil" data-t-aria="ui.dil">🌐</button>
+    </div>
+  </header>
+
+  <div id="hud">
+    <div id="sure" class="gosterge sure"><span id="sure-yazi">⏱ 90</span><div class="cubuk"><div id="sure-dolu"></div></div></div>
+    <span id="para" class="gosterge">💰 0</span>
+    <span id="kalp" class="gosterge kalp">❤ 0</span>
+    <span id="cay" class="gosterge cay">☕ 2</span>
+    <span id="usta-yildiz" class="gosterge usta-yildiz"></span>
+  </div>
+  <div id="sira" class="bos"><span id="sira-etiket"></span><div id="sira-liste"></div></div>
+
+  <main id="sahne">
+    <canvas id="tuval"></canvas>
+    <div id="soz" class="gizli"></div>
+  </main>
+
+  <footer id="alt">
+    <button id="b-ipucu" type="button"><span class="i">💡</span> <span data-t="ui.ipucu">İpucu</span></button>
+    <button id="b-geri-al" class="usta-dugme" type="button"><span class="i">↩</span> <span data-t="ui.geriAl">Geri al</span></button>
+    <button id="b-usta-bastan" class="usta-dugme" type="button"><span class="i">⟲</span> <span data-t="ui.bastanKisa">Baştan</span></button>
+    <button id="b-mola" type="button"><span class="i">⏸</span> <span data-t="ui.mola">Mola</span></button>
+  </footer>
+
+  <div id="ipucu-balon" class="gizli" role="status" aria-live="polite"></div>
+  <div id="egitim-yazi" class="gizli"></div>
+  <div id="el-imleci" class="gizli"><svg viewBox="0 0 40 70" width="40" height="70" aria-hidden="true"><path d="M13 6 Q13 0 20 0 Q27 0 27 6 L27 30 Q38 30 40 40 L40 66 L6 66 Q2 50 13 38 Z" fill="#fbe3cf" stroke="#7a5038" stroke-width="2"/><ellipse cx="20" cy="8" rx="4" ry="5" fill="#fff" opacity=".7"/></svg></div>
+  <button id="b-ornek-gec" class="ikincil" type="button"><span data-t="ui.gec">Geç</span> ✕</button>
+
+  <div id="giris" class="katman">
+    <div class="ana-ust">
+      <button id="b-dil" class="ikincil ana-dil" type="button">🌐 Türkçe</button>
+      <button id="b-ayarlar" class="ikincil simge-dugme" type="button" aria-label="Ayarlar" data-t-aria="ui.ayarlar">⚙️</button>
+    </div>
+    <div class="giris-ic">
+      <div class="ana-baslik">
+        <canvas id="logo" width="120" height="120" aria-hidden="true"></canvas>
+        <h1 data-t="ui.baslik">Simit Sarayı</h1>
+      </div>
+      <div id="ana-kaptan" class="ana-kaptan"><div id="kaptan-balon" class="kaptan-balon" role="status"></div></div>
+      <button id="b-gunluk" class="ana-kart gizli" type="button">📅 <span data-t="ck.gunluk">Günün bulmacası</span></button>
+      <button id="b-basla" class="birincil ana-genis" type="button">▶ <span data-t="ui.basla">Mesaiye başla</span></button>
+      <button id="b-usta" class="ana-kart" type="button">🧩 <span data-t="ui.usta">Usta bulmacası</span></button>
+      <button id="b-sandik-serit" class="ana-serit gizli" type="button"></button>
+      <button id="b-ornek" class="metin-dugme" type="button">▶ <span data-t="ck.nasil">Nasıl oynanır?</span></button>
+    </div>
+    <nav id="sekme-cubugu" class="sekme-cubugu">
+      <button id="s-ana" class="etkin" type="button" aria-current="page"><span class="sekme-simge" aria-hidden="true">🏠</span><span data-t="ck.ana">Ana</span></button>
+      <button id="s-harita" type="button"><span class="sekme-simge" aria-hidden="true">🗺️</span><span data-t="ck.harita">Harita</span><span class="sekme-nokta" hidden></span></button>
+      <button id="s-album" type="button"><span class="sekme-simge" aria-hidden="true">📔</span><span data-t="ck.album">Albüm</span><span class="sekme-nokta" hidden></span></button>
+      <button id="b-giris-defter" type="button"><span class="sekme-simge" aria-hidden="true">📒</span><span data-t="ui.defter">Defter</span></button>
+    </nav>
+  </div>
+
+  <div id="ayar-menu" class="katman gizli">
+    <div class="kart ayar-menu-kart" role="dialog" aria-modal="true" aria-labelledby="am-baslik">
+      <h2 id="am-baslik">⚙️ <span data-t="ui.ayarlar">Ayarlar</span></h2>
+      <button id="am-erisim" class="am-satir" type="button"><span class="i" aria-hidden="true">♿</span><span data-t="ck.erisim">Erişilebilirlik ve ses</span><span class="ak-ok" aria-hidden="true"></span></button>
+      <button id="am-isim" class="am-satir" type="button"><span class="i" aria-hidden="true">✏️</span><span data-t="ui.isimler">Müdavim isimleri</span><span class="ak-ok" aria-hidden="true"></span></button>
+      <button id="am-ogretmen" class="am-satir" type="button"><span class="i" aria-hidden="true">🎓</span><span data-t="ck.ogretmen">Öğretmen / veli</span><span class="ak-ok" aria-hidden="true"></span></button>
+      <button id="am-ornek" class="am-satir" type="button"><span class="i" aria-hidden="true">▶</span><span data-t="ui.ornek">Örnek oynanış</span><span class="ak-ok" aria-hidden="true"></span></button>
+      <button id="am-kapat" class="birincil" type="button" data-t="ui.kapat">Kapat</button>
+    </div>
+  </div>
+
+  <div id="gec-teklif" class="gec-teklif gizli" role="status">
+    <p id="gec-yazi"></p>
+    <button id="gec-dugme" class="ikincil" type="button"></button>
+    <button id="gec-kapat" class="gec-kapat" type="button" aria-label="Kapat" data-t-aria="ui.kapat">✕</button>
+  </div>
+
+  <div id="dil-liste" class="gizli"></div>
+
+  <div id="hazir" class="katman gizli">
+    <div class="kart hazir-kart">
+      <div id="hazir-ust" class="kart-ust"></div>
+      <h2 id="hazir-tezgah" role="button" tabindex="0"></h2>
+      <h3 data-t="ui.mahalleSec">Bugün hangi mahallede?</h3>
+      <div id="mahalleler"></div>
+      <div id="hazir-hedef"></div>
+      <button id="b-ac" class="birincil" type="button" data-t="ui.tezgahiAc">Tezgâhı aç</button>
+    </div>
+  </div>
+
+  <div id="mola" class="katman gizli">
+    <div class="kart mola-kart">
+      <h2>⏸ <span data-t="ui.molaBaslik">Mola</span></h2>
+      <p id="mola-alt">Saat durdu, müşteriler sabırla bekliyor.</p>
+      <button id="b-devam" class="birincil" type="button" data-t="ui.devam">Devam</button>
+      <button id="b-mola-bastan" class="ikincil mesai-mola" type="button">⟲ <span data-t="ui.bastan">Mesaiyi baştan al</span></button>
+      <button id="b-mola-harita" class="ikincil usta-mola" type="button">🗺️ <span data-t="ck.harita">Harita</span></button>
+      <button id="b-mola-ayar" class="ikincil" type="button">⚙️ <span data-t="ui.ayarlar">Ayarlar</span></button>
+      <div class="mola-sira"><button id="b-mola-defter" class="ikincil" type="button">📒 <span data-t="ui.defter">Defter</span></button><button id="b-mola-dil" class="ikincil" type="button">🌐 <span data-t="ui.dil">Dil</span></button></div>
+      <button id="b-ana" class="ikincil" type="button">🏠 <span data-t="ui.anaMenu">Ana menü</span></button>
+    </div>
+  </div>
+
+  <div id="ozet" class="katman gizli">
+    <div class="kart ozet-kart">
+      <div id="ozet-ust" class="kart-ust"></div>
+      <h2 id="ozet-baslik"></h2>
+      <div id="yildizlar"></div>
+      <div id="ozet-simitci"></div>
+      <div id="ozet-sayilar"></div>
+      <div id="ozet-oduller"></div>
+      <div id="ozet-hikaye"></div>
+      <div class="kart-dugmeler">
+        <button id="b-paylas" class="ikincil" type="button" data-t="ui.paylas">📤 Günümü paylaş</button>
+        <button id="b-sonraki" class="birincil" type="button" data-t="ui.sonrakiMesai">Sonraki mesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="defter" class="katman gizli">
+    <div class="kart defter-kart">
+      <h2>📒 <span data-t="ui.defterBaslik">Simitçi Defteri</span></h2>
+      <div id="defter-sekme">
+        <button type="button" data-sekme="mudavim" data-t="ui.mudavimler">Müdavimler</button>
+        <button type="button" data-sekme="urun" data-t="ui.urunler">Ürünler</button>
+        <button type="button" data-sekme="mahalle" data-t="ui.mahalleler">Mahalleler</button>
+        <button type="button" data-sekme="tezgah" data-t="ui.tezgahBilgi">Tezgâh</button>
+      </div>
+      <div id="defter-ic"></div>
+      <button id="b-defter-kapat" class="birincil" type="button" data-t="ui.kapat">Kapat</button>
+    </div>
+  </div>
+</div>
+<script src="dil/dil.js"></script>
+<script src="dil/isimler.js"></script>
+<script src="veri.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="dil/ek.js"></script>
+<script src="dil/mantik.js"></script>
+<script src="dil/cekim.js"></script>
+<script src="dil/cekim2.js"></script>
+<script src="dil/cekim3.js"></script>
+<script src="dil/cekim4.js"></script>
+<script src="hak.js"></script>
+<script src="hava.js"></script>
+<script>dilUygula();</script>
+<script src="zorluk.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="usta.js"></script>
+<script src="ayarlar.js"></script>
+<script>dilUygula();</script>
+<script src="cekim-sus.js"></script>
+<script src="cekim-egitim.js"></script>
+<script src="cekim.js"></script>
+<script src="egitim/ornek-oynanis.js"></script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>
+

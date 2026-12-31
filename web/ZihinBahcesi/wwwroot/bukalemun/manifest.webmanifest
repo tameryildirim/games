@@ -1,0 +1,13 @@
+{
+  "name": "Bukalemun",
+  "short_name": "Bukalemun",
+  "description": "Renkli şeritlerde yürüyen bukalemunun rengini çarkta ilerlet: her dokunuş bir adım, geri dönüş yok. Döngüsel sayma ve ritim oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a17",
+  "theme_color": "#0b2a17",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

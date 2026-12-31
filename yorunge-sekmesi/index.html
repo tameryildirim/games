@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a24">
+<meta name="description" content="Yörünge Sekmesi — gezegenin çevresinde dönen kuyruklu yıldızı doğru anda bırak, sıradaki gezegenin çekim halkasına yakalat. Tek dokunuşluk zamanlama ve teğet sezgisi oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Yörünge Sekmesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">YÖRÜNGE SEKMESİ</div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div class="hb" id="h-gez"><span aria-hidden="true">🪐</span><b id="v-gez" dir="ltr">0</b></div>
+    <div class="hb" id="h-carpan"><b id="v-carpan" dir="ltr">×1</b></div>
+    <div class="hb gizli" id="h-akis"><span aria-hidden="true">💨</span><b id="v-akis" dir="ltr">0</b></div>
+    <div class="hb gizli" id="h-kalkan" role="img" aria-label="Kalkan">🛡</div>
+    <div class="hb gizli rozet" id="h-rozet"></div>
+    <div class="hb puan" id="h-puan"><span aria-hidden="true">✦</span><b id="v-puan" dir="ltr">0</b></div>
+  </section>
+  <div id="yakit" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Yakıt"><span class="yk-s" aria-hidden="true">⛽</span><div class="yk-y"><div id="yakit-ic"></div></div><span class="yk-u" aria-hidden="true">!</span></div>
+  <main id="alan">
+    <canvas id="tuval" role="img" aria-label="Oyun alanı"></canvas>
+    <div id="balon" role="status"></div>
+    <div id="cip" aria-hidden="true"></div>
+    <div id="durum" class="sr" aria-live="polite"></div>
+    <div id="serit"></div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="bot.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="demo.js"></script>
+<script src="ogretici.js"></script>
+<script>YSIC.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

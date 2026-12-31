@@ -1,0 +1,16 @@
+@model (List<Sayac> Liste, bool Yuzde)
+@{
+    var l = Model.Liste;
+    var t = Math.Max(1, l.Sum(x => x.Sayi));
+    var en = Math.Max(1, l.Count == 0 ? 1 : l.Max(x => x.Sayi));
+}
+@if (l.Count == 0) { <p class="bos">Veri yok.</p> }
+else
+{
+    <ul class="cubuklar">
+    @foreach (var x in l)
+    {
+        <li><span class="ad" title="@x.Ad">@x.Ad</span><i><b style="width:@(100 * x.Sayi / en)%"></b></i><em>@x.Sayi@(Model.Yuzde ? " · %" + (100 * x.Sayi / t) : "")</em></li>
+    }
+    </ul>
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262a6b"/><stop offset=".6" stop-color="#5b4b96"/><stop offset="1" stop-color="#f1b9cf"/>
+    </linearGradient>
+    <radialGradient id="leke" cx=".3" cy=".35" r=".5"><stop offset="0" stop-color="#f4b6c2" stop-opacity=".45"/><stop offset="1" stop-color="#f4b6c2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="minder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c9d8"/><stop offset="1" stop-color="#d98fae"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#gok)"/>
+  <rect width="512" height="512" rx="112" fill="url(#leke)"/>
+  <g fill="#fff6dc">
+    <circle cx="96" cy="92" r="4"/><circle cx="168" cy="58" r="3"/><circle cx="430" cy="210" r="3.5"/><circle cx="60" cy="210" r="3"/><circle cx="250" cy="44" r="2.5"/>
+  </g>
+  <!-- ay -->
+  <circle cx="380" cy="118" r="58" fill="#fff6d6"/>
+  <circle cx="404" cy="100" r="50" fill="#33337a"/>
+  <!-- rüya balonu -->
+  <circle cx="190" cy="168" r="62" fill="#fff" fill-opacity=".9"/>
+  <circle cx="252" cy="250" r="16" fill="#fff" fill-opacity=".85"/>
+  <circle cx="272" cy="282" r="9" fill="#fff" fill-opacity=".8"/>
+  <path d="M190 132 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#f6c76b"/>
+  <!-- minder -->
+  <ellipse cx="256" cy="430" rx="190" ry="44" fill="url(#minder)"/>
+  <ellipse cx="256" cy="418" rx="150" ry="26" fill="#fbd9e4"/>
+  <!-- uyuyan kedi -->
+  <path d="M146 410 C146 352 204 322 262 324 C318 326 360 352 364 398 C366 414 352 420 330 420 L170 420 C156 420 146 418 146 410 Z" fill="#f0a35e"/>
+  <path d="M352 402 C392 404 404 380 388 364 C380 356 370 362 374 372 C378 384 364 392 346 390 Z" fill="#c97a3a"/>
+  <circle cx="188" cy="378" r="46" fill="#f0a35e"/>
+  <path d="M152 352 L150 306 L182 334 Z" fill="#f0a35e"/><path d="M200 334 L226 300 L230 348 Z" fill="#f0a35e"/>
+  <path d="M157 344 L156 318 L174 334 Z" fill="#f6b3b0"/><path d="M206 336 L222 314 L224 342 Z" fill="#f6b3b0"/>
+  <path d="M164 380 q10 8 20 0" stroke="#2b2236" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M198 380 q10 8 20 0" stroke="#2b2236" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M186 394 l6 4 6 -4" stroke="#2b2236" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M250 336 q10 20 4 44 M290 334 q12 22 6 50 M326 346 q8 18 4 38" stroke="#c97a3a" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>
+  <text x="300" y="300" font-family="Segoe UI, sans-serif" font-weight="800" font-size="34" fill="#fff" fill-opacity=".85">z</text>
+  <text x="326" y="270" font-family="Segoe UI, sans-serif" font-weight="800" font-size="26" fill="#fff" fill-opacity=".7">z</text>
+</svg>

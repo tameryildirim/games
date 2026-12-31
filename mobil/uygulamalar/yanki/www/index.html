@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a2b">
+<meta name="description" content="Yankı — verdiğin her komut birkaç vuruş sonra uygulanır: şimdiyi değil geleceği sür. 120 bölüm, günün parkuru, sonsuz yol.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Yankı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+<style>a#b-ana[href="/"]{visibility:hidden;pointer-events:none}a.ck-ana{display:none!important}</style></head>
+<body>
+<div id="sahne" class="menu">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik"></div>
+    <button id="b-yeniden" type="button" aria-label="Yeniden" title="Yeniden">↻</button>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off"><span id="h-can"></span><span id="h-ezgi"></span><span id="h-carpan"></span><span id="h-puan"></span></section>
+  <div id="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ilerleme-ic"></div></div>
+  <main id="alan" dir="ltr">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div id="ip-sol" class="yon gizli" aria-hidden="true">◀</div>
+    <div id="ip-sag" class="yon gizli" aria-hidden="true">▶</div>
+    <div id="afis" class="gizli" aria-hidden="true"></div>
+    <div id="balon" class="gizli"></div>
+  </main>
+  <div id="durum" role="status" aria-live="polite"></div>
+  <div id="katman" class="gizli"></div>
+</div>
+<script src="zorluk.js"></script>
+<script src="mantik.js"></script>
+<script src="bot.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="ogretici.js"></script>
+<script>YANKI.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>
+

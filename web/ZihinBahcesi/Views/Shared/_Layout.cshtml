@@ -1,0 +1,48 @@
+@inject ZihinBahcesi.Services.AyarServisi Ayar
+@{
+    var baslik = Ayar.Al("SiteBasligi", "Zihin Bahçesi");
+    var sayfaBaslik = ViewData["Baslik"] as string;
+    var aciklama = ViewData["Aciklama"] as string ?? Ayar.Al("SiteAciklamasi");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@(string.IsNullOrEmpty(sayfaBaslik) ? baslik + " · Öğreten, düşündüren oyunlar" : sayfaBaslik + " · " + baslik)</title>
+<meta name="description" content="@aciklama">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="@baslik">
+<meta property="og:description" content="@aciklama">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+<script>try{var t=localStorage.getItem("zb-tema");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="koyu";if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="/"><i aria-hidden="true">🌱</i> @baslik</a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="/#oyunlar">Oyunlar</a>
+      <a class="gizlenebilir" href="/#neden">Neden?</a>
+      <a class="gizlenebilir" href="/#beceri">Beceriler</a>
+      <a class="gizlenebilir" href="/#ogretmen">Öğretmen &amp; Veli</a>
+      <a class="gizlenebilir" href="/#iletisim">İletişim</a>
+      <button class="tema-dugme" id="temaDugme" type="button" aria-label="Aydınlık / karanlık tema">🌙</button>
+    </nav>
+  </div>
+</header>
+<main id="ust">@RenderBody()</main>
+<footer>
+  <div class="kap">
+    <div><strong style="color:#fff;font-size:1.1rem">🌱 @baslik</strong><small>@aciklama</small></div>
+    <div><a href="/#oyunlar">Oyunlar</a> · <a href="/#iletisim">İletişim</a> · <a href="/gizlilik">Gizlilik ve çerezler</a> · <a href="#" id="cerezAyar">Çerez tercihleri</a></div>
+  </div>
+</footer>
+<partial name="_CerezBandi" />
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

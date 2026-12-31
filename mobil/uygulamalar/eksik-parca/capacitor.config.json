@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.eksikparca",
+    "appName":  "Eksik Parça",
+    "webDir":  "www",
+    "backgroundColor":  "#0b1a2a",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0b1a2a"
+            }
+}

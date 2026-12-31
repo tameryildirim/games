@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.kok",
+    "appName":  "Kök",
+    "webDir":  "www",
+    "backgroundColor":  "#1b130d",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#1b130d"
+            }
+}

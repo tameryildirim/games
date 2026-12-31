@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b130d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kök</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <canvas id="tuval"></canvas>
+
+  <div id="ust" class="gizli">
+    <button id="b-menu" type="button" aria-label="Menü" aria-haspopup="dialog">☰</button>
+    <div id="seviye">Bölüm 1</div>
+    <span id="butce-uyari" aria-hidden="true">⚠</span>
+    <div id="butce"><div id="butce-dolu"></div></div>
+    <div id="mineral">◆ 0/0</div>
+    <div id="sure-kap"><div id="sure" class="gizli">💧 20 sn</div><div id="yagmur" class="yagmur">🌧️ 2</div></div>
+  </div>
+
+  <div id="alt" class="gizli">
+    <button id="b-geri" aria-label="Geri al" data-i18n="btnGeri" data-i18n-aria="ariaGeri">↶ Geri al</button>
+    <button id="b-bas" aria-label="Baştan" data-i18n="btnBastan" data-i18n-aria="ariaBastan">⟲ Baştan</button>
+    <button id="b-ipucu" class="gizli" type="button">💡 İpucu</button>
+  </div>
+
+  <div id="serit" class="gizli" aria-live="polite">
+    <span id="kip-cip" class="cip gizli"></span>
+    <span id="dusun" class="cip gizli"></span>
+    <span id="sira-cip" class="cip gizli"></span>
+    <span id="dal-cip" class="cip gizli"></span>
+    <span id="gizli-cip" class="cip gizli"></span>
+    <span id="zor-cip" class="cip gizli"></span>
+  </div>
+  <div id="ipucu" class="gizli"></div>
+  <div id="ogretici" class="gizli" role="dialog" aria-live="polite"></div>
+
+  <div id="giris" class="katman">
+    <div id="ana-ust">
+      <button id="b-dil" class="dil-dugme" type="button">🌐 Türkçe</button>
+      <span class="ana-ust-sag">
+        <button id="b-ogretmen" class="simge-dugme gizli" type="button" aria-haspopup="dialog">🎓</button>
+        <button id="b-ayar" class="simge-dugme" type="button" aria-label="Ayarlar" aria-haspopup="dialog">⚙️</button>
+      </span>
+    </div>
+    <h1 id="logo">Kök</h1>
+    <div id="ana-panel">
+      <p id="ana-metin" class="gizli" data-i18n="girisMetin">Parmağını tohumdan sürükle.
+Suya ulaş. Ağacın büyüsün.</p>
+      <button id="ana-sandik" class="sandik-serit" type="button">
+        <span class="ss-sandik" aria-hidden="true"><i></i><b></b></span>
+        <span class="ss-orta"><span class="ss-ust"><b id="ss-yildiz">⭐ 0</b><span id="ss-hedef">🎁 10</span></span><span class="ss-cubuk"><i id="ss-dolu"></i></span></span>
+      </button>
+      <button id="b-basla" class="birincil" data-i18n="btnBasla">Başla</button>
+      <button id="ana-gunluk" class="gunluk-kart" type="button"><span id="gk-simge" class="gk-simge" aria-hidden="true">📅</span><span class="gk-orta" aria-hidden="true"><b id="gk-ust"></b><small id="gk-alt"></small></span><span id="gk-sag" class="gk-sag" aria-hidden="true"></span></button>
+      <p id="ana-bolge"></p>
+      <button id="b-ornek" class="metin-dugme" type="button">Nasıl oynanır?</button>
+    </div>
+  </div>
+  <div id="dil-liste" class="gizli" role="listbox"></div>
+
+  <div id="egitim-yazi" class="gizli"></div>
+  <div id="kivrim-konus" class="gizli" role="status" aria-live="polite"><p id="kk-metin"></p></div>
+  <button id="b-ornek-gec" class="ikincil" data-i18n="btnGec">Geç ✕</button>
+
+  <div id="kazandi" class="gizli" role="dialog" aria-labelledby="kazandi-baslik">
+    <div class="alt-sayfa">
+      <span class="tutamak" aria-hidden="true"></span>
+      <div id="yildizlar"></div>
+      <h2 id="kazandi-baslik">Ağacın büyüdü</h2>
+      <p id="kazandi-alt"></p>
+      <div id="kazandi-cipler"></div>
+      <button id="b-sonraki" class="birincil">Sonraki bölüm</button>
+      <input id="agac-ad" class="ad-kutu gizli" type="text" maxlength="20" autocomplete="off">
+      <div id="kazandi-ikincil">
+        <button id="b-ad" class="ikincil" type="button">✏️</button>
+        <button id="b-paylas" class="ikincil" type="button" data-i18n="btnPaylas">📤 Ağacımı paylaş</button>
+        <button id="b-gonder" class="ikincil gizli" type="button">👫</button>
+        <button id="b-ana" class="ikincil gizli" type="button">🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="misafir-kart" class="gizli" role="dialog" aria-modal="true" aria-labelledby="mk-baslik">
+    <div class="mk-kutu">
+      <div class="mk-simge" aria-hidden="true">💌</div>
+      <h2 id="mk-baslik"></h2>
+      <p id="mk-bolum"></p>
+      <button id="mk-oyna" class="birincil" type="button">▶</button>
+      <button id="mk-sonra" class="metin-dugme" type="button"></button>
+    </div>
+  </div>
+
+  <div id="orman-arayuz" class="gizli">
+    <div id="orman-baslik">Ormanım · 0 ağaç</div>
+    <button id="b-mevsim" class="simge-dugme gizli" type="button">🍂</button>
+    <button id="b-orman-kapat" class="birincil" data-i18n="btnOyunaDon">Oyuna dön</button>
+  </div>
+
+  <div id="bolge-sahne" class="gizli" role="dialog" aria-modal="true" aria-labelledby="bs-baslik">
+    <canvas id="bs-tuval" aria-hidden="true"></canvas>
+    <div class="bs-panel">
+      <h2 id="bs-baslik"></h2>
+      <p id="bs-metin"></p>
+      <button id="bs-gec" class="birincil" type="button">Geç ›</button>
+    </div>
+  </div>
+
+  <div id="buyutec" class="gizli" role="dialog" aria-modal="true" aria-labelledby="bu-baslik">
+    <div class="bu-kutu">
+      <h2 id="bu-baslik"></h2>
+      <canvas id="bu-tuval" aria-hidden="true"></canvas>
+      <p id="bu-metin"></p>
+      <button id="bu-kapat" class="birincil" type="button">Tamam</button>
+    </div>
+  </div>
+
+  <div id="menu" class="gizli" role="dialog" aria-modal="true" aria-labelledby="menu-baslik">
+    <div class="menu-kutu">
+      <h2 id="menu-baslik">Menü</h2>
+      <button id="m-devam" class="birincil" type="button">Devam</button>
+      <div class="menu-izgara">
+        <button id="m-harita" class="ikincil" type="button"></button>
+        <button id="m-orman" class="ikincil" type="button"></button>
+        <button id="m-ana" class="ikincil" type="button"></button>
+        <button id="m-ayar" class="ikincil" type="button"></button>
+        <button id="b-dil-oyun" class="ikincil" type="button"></button>
+        <button id="m-nasil" class="ikincil" type="button"></button>
+        <button id="m-ogretmen" class="ikincil" type="button"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<nav id="sekmeler" class="gizli"></nav>
+<script src="dil/dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="dil/ek.js"></script>
+<script src="dil/mantik.js"></script>
+<script src="dil/cekim.js"></script>
+<script src="dil/cekim2.js"></script>
+<script src="dil/cekim3.js"></script>
+<script src="dil/cekim4.js"></script>
+<script src="zorluk.js"></script>
+<script src="bulmaca.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="egitim/ornek-oynanis.js"></script>
+<script src="album.js"></script>
+<script src="mevsim.js"></script>
+<script src="karakter.js"></script>
+<script src="bilgi.js"></script>
+<script src="cekim.js"></script>
+<script>
+  document.getElementById("b-ornek").onclick = () => { sesBaslat(); goster("giris", false); ornekOynanisBaslat(); };
+  document.getElementById("b-ornek-gec").onclick = () => ornekOynanisKapat();
+  dilSeciciKur();
+  dilUygula();
+</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

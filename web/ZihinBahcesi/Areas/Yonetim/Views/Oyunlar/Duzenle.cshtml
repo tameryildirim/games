@@ -1,0 +1,34 @@
+@model Oyun
+@{ ViewData["Baslik"] = Model.Id == 0 ? "Yeni oyun" : Model.Ad + " · düzenle"; }
+<form class="form-y" method="post" action="/yonetim/oyunlar/kaydet" enctype="multipart/form-data">
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="Id">
+  <div asp-validation-summary="All" class="not kotu"></div>
+  <div class="iki-sutun">
+    <div class="alan"><label asp-for="Ad">Ad</label><input asp-for="Ad"><span asp-validation-for="Ad" class="hata"></span></div>
+    <div class="alan"><label asp-for="Slug">Kısa ad (adres)</label><input asp-for="Slug" placeholder="ornek-oyun"><span asp-validation-for="Slug" class="hata"></span></div>
+    <div class="alan"><label asp-for="Tur">Tür</label><input asp-for="Tur" placeholder="Ayna ve ışık bulmacası"><span asp-validation-for="Tur" class="hata"></span></div>
+    <div class="alan"><label asp-for="Seviye">Seviye</label><select asp-for="Seviye" asp-items="Html.GetEnumSelectList<Seviye>()"></select></div>
+    <div class="alan"><label asp-for="Yol">Oyun yolu</label><input asp-for="Yol" placeholder="fener-adasi/index.html"><span class="ipucu">Site köküne göre yol ya da tam https:// adresi.</span><span asp-validation-for="Yol" class="hata"></span></div>
+    <div class="alan"><label asp-for="Yas">Yaş</label><input asp-for="Yas"></div>
+    <div class="alan"><label asp-for="Renk">Kart rengi</label><input asp-for="Renk" type="color"><span asp-validation-for="Renk" class="hata"></span></div>
+    <div class="alan"><label asp-for="Sira">Sıra</label><input asp-for="Sira" type="number"></div>
+  </div>
+  <div class="alan"><label asp-for="Ozet">Özet</label><textarea asp-for="Ozet" rows="3"></textarea><span asp-validation-for="Ozet" class="hata"></span></div>
+  <div class="alan"><label asp-for="Ozellikler">Öne çıkanlar (her satıra bir madde)</label><textarea asp-for="Ozellikler" rows="4"></textarea></div>
+  <fieldset class="beceri-form"><legend>Beceri puanları (0–3)</legend>
+    <div class="iki-sutun bes">
+      <div class="alan"><label asp-for="Mantik">🧠 Mantık</label><input asp-for="Mantik" type="number" min="0" max="3"></div>
+      <div class="alan"><label asp-for="Planlama">🗺️ Planlama</label><input asp-for="Planlama" type="number" min="0" max="3"></div>
+      <div class="alan"><label asp-for="Uzamsal">🧩 Uzamsal</label><input asp-for="Uzamsal" type="number" min="0" max="3"></div>
+      <div class="alan"><label asp-for="Oruntu">🔁 Örüntü</label><input asp-for="Oruntu" type="number" min="0" max="3"></div>
+      <div class="alan"><label asp-for="Sabir">⏳ Sabır</label><input asp-for="Sabir" type="number" min="0" max="3"></div>
+    </div>
+  </fieldset>
+  <div class="alan"><label>Ekran görüntüsü</label>
+    @if (!string.IsNullOrEmpty(Model.Resim)) { <div><img class="onizleme" src="@Model.Resim" alt=""></div> }
+    <input type="hidden" asp-for="Resim">
+    <input type="file" name="resimDosya" accept=".webp,.png,.jpg,.jpeg"><span class="ipucu">En fazla 3 MB. Önerilen: 1290×2700 piksel (dikey telefon görüntüsü).</span></div>
+  <label class="onay"><input type="checkbox" asp-for="Yayinda"> Sitede yayınlansın</label>
+  <div class="islem"><button class="dugme" type="submit">Kaydet</button> <a class="dugme ikincil" href="/yonetim/oyunlar">Vazgeç</a></div>
+</form>

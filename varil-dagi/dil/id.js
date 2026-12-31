@@ -1,0 +1,46 @@
+"use strict";
+DIL.id = {
+  ad: "Gunung Tong", alt: "Daki sampai puncak dan selamatkan kucingnya!",
+  oyna: "MAIN", seviyeler: "LAYAR", ayarlar: "PENGATURAN", seviye: "Layar {n}", dunyaNo: "Dunia {w}", anaSayfa: "Beranda",
+  ses: "Suara", muzik: "Musik", dil: "Bahasa", acik: "Nyala", kapali: "Mati", geri: "Kembali",
+  devam: "Lanjut", yenidenBasla: "Ulangi", menu: "Menu", duraklat: "Jeda",
+  sonraki: "Layar berikutnya", tekrar: "Coba lagi", kazandin: "Layar selesai!", kaybettin: "Yah!",
+  skor: "SKOR", rekor: "REKOR", bonus: "BONUS", toplam: "Total", sure: "Bonus waktu",
+  zipla: "LOMPAT", ipucu1: "◀ ▶ jalan · LOMPAT melewati tong", ipucu2: "Ambil palu: hancurkan tong dan api!", ipucu3: "Ban berjalan menyeretmu",
+  ipucuMerdiven: "Tahan ▲ di kaki tangga",
+  kontrol: "Panah / WASD: gerak · Spasi: lompat · P: jeda",
+  bitti: "Kamu menamatkan semua 100 layar. Legenda!", kilitli: "Terkunci",
+  nasil: "Cara bermain", demo: "Tonton demo", atla: "Lewati", tekrarIzle: "Tonton lagi", ileri: "Lanjut", kapat: "Tutup",
+  izle: "Tonton", simdiDegil: "Nanti saja", ilkBaslik: "Baru pertama main?", ilkMetin: "Mau menonton demo singkat untuk melihat cara bermainnya?",
+  misafirKip: "Layar teman: kemajuanmu tidak berubah", gunlukKip: "Layar hari ini", demoBitti: "Demo selesai. Giliranmu!", hasarsiz: "Tanpa tertabrak",
+  dunya: ["Lokasi Konstruksi", "Lantai Berapi", "Pabrik Ban Berjalan", "Celah", "Tong Memantul", "Dua Pelempar", "Labirin Tangga", "Tepian Sempit", "Balok Es", "Puncak"],
+  dunyaIpucu: ["Lompati tong, panjat tangga.", "Api mengejarmu di tangga.", "Ban berjalan menyeretmu.", "Lompati celah di lantai.", "Tong memantul, dan ada yang cepat!", "Pelempar kedua di tengah!", "Kebanyakan tangga rusak. Cari yang asli.", "Tepian sempit, banyak celah, api.", "Es: tanpa rem!", "Semuanya sekaligus. Puncak menunggumu!"],
+  yardim: [
+    ["Tujuan", "Daki sampai puncak dan selamatkan kucingnya! Beruang di paling atas terus menggelindingkan tong ke arahmu."],
+    ["Kontrol", "Sentuh: ◀ ▶ jalan, ▲ ▼ memanjat, tombol LOMPAT untuk melompat. Keyboard: panah atau WASD, Spasi melompat, P untuk jeda."],
+    ["Lompati tong", "Saat tong mendekat, LOMPAT tepat di atasnya. Setiap tong yang terlewati bernilai 100 poin. Terlalu cepat atau terlambat, kamu tertabrak."],
+    ["Tangga", "Tahan ▲ di kaki tangga untuk memanjat. Beberapa tangga rusak dan tidak bisa dipanjat: cari yang asli."],
+    ["Palu", "Dengan palu, selama 8 detik kamu menghancurkan tong dan api (300 poin). Sambil memegang palu kamu tidak bisa memanjat tangga."],
+    ["Api", "Api berkeliaran di lantai dan mengejarmu di tangga. Lompati atau hancurkan dengan palu."],
+    ["Lantai", "Ban berjalan menyeretmu ke arahnya. Es licin: berhenti dan berbelok butuh waktu."],
+    ["Bahaya baru", "Lompati celah. Waspadai tong memantul dan pelempar kedua: perhatikan gerakannya dulu."],
+    ["Bintang dan kesalahan", "Untuk 3 bintang, jangan kehilangan satu pun hati dan sisakan lebih dari setengah bonus waktu. Kesalahan umum: tertabrak tong di tangga dan jatuh dari tempat terlalu tinggi."]
+  ],
+  demoYazi: ["Tujuan: sampai puncak dan selamatkan kucing!", "Jalan dengan tombol ▶.", "Ada tong datang! LOMPAT melewatinya.", "Tahan ▲ di kaki tangga.", "Palu didapat: hancurkan tong!", "Kamu sampai ke kucing! Cepat dan tanpa tertabrak: 3 bintang."],
+  rAs: "Lompati {n} tong", rKir: "Hancurkan {n} tong atau api dengan palu", rKusur: "Selesaikan {n} layar tanpa tertabrak", rZirve: "Selesaikan layar 100 dan selamatkan kucing",
+  setAd: ["Koleksi tong", "Peralatan konstruksi", "Sahabat puncak"],
+  oge: ["Tong kayu ek", "Tong besi", "Tong emas", "Tong berembun beku", "Tong berapi", "Tong merah muda", "Palu", "Helm proyek", "Tangga", "Bor", "Derek", "Sendok semen", "Kucing", "Anak beruang", "Burung", "Bintang", "Awan", "Gunung"],
+  yuva: ["Topi", "Kacamata", "Syal"],
+  sus: ["Mahkota", "Topi tinggi", "Helm merah", "Kacamata hitam", "Kacamata pelindung", "Syal merah", "Syal biru", "Syal hijau"],
+  refleks: "Refleks", maskotAd: "Helm",
+  kart: [
+    ["Gravitasi", "Saat melompat kamu naik, lalu gravitasi menarikmu kembali ke bawah.", "Bola yang dilempar ke atas jatuh kembali karena alasan yang sama.", "Apa yang menarikmu ke bawah setelah melompat?", ["Gravitasi", "Angin", "Musik"]],
+    ["Menggelinding", "Benda bulat menggelinding sendiri di lereng, dan makin curam makin cepat.", "Itu sebabnya roda dan bola mudah meluncur menuruni bukit.", "Mengapa tong menggelinding di lereng?", ["Karena lereng dan gravitasi", "Karena warnanya cokelat", "Karena musik"]],
+    ["Keselamatan tangga", "Panjat tangga dengan pelan dan teratur, berpegangan kuat dengan tangan dan kaki.", "Di tangga sungguhan, tiga titik pegangan mencegah jatuh.", "Cara paling aman memanjat tangga?", ["Pelan dan berpegangan kuat", "Sambil berlari", "Dengan satu kaki"]],
+    ["Perlengkapan pelindung", "Di proyek bangunan, pekerja melindungi kepala dengan helm. Perlengkapan yang tepat mencegah kecelakaan.", "Helm sepeda bekerja dengan cara yang sama.", "Apa yang dipakai di kepala di lokasi konstruksi?", ["Helm proyek", "Pita", "Handuk"]],
+    ["Keselamatan api", "Saat ada kebakaran, tetap tenang, menjauh dari api, dan minta tolong orang dewasa atau layanan darurat.", "Hubungi nomor darurat setempat. Jangan pernah bermain api.", "Apa yang dilakukan jika terjadi kebakaran?", ["Tenang, menjauh, minta tolong", "Mendekati api", "Bersembunyi"]],
+    ["Ban berjalan", "Ban membawa apa pun di atasnya ke arahnya. Berjalan searah membuatmu lebih cepat; berlawanan membuatmu lebih lambat.", "Koper di bandara bergerak seperti ini.", "Apa yang terjadi jika ban searah denganmu?", ["Kamu lebih cepat", "Kamu melambat", "Tidak ada"]],
+    ["Gesekan", "Di es gesekannya sangat kecil, jadi kaki tidak mencengkeram dan sulit berhenti.", "Karena itu kita berjalan pelan di jalan yang membeku saat musim dingin.", "Mengapa kita tergelincir di es?", ["Gesekan sangat kecil", "Esnya hangat", "Gravitasi hilang"]],
+    ["Memperkirakan jarak", "Sebelum melompat, lihat selebar apa celahnya. Melompat terlalu cepat atau terlambat membuatmu jatuh.", "Sebelum menyeberangi sungai kecil atau genangan, kita juga memperkirakan jarak.", "Apa yang dilakukan sebelum melompat?", ["Melihat jarak dengan teliti", "Menutup mata", "Tidak pernah melihat"]]
+  ]
+};

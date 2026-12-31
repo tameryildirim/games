@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.gecetreni",
+    "appName":  "Gece Treni",
+    "webDir":  "www",
+    "backgroundColor":  "#120e1c",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#120e1c"
+            }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Sakın Aynısı",
+  "short_name": "Sakın Aynısı",
+  "description": "Bütün taşları topla; sıradaki taş son taşla ne aynı renk ne aynı şekil olabilir. Plan isteyen mantık oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1030",
+  "theme_color": "#7c3aed",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

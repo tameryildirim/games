@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.sicakiz",
+    "appName":  "Sıcak İz",
+    "webDir":  "www",
+    "backgroundColor":  "#0e7490",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0e7490"
+            }
+}

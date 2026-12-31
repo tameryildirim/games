@@ -1,0 +1,14 @@
+{
+  "id": "./index.html",
+  "name": "Tam Yarı",
+  "short_name": "Tam Yarı",
+  "description": "Kayan şekli tek dokunuşla tam hedef oranında kes. Göz kararı ve zamanlama oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0d0e",
+  "theme_color": "#1a0d0e",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }, { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }]
+}

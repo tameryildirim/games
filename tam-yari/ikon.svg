@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1a0d0e"/>
+  <rect x="256" y="0" width="256" height="512" fill="#dc2626" opacity=".12"/>
+  <defs><clipPath id="sag"><rect x="256" y="0" width="256" height="512"/></clipPath></defs>
+  <g stroke="#2b0d0f" stroke-width="12" stroke-linejoin="round">
+    <polygon points="112,250 150,150 240,112 340,128 404,196 418,286 372,372 284,408 196,392 132,336" fill="#f6e7c8"/>
+    <polygon points="112,250 150,150 240,112 340,128 404,196 418,286 372,372 284,408 196,392 132,336" fill="#dc2626" clip-path="url(#sag)"/>
+  </g>
+  <line x1="256" y1="72" x2="256" y2="452" stroke="#000" stroke-width="18" stroke-linecap="round" opacity=".55"/>
+  <line x1="256" y1="72" x2="256" y2="452" stroke="#ffe9e6" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 0"/>
+  <polygon points="256,92 236,56 276,56" fill="#ffe9e6"/>
+  <text x="256" y="490" text-anchor="middle" font-family="Courier New, monospace" font-size="54" font-weight="900" fill="#ffd166">50 / 50</text>
+</svg>

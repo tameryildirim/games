@@ -1,0 +1,46 @@
+"use strict";
+DIL.tr = {
+  ad: "Varil Dağı", alt: "Zirveye tırman, kediyi kurtar!",
+  oyna: "OYNA", seviyeler: "EKRANLAR", ayarlar: "AYARLAR", seviye: "Ekran {n}", dunyaNo: "Dünya {w}", anaSayfa: "Ana sayfa",
+  ses: "Ses", muzik: "Müzik", dil: "Dil", acik: "Açık", kapali: "Kapalı", geri: "Geri",
+  devam: "Devam", yenidenBasla: "Yeniden başla", menu: "Menü", duraklat: "Duraklat",
+  sonraki: "Sonraki ekran", tekrar: "Tekrar dene", kazandin: "Ekran tamam!", kaybettin: "Olmadı!",
+  skor: "SKOR", rekor: "REKOR", bonus: "BONUS", toplam: "Toplam", sure: "Süre bonusu",
+  zipla: "ZIPLA", ipucu1: "◀ ▶ yürü · ZIPLA ile fıçıyı aş", ipucu2: "Çekiç al: fıçıları ve alevleri kır!", ipucu3: "Konveyör bantlar seni sürükler",
+  ipucuMerdiven: "Merdivenin dibinde ▲ tuşuna basılı tut",
+  kontrol: "Ok tuşları / WASD: hareket · Boşluk: zıpla · P: duraklat",
+  bitti: "100 ekranı da bitirdin. Efsanesin!", kilitli: "Kilitli",
+  nasil: "Nasıl oynanır?", demo: "Örnek oynanış", atla: "Atla", tekrarIzle: "Tekrar izle", ileri: "İleri", kapat: "Kapat",
+  izle: "İzle", simdiDegil: "Şimdi değil", ilkBaslik: "İlk kez mi oynuyorsun?", ilkMetin: "Kısa bir örnek oynanış izleyip nasıl oynandığını görelim mi?",
+  misafirKip: "Arkadaşının ekranı: ilerlemene yazılmaz", gunlukKip: "Günün ekranı", demoBitti: "Örnek bitti. Şimdi sıra sende!", hasarsiz: "Hasarsız",
+  dunya: ["Şantiye", "Alevli Katlar", "Konveyör Fabrikası", "Boşluklar", "Zıplayan Fıçılar", "İki Atıcı", "Merdiven Labirenti", "Dar Kornişler", "Buz Kirişler", "Zirve"],
+  dunyaIpucu: ["Fıçıları aş, merdivenleri çık.", "Alevler merdivenlerde seni kovalar.", "Konveyör bantlar seni sürükler.", "Katlardaki boşlukları zıplayarak geç.", "Fıçılar zıplıyor, hızlılar da var!", "İkinci bir atıcı ortada!", "Çoğu merdiven kırık, doğrusunu bul.", "Dar katlar, çok boşluk, alev.", "Buz kayganlığı: frenin yok!", "Hepsi bir arada. Zirve seni bekliyor!"],
+  yardim: [
+    ["Amaç", "Zirveye tırman ve kediyi kurtar! En üstteki ayı sana sürekli fıçı yuvarlar."],
+    ["Kontroller", "Dokunmatik: ◀ ▶ yürür, ▲ ▼ merdiven çıkar, ZIPLA zıplatır. Klavye: ok tuşları ya da WASD, Boşluk zıplar, P duraklatır."],
+    ["Fıçıları aş", "Fıçı yaklaşınca tam üstünden ZIPLA. Aştığın her fıçı 100 puan. Çok erken ya da çok geç zıplarsan çarparsın."],
+    ["Merdivenler", "Merdivenin dibinde ▲ tuşuna basılı tut, tırmanırsın. Bazı merdivenler kırıktır: onlara tırmanılmaz, doğrusunu bul."],
+    ["Çekiç", "Çekici alırsan 8 saniye boyunca fıçıları ve alevleri kırarsın (300 puan). Çekiçle merdivene çıkılamaz."],
+    ["Alevler", "Alevler katlarda dolaşır ve merdivenlerde seni kovalar. Üstünden zıpla ya da çekiçle kır."],
+    ["Zemin", "Konveyör bant seni kendi yönüne sürükler. Buz kaygandır: durmak ve dönmek zaman alır."],
+    ["Yeni tehlikeler", "Boşluklardan zıplayarak geç. Zıplayan fıçılara ve ikinci atıcıya dikkat: hareketlerini önceden izle."],
+    ["Yıldızlar ve hatalar", "3 yıldız için hiç can kaybetme ve süre bonusunun yarısından fazlasını koru. Sık hata: merdivende fıçıya yakalanmak ve çok yüksekten düşmek."]
+  ],
+  demoYazi: ["Amaç: zirveye çık, kediyi kurtar!", "▶ düğmesiyle yürü.", "Fıçı geliyor! ZIPLA ile üstünden aş.", "Merdivenin dibinde ▲ tuşuna basılı tut.", "Çekiç aldın: fıçıları kır!", "Kediye ulaştın! Hasarsız ve hızlı bitirirsen 3 yıldız."],
+  rAs: "{n} fıçı aş", rKir: "Çekiçle {n} fıçı ya da alev kır", rKusur: "{n} ekranı hasarsız bitir", rZirve: "100. ekranı bitir ve kediyi kurtar",
+  setAd: ["Varil koleksiyonu", "Şantiye aletleri", "Zirve dostları"],
+  oge: ["Meşe varil", "Demir varil", "Altın varil", "Buzlu varil", "Ateşli varil", "Pembe varil", "Çekiç", "Baret", "Merdiven", "Matkap", "Vinç", "Mala", "Kedi", "Yavru ayı", "Kuş", "Yıldız", "Bulut", "Dağ"],
+  yuva: ["Başlık", "Gözlük", "Atkı"],
+  sus: ["Taç", "Silindir şapka", "Kırmızı kask", "Güneş gözlüğü", "Koruyucu gözlük", "Kırmızı atkı", "Mavi atkı", "Yeşil atkı"],
+  refleks: "Refleks", maskotAd: "Baret",
+  kart: [
+    ["Yerçekimi", "Zıpladığında yükselirsin, sonra yerçekimi seni geri çeker.", "Havaya attığın top da aynı yüzden geri düşer.", "Zıpladıktan sonra seni aşağı çeken ne?", ["Yerçekimi", "Rüzgâr", "Müzik"]],
+    ["Yuvarlanma", "Yuvarlak şeyler eğimli zeminde kendiliğinden yuvarlanır; eğim dikleştikçe hızlanır.", "Tekerlekler ve toplar bu yüzden yokuş aşağı kolayca gider.", "Eğimli zeminde varil neden yuvarlanır?", ["Eğim ve yerçekimi", "Kahverengi olduğu için", "Müzik yüzünden"]],
+    ["Güvenli merdiven", "Merdiveni yavaş ve düzenli tırman; eller ve ayaklar sıkı tutunsun.", "Gerçek merdivende aynı anda üç noktadan tutunmak düşmeyi önler.", "Merdivende en güvenli yol hangisi?", ["Yavaş çık, sıkı tutun", "Koşarak çık", "Tek ayak üstünde çık"]],
+    ["Koruyucu ekipman", "Şantiyede çalışanlar başını baret ile korur. Doğru ekipman kazaları önler.", "Bisiklete binerken kask takmak da aynı mantık.", "Şantiyede başa ne takılır?", ["Baret", "Fiyonk", "Havlu"]],
+    ["Ateş güvenliği", "Yangında sakin kal, ateşten uzaklaş ve büyüklerden ya da acil servisten yardım iste.", "Acil durumda 112 aranır. Ateşle oynanmaz.", "Yangın çıkarsa ne yapmalısın?", ["Sakin kal, uzaklaş, yardım çağır", "Ateşe yaklaş", "Saklan"]],
+    ["Konveyör bant", "Bant üstündekileri kendi yönünde taşır. Bant yönünde yürürsen hızlanırsın, tersine yürürsen yavaşlarsın.", "Havalimanında bavullar böyle taşınır.", "Bant senin yönündeyse ne olur?", ["Daha hızlı ilerlersin", "Yavaşlarsın", "Hiçbir şey olmaz"]],
+    ["Sürtünme", "Buzda sürtünme azdır; ayakların tutunamaz ve durmak zorlaşır.", "Kışın buzlu yolda yavaş yürümek bu yüzden önemli.", "Buzda neden kayarsın?", ["Sürtünme çok azdır", "Buz sıcaktır", "Yerçekimi kaybolur"]],
+    ["Mesafe tahmini", "Zıplamadan önce boşluğun genişliğine bak. Çok erken ya da geç zıplamak seni düşürür.", "Dereyi ya da su birikintisini geçerken de önce mesafeyi ölçeriz.", "Atlamadan önce ne yapmalısın?", ["Mesafeye dikkatle bak", "Gözlerini kapat", "Hiç bakma"]]
+  ]
+};

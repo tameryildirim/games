@@ -1,0 +1,46 @@
+"use strict";
+DIL.en = {
+  ad: "Barrel Peak", alt: "Climb to the top and save the cat!",
+  oyna: "PLAY", seviyeler: "SCREENS", ayarlar: "SETTINGS", seviye: "Screen {n}", dunyaNo: "World {w}", anaSayfa: "Home",
+  ses: "Sound", muzik: "Music", dil: "Language", acik: "On", kapali: "Off", geri: "Back",
+  devam: "Resume", yenidenBasla: "Restart", menu: "Menu", duraklat: "Pause",
+  sonraki: "Next screen", tekrar: "Try again", kazandin: "Screen clear!", kaybettin: "Oh no!",
+  skor: "SCORE", rekor: "BEST", bonus: "BONUS", toplam: "Total", sure: "Time bonus",
+  zipla: "JUMP", ipucu1: "◀ ▶ walk · JUMP over barrels", ipucu2: "Grab the hammer: smash barrels and flames!", ipucu3: "Conveyor belts drag you along",
+  ipucuMerdiven: "Hold ▲ at the foot of a ladder",
+  kontrol: "Arrows / WASD: move · Space: jump · P: pause",
+  bitti: "You cleared all 100 screens. Legend!", kilitli: "Locked",
+  nasil: "How to play", demo: "Watch a demo", atla: "Skip", tekrarIzle: "Watch again", ileri: "Next", kapat: "Close",
+  izle: "Watch", simdiDegil: "Not now", ilkBaslik: "First time playing?", ilkMetin: "Want to watch a short demo to see how it's played?",
+  misafirKip: "A friend's screen: your progress is not changed", gunlukKip: "Daily screen", demoBitti: "Demo over. Your turn!", hasarsiz: "No hits",
+  dunya: ["Construction Site", "Flame Floors", "Conveyor Factory", "The Gaps", "Bouncing Barrels", "Two Throwers", "Ladder Maze", "Narrow Ledges", "Icy Girders", "The Summit"],
+  dunyaIpucu: ["Jump the barrels, climb the ladders.", "Flames chase you up the ladders.", "Conveyor belts drag you along.", "Jump over the gaps in the floors.", "Barrels bounce, and some are fast!", "A second thrower in the middle!", "Most ladders are broken. Find the real one.", "Narrow ledges, lots of gaps, flames.", "Ice: no brakes!", "Everything at once. The summit awaits!"],
+  yardim: [
+    ["Goal", "Climb to the top and save the cat! The bear at the very top keeps rolling barrels at you."],
+    ["Controls", "Touch: ◀ ▶ walk, ▲ ▼ climb, JUMP jumps. Keyboard: arrow keys or WASD, Space jumps, P pauses."],
+    ["Jump the barrels", "When a barrel gets close, JUMP right over it. Every barrel you clear is worth 100 points. Jump too early or too late and it hits you."],
+    ["Ladders", "Hold ▲ at the foot of a ladder to climb. Some ladders are broken and can't be climbed: find the real one."],
+    ["The hammer", "Grab the hammer and for 8 seconds you smash barrels and flames (300 points). You can't climb ladders while holding it."],
+    ["Flames", "Flames wander the floors and chase you up ladders. Jump over them or smash them with the hammer."],
+    ["Floors", "A conveyor belt drags you its own way. Ice is slippery: stopping and turning take time."],
+    ["New dangers", "Jump over the gaps. Watch out for bouncing barrels and the second thrower: study their moves first."],
+    ["Stars and mistakes", "For 3 stars, never lose a heart and keep more than half of the time bonus. Common mistakes: getting caught by a barrel on a ladder and falling from too high."]
+  ],
+  demoYazi: ["Goal: reach the top and save the cat!", "Walk with the ▶ button.", "A barrel is coming! JUMP over it.", "Hold ▲ at the foot of the ladder.", "You got the hammer: smash barrels!", "You reached the cat! Finish fast with no hits for 3 stars."],
+  rAs: "Jump over {n} barrels", rKir: "Smash {n} barrels or flames with the hammer", rKusur: "Clear {n} screens without being hit", rZirve: "Clear screen 100 and save the cat",
+  setAd: ["Barrel collection", "Construction tools", "Friends of the peak"],
+  oge: ["Oak barrel", "Iron barrel", "Golden barrel", "Frosty barrel", "Fiery barrel", "Pink barrel", "Hammer", "Hard hat", "Ladder", "Drill", "Crane", "Trowel", "Cat", "Bear cub", "Bird", "Star", "Cloud", "Mountain"],
+  yuva: ["Headwear", "Glasses", "Scarf"],
+  sus: ["Crown", "Top hat", "Red hard hat", "Sunglasses", "Safety goggles", "Red scarf", "Blue scarf", "Green scarf"],
+  refleks: "Reflexes", maskotAd: "Hardhat",
+  kart: [
+    ["Gravity", "When you jump you rise, then gravity pulls you back down.", "A ball you throw up comes back down for the same reason.", "What pulls you down after a jump?", ["Gravity", "Wind", "Music"]],
+    ["Rolling", "Round things roll on their own down a slope, and the steeper it is, the faster they go.", "That's why wheels and balls roll easily downhill.", "Why does a barrel roll on a slope?", ["The slope and gravity", "Because it's brown", "Because of the music"]],
+    ["Ladder safety", "Climb a ladder slowly and steadily, holding on firmly with hands and feet.", "On a real ladder, keeping three points of contact stops you falling.", "What's the safest way up a ladder?", ["Slowly, holding tight", "Running", "On one foot"]],
+    ["Safety gear", "Workers on building sites protect their heads with hard hats. The right gear prevents accidents.", "Wearing a helmet on a bike works the same way.", "What goes on your head on a building site?", ["A hard hat", "A bow", "A towel"]],
+    ["Fire safety", "In a fire, stay calm, move away from it and ask a grown-up or the emergency services for help.", "Call your local emergency number. Never play with fire.", "What should you do if there's a fire?", ["Stay calm, get away, call for help", "Go closer to the fire", "Hide"]],
+    ["Conveyor belt", "A belt carries whatever is on it in its own direction. Walk with it and you speed up; walk against it and you slow down.", "Suitcases travel like this at the airport.", "What if the belt moves your way?", ["You move faster", "You slow down", "Nothing happens"]],
+    ["Friction", "Ice has very little friction, so your feet can't grip and stopping is hard.", "That's why you walk slowly on icy roads in winter.", "Why do you slip on ice?", ["Very little friction", "Ice is warm", "Gravity vanishes"]],
+    ["Judging distance", "Before you jump, look at how wide the gap is. Jumping too early or too late makes you fall.", "We also measure the distance before crossing a stream or a puddle.", "What should you do before jumping?", ["Look carefully at the distance", "Close your eyes", "Never look"]]
+  ]
+};

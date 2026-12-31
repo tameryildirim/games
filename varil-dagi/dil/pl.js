@@ -1,0 +1,46 @@
+"use strict";
+DIL.pl = {
+  ad: "Beczkowa Góra", alt: "Wspinaj się na szczyt i uratuj kota!",
+  oyna: "GRAJ", seviyeler: "EKRANY", ayarlar: "USTAWIENIA", seviye: "Ekran {n}", dunyaNo: "Świat {w}", anaSayfa: "Strona główna",
+  ses: "Dźwięk", muzik: "Muzyka", dil: "Język", acik: "Wł.", kapali: "Wył.", geri: "Wstecz",
+  devam: "Wznów", yenidenBasla: "Od nowa", menu: "Menu", duraklat: "Pauza",
+  sonraki: "Następny ekran", tekrar: "Spróbuj jeszcze raz", kazandin: "Ekran zaliczony!", kaybettin: "Ojej!",
+  skor: "WYNIK", rekor: "REKORD", bonus: "BONUS", toplam: "Razem", sure: "Bonus za czas",
+  zipla: "SKOK", ipucu1: "◀ ▶ idź · SKOK nad beczkami", ipucu2: "Weź młotek: rozbijaj beczki i płomienie!", ipucu3: "Taśmociągi wloką cię ze sobą",
+  ipucuMerdiven: "Przytrzymaj ▲ u stóp drabiny",
+  kontrol: "Strzałki / WASD: ruch · Spacja: skok · P: pauza",
+  bitti: "Przeszedłeś wszystkie 100 ekranów. Legenda!", kilitli: "Zablokowane",
+  nasil: "Jak grać", demo: "Zobacz demo", atla: "Pomiń", tekrarIzle: "Obejrzyj jeszcze raz", ileri: "Dalej", kapat: "Zamknij",
+  izle: "Oglądaj", simdiDegil: "Nie teraz", ilkBaslik: "Grasz pierwszy raz?", ilkMetin: "Chcesz obejrzeć krótkie demo, żeby zobaczyć, jak się gra?",
+  misafirKip: "Ekran znajomego: twój postęp się nie zmienia", gunlukKip: "Ekran dnia", demoBitti: "Koniec dema. Teraz ty!", hasarsiz: "Bez trafień",
+  dunya: ["Plac budowy", "Płonące piętra", "Fabryka taśmociągów", "Przepaście", "Skaczące beczki", "Dwóch rzucających", "Labirynt drabin", "Wąskie gzymsy", "Lodowe belki", "Szczyt"],
+  dunyaIpucu: ["Przeskakuj beczki, wchodź po drabinach.", "Płomienie gonią cię po drabinach.", "Taśmociągi wloką cię ze sobą.", "Przeskakuj przepaście w podłogach.", "Beczki skaczą, a niektóre są szybkie!", "Drugi rzucający pośrodku!", "Większość drabin jest zepsuta. Znajdź dobrą.", "Wąskie gzymsy, dużo przepaści, płomienie.", "Lód: brak hamulców!", "Wszystko naraz. Szczyt czeka!"],
+  yardim: [
+    ["Cel", "Wspinaj się na szczyt i uratuj kota! Niedźwiedź na samej górze bez przerwy toczy w ciebie beczki."],
+    ["Sterowanie", "Dotyk: ◀ ▶ idź, ▲ ▼ wspinaj się, SKOK skacze. Klawiatura: strzałki lub WASD, Spacja skacze, P robi pauzę."],
+    ["Skacz nad beczkami", "Gdy beczka się zbliża, SKOCZ dokładnie nad nią. Każda pokonana beczka to 100 punktów. Za wcześnie lub za późno i cię trafi."],
+    ["Drabiny", "Przytrzymaj ▲ u stóp drabiny, żeby się wspinać. Niektóre drabiny są zepsute i nie da się po nich wejść: znajdź właściwą."],
+    ["Młotek", "Z młotkiem przez 8 sekund rozbijasz beczki i płomienie (300 punktów). Z młotkiem nie wejdziesz po drabinie."],
+    ["Płomienie", "Płomienie krążą po piętrach i gonią cię po drabinach. Przeskocz je albo rozbij młotkiem."],
+    ["Podłogi", "Taśmociąg wlecze cię w swoją stronę. Lód jest śliski: zatrzymanie się i zawrócenie trwa."],
+    ["Nowe zagrożenia", "Przeskakuj przepaści. Uważaj na skaczące beczki i drugiego rzucającego: najpierw obserwuj ich ruchy."],
+    ["Gwiazdki i błędy", "Za 3 gwiazdki nie trać żadnego serca i zachowaj ponad połowę bonusu za czas. Częste błędy: złapanie przez beczkę na drabinie i upadek z dużej wysokości."]
+  ],
+  demoYazi: ["Cel: wejść na szczyt i uratować kota!", "Idź przyciskiem ▶.", "Nadlatuje beczka! SKOCZ nad nią.", "Przytrzymaj ▲ u stóp drabiny.", "Masz młotek: rozbijaj beczki!", "Dotarłeś do kota! Szybko i bez trafień: 3 gwiazdki."],
+  rAs: "Przeskocz {n} beczek", rKir: "Rozbij młotkiem {n} beczek lub płomieni", rKusur: "Zalicz {n} ekranów bez trafienia", rZirve: "Zalicz ekran 100 i uratuj kota",
+  setAd: ["Kolekcja beczek", "Narzędzia budowlane", "Przyjaciele szczytu"],
+  oge: ["Dębowa beczka", "Żelazna beczka", "Złota beczka", "Oszroniona beczka", "Ognista beczka", "Różowa beczka", "Młotek", "Kask", "Drabina", "Wiertarka", "Dźwig", "Kielnia", "Kot", "Miś", "Ptaszek", "Gwiazda", "Chmura", "Góra"],
+  yuva: ["Nakrycie głowy", "Okulary", "Szalik"],
+  sus: ["Korona", "Cylinder", "Czerwony kask", "Okulary przeciwsłoneczne", "Okulary ochronne", "Czerwony szalik", "Niebieski szalik", "Zielony szalik"],
+  refleks: "Refleks", maskotAd: "Kasek",
+  kart: [
+    ["Grawitacja", "Gdy skaczesz, wznosisz się, a potem grawitacja ściąga cię w dół.", "Podrzucona piłka spada z tego samego powodu.", "Co ściąga cię w dół po skoku?", ["Grawitacja", "Wiatr", "Muzyka"]],
+    ["Toczenie", "Okrągłe rzeczy same toczą się po pochyłości, a im stromiej, tym szybciej.", "Dlatego koła i piłki łatwo zjeżdżają z góry.", "Dlaczego beczka toczy się po pochyłości?", ["Przez pochyłość i grawitację", "Bo jest brązowa", "Przez muzykę"]],
+    ["Bezpieczna drabina", "Wchodź po drabinie powoli i równo, mocno trzymając się rękami i nogami.", "Na prawdziwej drabinie trzy punkty podparcia chronią przed upadkiem.", "Jak najbezpieczniej wejść po drabinie?", ["Powoli, mocno trzymając się", "Biegiem", "Na jednej nodze"]],
+    ["Sprzęt ochronny", "Na budowie głowę chroni się kaskiem. Właściwy sprzęt zapobiega wypadkom.", "Kask na rowerze działa tak samo.", "Co nosi się na głowie na budowie?", ["Kask", "Kokardę", "Ręcznik"]],
+    ["Bezpieczeństwo pożarowe", "Podczas pożaru zachowaj spokój, odejdź od ognia i poproś o pomoc dorosłego lub służby ratunkowe.", "Zadzwoń pod lokalny numer alarmowy. Nigdy nie baw się ogniem.", "Co robić, gdy wybuchnie pożar?", ["Spokój, odejść, wezwać pomoc", "Podejść do ognia", "Schować się"]],
+    ["Taśmociąg", "Taśma niesie wszystko w swoją stronę. Idziesz z nią – przyspieszasz, pod prąd – zwalniasz.", "Tak podróżują walizki na lotnisku.", "Co się stanie, gdy taśma jedzie w twoją stronę?", ["Jedziesz szybciej", "Zwalniasz", "Nic"]],
+    ["Tarcie", "Na lodzie tarcie jest bardzo małe: stopy się nie trzymają i trudno się zatrzymać.", "Dlatego zimą po oblodzonej drodze chodzi się wolno.", "Dlaczego ślizgasz się na lodzie?", ["Bardzo małe tarcie", "Lód jest ciepły", "Znika grawitacja"]],
+    ["Ocena odległości", "Przed skokiem sprawdź, jak szeroka jest przepaść. Skok za wcześnie lub za późno kończy się upadkiem.", "Przed przejściem przez strumień czy kałużę też oceniamy odległość.", "Co zrobić przed skokiem?", ["Dobrze ocenić odległość", "Zamknąć oczy", "Nigdy nie patrzeć"]]
+  ]
+};

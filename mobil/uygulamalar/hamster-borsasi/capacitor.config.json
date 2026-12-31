@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.hamsterborsasi",
+    "appName":  "Hamster Borsası",
+    "webDir":  "www",
+    "backgroundColor":  "#1b1410",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#1b1410"
+            }
+}

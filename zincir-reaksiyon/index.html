@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#140f1c">
+<meta name="description" content="Zincir Reaksiyon — tek kıvılcımla bütün patlayıcıları zincirleme patlat. Planlama ve neden-sonuç bulmaca oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Zincir Reaksiyon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik"></div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud">
+    <div class="hb"><small id="h-puan-e">PUAN</small><b id="h-puan">0</b></div>
+    <div class="hb"><small id="h-sev-e">SEVİYE</small><b id="h-sev">1</b></div>
+    <div class="hb"><small id="h-hak-e">HAK</small><b id="h-hak" class="kirmizi">♥♥♥</b></div>
+    <div class="hb"><small>&nbsp;</small><b id="h-kus">★★★ ×0</b></div>
+  </section>
+  <main id="alan">
+    <div id="tahtakap"><div id="sahnekap"><div id="tahta" role="grid" dir="ltr"></div><canvas id="fx" aria-hidden="true"></canvas></div></div>
+    <div id="durum-cubugu" role="status" aria-live="polite"></div>
+    <div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+    <div id="balon-yeri"></div>
+    <section id="canta" aria-label="Çanta"></section>
+    <section id="eylem">
+      <button type="button" class="eb" data-a="geri"><span class="ei" aria-hidden="true">↶</span><span class="el" id="e-geri">Geri al</span></button>
+      <button type="button" class="eb" data-a="dondur"><span class="ei" aria-hidden="true">↻</span><span class="el" id="e-dondur">Döndür</span></button>
+      <button type="button" class="eb" data-a="ipucu"><span class="ei" aria-hidden="true">💡</span><span class="el" id="e-ipucu">İpucu</span></button>
+      <button type="button" class="eb ates" data-a="atesle"><span class="ei" aria-hidden="true">🔥</span><span class="el" id="e-atesle">ATEŞLE</span></button>
+    </section>
+    <div id="menumasa" class="gizli"></div>
+    <div id="katman" class="gizli"></div>
+  </main>
+</div>
+<script src="zorluk.js"></script>
+<script src="mantik.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="dil.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="cekim.js"></script>
+<script src="egitim.js"></script>
+<script src="game.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

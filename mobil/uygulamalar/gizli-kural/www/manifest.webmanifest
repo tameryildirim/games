@@ -1,0 +1,13 @@
+{
+  "name": "Gizli Kural",
+  "short_name": "Gizli Kural",
+  "description": "Makineyi sına, gizli kuralı bul. Pixel mantık laboratuvarı.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09121f",
+  "theme_color": "#09121f",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

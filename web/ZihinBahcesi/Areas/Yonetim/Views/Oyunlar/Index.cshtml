@@ -1,0 +1,19 @@
+@model List<Oyun>
+@{ ViewData["Baslik"] = "Oyunlar"; var tik = (Dictionary<int, int>)ViewBag.Tiklama; }
+<p><a class="dugme" href="/yonetim/oyunlar/yeni">+ Yeni oyun</a></p>
+<div class="tablo-y"><table>
+  <thead><tr><th>Sıra</th><th>Oyun</th><th>Seviye</th><th>Yaş</th><th>Tıklama</th><th>Durum</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var o in Model)
+  {
+      <tr><td>@o.Sira</td>
+          <td><span class="nokta-renk" style="background:@o.Renk"></span> <b>@o.Ad</b><div class="soluk">/@o.Slug → @o.Yol</div></td>
+          <td>@o.Seviye</td><td>@o.Yas</td><td>@(tik.TryGetValue(o.Id, out var n) ? n : 0)</td>
+          <td><span class="etiket @(o.Yayinda ? "iyi" : "")">@(o.Yayinda ? "Yayında" : "Taslak")</span></td>
+          <td class="islem">
+            <a class="dugme kucuk ikincil" href="/yonetim/oyunlar/@o.Id">Düzenle</a>
+            <form method="post" action="/yonetim/oyunlar/@o.Id/yayin">@Html.AntiForgeryToken()<button class="dugme kucuk ikincil" type="submit">@(o.Yayinda ? "Yayından kaldır" : "Yayına al")</button></form>
+            <form method="post" action="/yonetim/oyunlar/@o.Id/sil" data-onay="“@o.Ad” silinecek. Oyun dosyaları diskte kalır. Emin misiniz?">@Html.AntiForgeryToken()<button class="dugme kucuk tehlike" type="submit">Sil</button></form>
+          </td></tr>
+  }
+  </tbody></table></div>

@@ -1,0 +1,10 @@
+{
+  "name": "Kök",
+  "short_name": "Kök",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b130d",
+  "theme_color": "#1b130d",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

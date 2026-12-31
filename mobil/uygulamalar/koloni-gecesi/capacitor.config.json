@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.kolonigecesi",
+    "appName":  "Koloni Gecesi",
+    "webDir":  "www",
+    "backgroundColor":  "#120d1c",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#120d1c"
+            }
+}

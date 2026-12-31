@@ -1,0 +1,1 @@
+{"name":"zihin-bahcesi-mobil","private":true,"version":"1.0.0","description":"Zihin Bahçesi oyunları: Capacitor Android/iOS paketleri","dependencies":{"@capacitor/android":"^9.2.0","@capacitor/cli":"^9.2.0","@capacitor/core":"^9.2.0","@capacitor/ios":"^9.2.0"}}

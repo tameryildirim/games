@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#20160c"/>
+<path d="M96 400C96 300 200 330 200 250S130 190 190 130 330 120 380 110" fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 30"/>
+<ellipse cx="248" cy="300" rx="52" ry="38" fill="#e7dfd0" stroke="#120b05" stroke-width="10"/><circle cx="248" cy="302" r="10" fill="#120b05" opacity=".7"/>
+<polygon points="164,120 120,198 208,198" fill="#f0b354" stroke="#a8651c" stroke-width="10" stroke-linejoin="round"/>
+<g transform="translate(70 330) scale(2.4)">
+<path d="M17 17l-8-4M31 17l8-4M17 24h-8M31 24h8M17 31l-8 5M31 31l8 5" stroke="#fff7e6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<ellipse cx="24" cy="33" rx="7.5" ry="8.5" fill="#fff7e6"/><ellipse cx="24" cy="22.5" rx="5" ry="5.5" fill="#f5d9a8"/><circle cx="24" cy="13" r="6" fill="#fff7e6"/>
+<path d="M21 8.5l-4-6M27 8.5l4-6" stroke="#fff7e6" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="21.6" cy="12" r="1.5" fill="#20160c"/><circle cx="26.4" cy="12" r="1.5" fill="#20160c"/></g>
+<g transform="translate(330 70) scale(2)"><polygon points="24,6 41,14 24,22 7,14" fill="#fff" stroke="#120b05" stroke-width="2.2" stroke-linejoin="round"/><polygon points="7,14 24,22 24,43 7,34" fill="#cfe8ff" stroke="#120b05" stroke-width="2.2" stroke-linejoin="round"/><polygon points="41,14 24,22 24,43 41,34" fill="#9fc8ee" stroke="#120b05" stroke-width="2.2" stroke-linejoin="round"/></g>
+</svg>

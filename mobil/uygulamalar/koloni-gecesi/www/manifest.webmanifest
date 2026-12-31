@@ -1,0 +1,13 @@
+{
+  "name": "Koloni Gecesi",
+  "short_name": "Koloni Gecesi",
+  "description": "Karınca yuvanı geceleri koru: tüneli kapat, karıncaları yerleştir, sabahı gör. Pixel planlama oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d1c",
+  "theme_color": "#120d1c",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

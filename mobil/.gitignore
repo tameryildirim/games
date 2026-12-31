@@ -1,0 +1,9 @@
+anahtar/
+uygulamalar/*/android/app/build/
+uygulamalar/*/android/.gradle/
+uygulamalar/*/android/build/
+node_modules/
+test/
+*.log
+uret-log.txt
+emu-log.txt

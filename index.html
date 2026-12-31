@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihin Bahçesi · Öğreten, düşündüren oyunlar</title>
+<meta name="description" content="Ortaokuldan yetişkinliğe her yaş için mantık, planlama ve örüntü becerilerini geliştiren zihin açıcı oyunlar. Basit, orta ve gelişmiş seviyeler. Reklamsız, çevrimdışı çalışır, 16 dil.">
+<meta name="theme-color" content="#1b2340">
+<style>
+:root{
+  --zemin:#f6f3ec; --yuzey:#ffffff; --yuzey2:#efe9dc; --yazi:#1d2238; --soluk:#5b6078; --cizgi:#ddd5c3;
+  --vurgu:#e7a21b; --vurgu-yazi:#241a05; --golge:0 10px 30px rgba(29,34,56,.12); --yaricap:22px;
+  --hero1:#fff4d6; --hero2:#e6efff;
+}
+:root[data-tema="koyu"]{
+  --zemin:#12162a; --yuzey:#1c2240; --yuzey2:#252c50; --yazi:#f2eee3; --soluk:#a9aec8; --cizgi:#343c66;
+  --vurgu:#f3b63f; --vurgu-yazi:#241a05; --golge:0 10px 30px rgba(0,0,0,.4);
+  --hero1:#2a2350; --hero2:#12293f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:18px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px;border-radius:10px}
+.kap{width:min(1180px,100% - 40px);margin-inline:auto}
+.gizli{position:absolute;left:-9999px}
+
+/* üst çubuk */
+header.ust{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--zemin) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#f3b63f,#e0626f);display:grid;place-items:center;font-style:normal;font-size:1.3rem}
+nav.menu{margin-left:auto;display:flex;gap:6px;align-items:center}
+nav.menu a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--soluk)}
+nav.menu a:hover{background:var(--yuzey2);color:var(--yazi)}
+.tema-dugme{width:44px;height:44px;border-radius:50%;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);font-size:1.1rem;cursor:pointer}
+@media (max-width:720px){nav.menu a.gizlenebilir{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));padding:64px 0 56px;position:relative;overflow:hidden}
+.hero .kap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#e7a21b,#e0626f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.alt{font-size:1.2rem;color:var(--soluk);max-width:34em;margin:0 0 26px}
+.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn.ana{background:var(--vurgu);color:var(--vurgu-yazi);box-shadow:0 6px 0 color-mix(in srgb,var(--vurgu) 55%,#000)}
+.btn.ana:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--vurgu) 55%,#000)}
+.btn.ikinci{background:transparent;border-color:var(--cizgi);color:var(--yazi)}
+.btn.ikinci:hover{background:var(--yuzey)}
+.rakamlar{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.rakamlar b{display:block;font-size:1.9rem;line-height:1.1}
+.rakamlar span{color:var(--soluk);font-size:.9rem}
+.hero-gorsel{position:relative;height:430px}
+.hero-gorsel .tel{position:absolute;width:190px;border-radius:26px;border:6px solid #11142a;box-shadow:var(--golge);overflow:hidden;background:#000}
+.hero-gorsel .tel img{width:100%;aspect-ratio:9/17;object-fit:cover;object-position:top}
+.t1{left:2%;top:46px;transform:rotate(-8deg)}
+.t2{left:30%;top:0;transform:rotate(-2deg);z-index:2}
+.t3{left:58%;top:40px;transform:rotate(6deg)}
+@media (max-width:900px){.hero .kap{grid-template-columns:1fr}.hero-gorsel{height:360px}.hero-gorsel .tel{width:150px}}
+@media (prefers-reduced-motion:no-preference){.hero-gorsel .tel{animation:yuz 7s ease-in-out infinite}.t2{animation-delay:-2s}.t3{animation-delay:-4s}}
+@keyframes yuz{50%{translate:0 -10px}}
+
+/* bölümler */
+section{padding:72px 0}
+section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+section .giris{color:var(--soluk);max-width:42em;margin:0 0 30px}
+.etiket{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vurgu);margin-bottom:8px}
+
+/* seviye sekmeleri */
+.sekmeler{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.sekme{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 20px;border-radius:var(--yaricap);background:var(--yuzey);border:2px solid var(--cizgi);display:flex;gap:14px;align-items:center;min-height:84px}
+.sekme:hover{border-color:var(--vurgu)}
+.sekme[aria-selected="true"]{border-color:var(--vurgu);background:color-mix(in srgb,var(--vurgu) 14%,var(--yuzey));box-shadow:var(--golge)}
+.sekme .sim{font-size:2rem}
+.sekme strong{display:block;font-size:1.15rem;line-height:1.2}
+.sekme small{color:var(--soluk);font-size:.88rem;line-height:1.3;display:block}
+.sekme .sayi{margin-left:auto;font-weight:800;background:var(--yuzey2);border-radius:999px;padding:4px 12px;font-size:.9rem;white-space:nowrap}
+@media (max-width:820px){.sekmeler{grid-template-columns:1fr}}
+.seviye-not{background:var(--yuzey2);border-radius:var(--yaricap);padding:16px 20px;margin-bottom:26px;color:var(--soluk)}
+.seviye-not b{color:var(--yazi)}
+
+/* filtre */
+.filtre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.fil{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 16px;border-radius:999px;border:1.5px solid var(--cizgi);background:var(--yuzey);font-weight:600;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+.fil[aria-pressed="true"]{background:var(--yazi);color:var(--zemin);border-color:var(--yazi)}
+
+/* oyun kartları */
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.kart{background:var(--yuzey);border-radius:var(--yaricap);border:1px solid var(--cizgi);box-shadow:var(--golge);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+@media (prefers-reduced-motion:no-preference){.kart:hover{transform:translateY(-5px)}}
+.kart .gor{height:250px;background:var(--renk);position:relative;overflow:hidden}
+.kart .gor img{position:absolute;left:50%;top:20px;width:170px;transform:translateX(-50%);border-radius:20px 20px 0 0;border:5px solid #11142a;border-bottom:0;aspect-ratio:9/17;object-fit:cover;object-position:top;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.kart .rozet{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700}
+.kart .ic{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kart h3{margin:0;font-size:1.45rem;line-height:1.2}
+.kart .tur{color:var(--soluk);font-size:.9rem;font-weight:600}
+.kart p{margin:0;color:var(--soluk);font-size:1rem}
+.beceri{display:flex;flex-wrap:wrap;gap:6px}
+.beceri span{background:var(--yuzey2);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:700}
+.kart ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem}
+.kart li::before{content:"✓ ";color:var(--vurgu);font-weight:800}
+.kart .alt{margin-top:auto;display:flex;gap:10px;align-items:center;padding-top:10px}
+.kart .alt .btn{flex:1;min-height:50px}
+.yas{font-size:.85rem;color:var(--soluk);font-weight:600;white-space:nowrap}
+
+/* yakında kartları */
+.yakinda{border:2px dashed var(--cizgi);background:transparent;box-shadow:none;padding:30px 26px;text-align:center;gap:10px;align-items:center;justify-content:center;min-height:300px;display:flex;flex-direction:column}
+.yakinda .b{font-size:2.6rem}
+.yakinda h3{margin:0;font-size:1.25rem}
+.yakinda p{margin:0;color:var(--soluk);font-size:.97rem;max-width:26em}
+.yakinda .tag{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--yuzey2);border-radius:999px;padding:4px 12px}
+
+/* neden */
+.neden{background:var(--yuzey2)}
+.nedenler{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.neden-k{background:var(--yuzey);border-radius:var(--yaricap);padding:24px;border:1px solid var(--cizgi)}
+.neden-k .s{font-size:2rem;margin-bottom:6px}
+.neden-k h3{margin:0 0 6px;font-size:1.15rem}
+.neden-k p{margin:0;color:var(--soluk);font-size:.98rem}
+
+/* beceri tablosu */
+.tablo{overflow-x:auto;border-radius:var(--yaricap);border:1px solid var(--cizgi);background:var(--yuzey)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.98rem}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--cizgi)}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{background:var(--yuzey2);font-size:.88rem}
+tbody tr:last-child td{border-bottom:0}
+.nokta{color:var(--vurgu);font-size:1.15rem;letter-spacing:2px}
+
+/* öğretmen */
+.ogretmen .kap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.ogretmen ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.ogretmen li{display:flex;gap:12px;align-items:flex-start}
+.ogretmen li b{display:block}
+.ogretmen li span.i{font-size:1.5rem;line-height:1.2}
+.ogretmen .pano{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);padding:26px;box-shadow:var(--golge)}
+.pano h4{margin:0 0 14px;font-size:1.05rem}
+.cubuk{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:.92rem}
+.cubuk i{height:12px;border-radius:99px;background:var(--yuzey2);overflow:hidden;display:block}
+.cubuk i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e7a21b,#e0626f)}
+.pano small{color:var(--soluk)}
+@media (max-width:860px){.ogretmen .kap{grid-template-columns:1fr}}
+
+/* sss */
+details{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--vurgu)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--soluk)}
+
+footer{background:#12162a;color:#c9cde4;padding:46px 0;font-size:.95rem}
+footer .kap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer a{color:#f3b63f}
+footer small{display:block;max-width:34em;margin-top:6px;color:#8d93b5}
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="#ust"><i aria-hidden="true">🌱</i> Zihin Bahçesi</a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#oyunlar">Oyunlar</a>
+      <a class="gizlenebilir" href="#neden">Neden?</a>
+      <a class="gizlenebilir" href="#beceri">Beceriler</a>
+      <a class="gizlenebilir" href="#ogretmen">Öğretmen &amp; Veli</a>
+      <a class="gizlenebilir" href="#sss">Sorular</a>
+      <button class="tema-dugme" id="temaDugme" type="button" aria-label="Aydınlık / karanlık tema">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="ust">
+<!-- HERO -->
+<div class="hero">
+  <div class="kap">
+    <div>
+      <span class="etiket">Öğreten · düşündüren · eğlendiren</span>
+      <h1>Oynarken <em>düşünmeyi</em> öğreten oyunlar</h1>
+      <p class="alt">Ortaokuldan yetişkinliğe her yaş için mantık, planlama ve örüntü becerilerini geliştiren, bin bölümlük zihin oyunları. Reklam yok, kayıt yok, internet olmadan da çalışır.</p>
+      <div class="dugmeler">
+        <a class="btn ana" href="#oyunlar">▶ Oyunları keşfet</a>
+        <a class="btn ikinci" href="#ogretmen">Öğretmen ve veliler için</a>
+      </div>
+      <div class="rakamlar">
+        <div><b>5</b><span>hazır oyun</span></div>
+        <div><b>1000</b><span>bölüm / oyun</span></div>
+        <div><b>16</b><span>dil</span></div>
+        <div><b>0</b><span>reklam</span></div>
+      </div>
+    </div>
+    <div class="hero-gorsel" aria-hidden="true">
+      <div class="tel t1"><img src="site/img/gece-treni.png" alt=""></div>
+      <div class="tel t2"><img src="site/img/fener-adasi.png" alt=""></div>
+      <div class="tel t3"><img src="site/img/kok.png" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<!-- OYUNLAR -->
+<section id="oyunlar">
+  <div class="kap">
+    <span class="etiket">Oyun kütüphanesi</span>
+    <h2>Seviyeni seç, oynamaya başla</h2>
+    <p class="giris">Oyunlar üç seviyede toplanır. Her seviye bir öncekinin üzerine kurulur; öğrenci hazır olduğunda bir üst basamağa geçer.</p>
+
+    <div class="sekmeler" role="tablist" aria-label="Oyun seviyeleri" id="sekmeler">
+      <button class="sekme" role="tab" id="s-basit" data-seviye="basit" aria-selected="true"><span class="sim" aria-hidden="true">🌱</span><span><strong>Basit</strong><small>Ortaokul ve lise · başlangıç</small></span><span class="sayi">5 oyun</span></button>
+      <button class="sekme" role="tab" id="s-orta" data-seviye="orta" aria-selected="false"><span class="sim" aria-hidden="true">🌿</span><span><strong>Orta</strong><small>Daha uzun düşünme gerektirir</small></span><span class="sayi">Yakında</span></button>
+      <button class="sekme" role="tab" id="s-gelismis" data-seviye="gelismis" aria-selected="false"><span class="sim" aria-hidden="true">🌳</span><span><strong>Gelişmiş</strong><small>Kapsamlı, derin oyunlar</small></span><span class="sayi">Yakında</span></button>
+    </div>
+
+    <div class="seviye-not" id="seviyeNot"></div>
+
+    <div class="filtre" id="filtre" role="group" aria-label="Beceriye göre süz">
+      <button class="fil" data-b="hepsi" aria-pressed="true">Hepsi</button>
+      <button class="fil" data-b="mantik" aria-pressed="false">🧠 Mantık</button>
+      <button class="fil" data-b="planlama" aria-pressed="false">🗺️ Planlama</button>
+      <button class="fil" data-b="uzamsal" aria-pressed="false">🧩 Uzamsal düşünme</button>
+      <button class="fil" data-b="oruntu" aria-pressed="false">🔁 Örüntü</button>
+      <button class="fil" data-b="sabir" aria-pressed="false">⏳ Sabır</button>
+    </div>
+
+    <div class="izgara" id="izgara" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- NEDEN -->
+<section class="neden" id="neden">
+  <div class="kap">
+    <span class="etiket">Neden Zihin Bahçesi?</span>
+    <h2>Eğlence ile öğrenmeyi bir arada tutan altı şey</h2>
+    <p class="giris">Her oyun aynı çekirdek üzerinde çalışır; bu yüzden hangisini açarsanız açın aynı rahatlığı ve güveni bulursunuz.</p>
+    <div class="nedenler">
+      <div class="neden-k"><div class="s">♾️</div><h3>1000 bölüm, yavaş yavaş zorlaşan</h3><p>Zorluk bir merdiven gibi yükselir: arada nefes alınan kolay bölümler, ara sıra zor sınavlar. Çocuk bunalmaz, sıkılmaz.</p></div>
+      <div class="neden-k"><div class="s">📅</div><h3>Günün bulmacası ve seri</h3><p>Her gün herkese aynı bulmaca. Çözenler sonucu emojiyle arkadaşlarına gönderir, seri tutmak alışkanlık olur.</p></div>
+      <div class="neden-k"><div class="s">🗺️</div><h3>Harita, sandık ve koleksiyon</h3><p>Yirmişer bölümlük bölgeler, yıldızla açılan sandıklar, albüm ve rozetler küçük hedefler koyar.</p></div>
+      <div class="neden-k"><div class="s">💡</div><h3>Öğreten bilgi kartları</h3><p>Yeni bir mekanik tanıtılırken kısa bir bilgi kartı ve mini soru çıkar. Oyun, öğretici bir ders gibi akar.</p></div>
+      <div class="neden-k"><div class="s">♿</div><h3>Herkes için erişilebilir</h3><p>Büyük yazı, yüksek karşıtlık, renk körü modu ve azaltılmış hareket. Dokunma hedefleri rahat, 44 piksel ve üstü.</p></div>
+      <div class="neden-k"><div class="s">🔒</div><h3>Güvenli ve çevrimdışı</h3><p>Hesap yok, reklam yok, ilerleme yalnızca cihazınızda saklanır. İsteğe bağlı hava durumu özelliği açılırsa yalnızca şehir adı bir hava servisine gönderilir. Bir kez açıldıktan sonra internet olmadan da oynanır.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BECERİ TABLOSU -->
+<section id="beceri">
+  <div class="kap">
+    <span class="etiket">Hangi oyun neyi geliştirir?</span>
+    <h2>Beceri haritası</h2>
+    <p class="giris">Oyunlar tek bir beceriye odaklanmaz, ama her birinin öne çıkan yönleri vardır. Öğretmenler ders hedefine göre oyun seçebilir.</p>
+    <div class="tablo">
+      <table>
+        <thead><tr><th>Oyun</th><th>🧠 Mantık</th><th>🗺️ Planlama</th><th>🧩 Uzamsal</th><th>🔁 Örüntü</th><th>⏳ Sabır</th></tr></thead>
+        <tbody id="tabloGovde"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ÖĞRETMEN -->
+<section class="neden ogretmen" id="ogretmen">
+  <div class="kap">
+    <div>
+      <span class="etiket">Öğretmen &amp; veli</span>
+      <h2>Çocuğunuzun ne öğrendiğini görün</h2>
+      <p class="giris" style="margin-bottom:0">Her oyunda, çarpım işlemi sorulan bir kapının arkasında bir öğretmen/veli ekranı bulunur. Çocuk yanlışlıkla açamaz.</p>
+      <ul>
+        <li><span class="i">📊</span><span><b>Beceri puanları</b>Mantık, planlama, örüntü gibi becerilerde ilerleme.</span></li>
+        <li><span class="i">⏱️</span><span><b>Oyun süresi</b>Ne kadar oynandığı; ekran süresi konusunda şeffaflık.</span></li>
+        <li><span class="i">☕</span><span><b>Mola hatırlatıcısı</b>Uzun oyunda kendiliğinden mola önerir.</span></li>
+        <li><span class="i">🧭</span><span><b>Öğretmenin hedef bölümü</b>Arkadaş bağlantısı ile belirli bir bölüm paylaşılır; öğrencinin kendi ilerlemesi bozulmaz.</span></li>
+      </ul>
+    </div>
+    <div class="pano" aria-label="Örnek öğretmen ekranı">
+      <h4>Örnek öğretmen ekranı</h4>
+      <div class="cubuk"><span>🧠 Mantık</span><i><b style="width:78%"></b></i><span>78</span></div>
+      <div class="cubuk"><span>🗺️ Planlama</span><i><b style="width:62%"></b></i><span>62</span></div>
+      <div class="cubuk"><span>🧩 Uzamsal</span><i><b style="width:85%"></b></i><span>85</span></div>
+      <div class="cubuk"><span>🔁 Örüntü</span><i><b style="width:54%"></b></i><span>54</span></div>
+      <div class="cubuk"><span>⏳ Sabır</span><i><b style="width:70%"></b></i><span>70</span></div>
+      <small>Örnek değerlerdir; gerçek ekran oyunun içindedir.</small>
+    </div>
+  </div>
+</section>
+
+<!-- SSS -->
+<section id="sss">
+  <div class="kap" style="max-width:820px">
+    <span class="etiket">Sıkça sorulanlar</span>
+    <h2>Merak edilenler</h2>
+    <p class="giris">Kısa ve açık cevaplar.</p>
+    <details><summary>Oyunlar ücretsiz mi, reklam var mı?</summary><p>Hiç reklam yok ve oyunların içinde satın alma yok. Oyun içi ödüller yalnızca bölüm bitirince kazanılır.</p></details>
+    <details><summary>Telefona yüklemem gerekiyor mu?</summary><p>Hayır. Tarayıcıdan açılır. İsterseniz tarayıcı menüsünden "Ana ekrana ekle" ile uygulama gibi kullanabilirsiniz.</p></details>
+    <details><summary>İnternetsiz çalışır mı?</summary><p>Evet. Oyun bir kez açıldıktan sonra çevrimdışı da çalışır. İlerleme cihazda saklanır.</p></details>
+    <details><summary>Hangi yaşlar için uygun?</summary><p>Basit seviye ortaokul ve lise öğrencileri için tasarlandı. Daha küçük çocuklar da bir yetişkinle birlikte oynayabilir.</p></details>
+    <details><summary>Hangi dillerde?</summary><p>Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, İspanyolca, Portekizce, Felemenkçe, Lehçe, Rusça, Çince, Japonca, Korece, Arapça, Hintçe ve Endonezce. Her oyunun içinden dil değiştirilir.</p></details>
+    <details><summary>İlerlemem kaybolur mu?</summary><p>İlerleme bu cihazın tarayıcısında saklanır. Tarayıcı verilerini temizlerseniz silinir. Başka cihaza otomatik aktarılmaz.</p></details>
+    <details><summary>Okulda sınıfça kullanılabilir mi?</summary><p>Evet. Günün bulmacası herkese aynıdır; "arkadaş bağlantısı" ile öğretmen belirli bir bölümü tüm sınıfa açtırabilir.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="kap">
+    <div><strong style="color:#fff;font-size:1.1rem">🌱 Zihin Bahçesi</strong><small>Ortaokul öğrencilerinden yetişkinlere öğretici, zihin açıcı oyunlar. Reklamsız; ilerleme cihazda kalır.</small></div>
+    <div><a href="#oyunlar">Oyunlar</a> · <a href="#ogretmen">Öğretmen &amp; Veli</a> · <a href="#sss">Sorular</a></div>
+  </div>
+</footer>
+
+<script>
+/* ---- Veri: yeni oyun eklemek için yalnızca bu listeye bir kayıt ekleyin ---- */
+var BECERI = {mantik:"Mantık",planlama:"Planlama",uzamsal:"Uzamsal",oruntu:"Örüntü",sabir:"Sabır"};
+var OYUNLAR = [
+ {id:"fener-adasi",seviye:"basit",ad:"Fener Adası",tur:"Ayna ve ışık bulmacası",renk:"#1f3a6b",yol:"fener-adasi/index.html",resim:"site/img/fener-adasi.png",
+  ozet:"Sisli bir adanın fener bekçisisin. Aynaları çevir, ışığı gemilere ulaştır; kurtardığın her gemi adana bir hediye bırakır.",
+  beceri:{mantik:3,uzamsal:3,planlama:2,oruntu:1,sabir:2},ozellik:["Işık yolunu önceden kurgulama","Ada süsleme ve kedi arkadaş","Her gün yeni bir bulmaca"],yas:"11+"},
+ {id:"gece-treni",seviye:"basit",ad:"Gece Treni",tur:"Yolcu yerleştirme mantığı",renk:"#3b2a63",yol:"gece-treni/index.html",resim:"site/img/gece-treni.png",
+  ozet:"Kondüktörsün. Yolcuları isteklerine göre vagonlara oturt; geri dönen yolcuların hikâyeleri senin ellerinde.",
+  beceri:{mantik:3,planlama:3,uzamsal:1,oruntu:2,sabir:2},ozellik:["Kısıtlara göre yerleştirme","Gelişen yolcu hikâyeleri","Günün seferi"],yas:"12+"},
+ {id:"kok",seviye:"basit",ad:"Kök",tur:"Yol çizme bulmacası",renk:"#6b4a2b",yol:"kok/index.html",resim:"site/img/kok.png",
+  ozet:"Tohumdan parmağını sürükle, toprağın altında suya ulaş ve ağacını büyüt. Engelleri aşacak en iyi yolu bul.",
+  beceri:{mantik:2,planlama:3,uzamsal:3,oruntu:2,sabir:3},ozellik:["Bin farklı kök yolu","Orman ve ağaç koleksiyonu","Günlük bulmaca ve seri"],yas:"10+"},
+ {id:"simit-sarayi",seviye:"basit",ad:"Simit Sarayı",tur:"Birleştirme ve sıralama",renk:"#7a3a28",yol:"simit-sarayi/index.html",resim:"site/img/simit-sarayi.png",
+  ozet:"İstanbul'da bir simit tezgâhı işletiyorsun. Aynı ürünleri birleştir, müşterilere yetiştir; martı Kaptan sana eşlik eder.",
+  beceri:{mantik:2,planlama:3,uzamsal:2,oruntu:3,sabir:1},ozellik:["Bin usta bulmacası, 50 bölge","İstanbul mahalleleri hikâyesi","Albüm, defter ve rozetler"],yas:"11+"},
+ {id:"uykucu",seviye:"basit",ad:"Uykucu",tur:"Rüya bulmacaları",renk:"#3b3a6e",yol:"uykucu/index.html",resim:"site/img/uykucu.png",
+  ozet:"Kedin uyuyor ve her gün beş yeni rüya görüyor. Rüya balonlarına dokun, rüyaları gez, bulmacaları çöz.",
+  beceri:{mantik:2,planlama:1,uzamsal:2,oruntu:3,sabir:3},ozellik:["Her gün beş yeni rüya","Rüya defteri","Sakin, stressiz oyun"],yas:"10+"},
+ {id:"varil-dagi",seviye:"orta",ad:"Varil Dağı",tur:"Pixel arcade tırmanış",renk:"#7a1f30",yol:"varil-dagi/index.html",resim:"site/img/varil-dagi.png",
+  ozet:"Eski salon oyunlarının ruhu: fıçıları aş, merdivenleri çık, çekiçle yoluna çık ve zirvedeki kediyi kurtar. 100 ayrı ekran: her ekran yeni bir yerleşim, her dünya yeni bir tuzak.",
+  beceri:{mantik:1,planlama:2,uzamsal:2,oruntu:3,sabir:2},ozellik:["100 farklı ekran, 10 dünya","Çekiç, alev, konveyör, buz, boşluk","Süre bonusu ve 3 yıldız"],yas:"14+"},
+ {id:"tapinak",seviye:"orta",ad:"Taş Tapınağı",tur:"Pixel platform macerası",renk:"#2f6b8f",yol:"tapinak/index.html",resim:"site/img/tapinak.png",
+  ozet:"Jetpackli küçük kâşifle tapınağın yüzen platformlarında koş, zıpla, tüm kristalleri topla ve kapıyı aç. Kollar, hareketli platformlar, dikenler ve böcekler bölüm bölüm geliyor.",
+  beceri:{mantik:1,planlama:2,uzamsal:3,oruntu:2,sabir:2},ozellik:["Sonsuz platform bölümü","Kristal, kol, hareketli platform","Süre hedefi ve 3 yıldız"],yas:"14+"},
+ {id:"sorgu-odasi",seviye:"gelismis",ad:"Sorgu Odası",tur:"Noir deduksiyon",renk:"#1d2a4a",yol:"sorgu-odasi/index.html",resim:"site/img/sorgu-odasi.png",
+  ozet:"Yağmurlu bir gecede şüphelileri sorgula, ifadelerdeki çelişkiyi yakala, kimin yalan söylediğini bul ve gerçek suçluyu işaretle. Her dava tek bir doğru cevaba çıkar.",
+  beceri:{mantik:3,planlama:2,uzamsal:0,oruntu:2,sabir:2},ozellik:["1000 dava, tek çözümlü","Alibi, tanıklık, yalan kuralları","Not defteri ve 3 yıldız"],yas:"18+"},
+ {id:"gizli-kural",seviye:"gelismis",ad:"Gizli Kural",tur:"Laboratuvar tümevarım",renk:"#1f4a7a",yol:"gizli-kural/index.html",resim:"site/img/gizli-kural.png",
+  ozet:"Makine bazı kartları kabul, bazılarını reddediyor. Sınırlı denemeyle kartları sına, deney defterine bak ve gizli kuralı parçalardan kurup yaz.",
+  beceri:{mantik:3,planlama:2,uzamsal:1,oruntu:3,sabir:2},ozellik:["1000 bölüm, kural zorlaşır","Ve, veya, değil, ilişki kuralları","İpucu ve 3 yıldız"],yas:"18+"},
+ {id:"kule-kum",seviye:"orta",ad:"Kule Kum",tur:"Pixel blok kulesi",renk:"#a8742f",yol:"kule-kum/index.html",resim:"site/img/kule-kum.png",
+  ozet:"Blokları üst üste diz, kule yükseldikçe puan katlanır. Devrilirse çoğu gider; 'bankaya yatır' ile puanı güvene al. Dur mu, devam mı?",
+  beceri:{mantik:1,planlama:2,uzamsal:3,oruntu:2,sabir:3},ozellik:["Günlük kule ve seri","Rüzgâr, deprem, buz blok","Atölye, doku ve gökyüzü temaları"],yas:"14+"},
+ {id:"hamster-borsasi",seviye:"orta",ad:"Hamster Borsası",tur:"Pixel pazar ve ticaret",renk:"#8a5a2b",yol:"hamster-borsasi/index.html",resim:"site/img/hamster-borsasi.png",
+  ozet:"Ucuza al, pahalıya sat. Fiyatlar şans değil: dalgaları oku, ilanları yakala. Sen yokken de pazar çalışır, döndüğünde gece ne olduğunu görürsün.",
+  beceri:{mantik:2,planlama:3,uzamsal:1,oruntu:3,sabir:2},ozellik:["Günlük pazar ve seri","Haber, mevsim, yardımcı hamster","Çevrimdışı kazanç özeti"],yas:"14+"},
+ {id:"uc-saniye",seviye:"orta",ad:"Üç Saniye",tur:"Refleks ve kural zinciri",renk:"#d9a521",yol:"uc-saniye/index.html",resim:"site/img/uc-saniye.png",
+  ozet:"Üç saniyen var. Her beş turda bir kural eklenir ve eskileri geçerli kalır. Kaç kuralı aynı anda aklında tutabilirsin?",
+  beceri:{mantik:3,planlama:2,uzamsal:1,oruntu:3,sabir:1},ozellik:["Günün kuralı ve haftalık liste","Sekiz kural, 17 rozet","Renk körü desteği"],yas:"14+"},
+ {id:"koloni-gecesi",seviye:"gelismis",ad:"Koloni Gecesi",tur:"Planlama ve hayatta kalma",renk:"#4a2d5c",yol:"koloni-gecesi/index.html",resim:"site/img/koloni-gecesi.png",
+  ozet:"Karınca yuvanı her gece bir tehdit bekler. Hangi tüneli kapatacağını ve karıncaları nereye göndereceğini planla. Her karıncanın adı ve kişiliği var; kaybettiklerin anı defterine yazılır.",
+  beceri:{mantik:3,planlama:3,uzamsal:2,oruntu:2,sabir:2},ozellik:["Günlük gece ve seri","Sıra tabanlı plan, kazanılabilir geceler","Anı defteri ve rozetler"],yas:"16+"},
+ {id:"dedektif-zinciri",seviye:"gelismis",ad:"Dedektif Zinciri",tur:"Hikâyeli vaka serisi",renk:"#1d3a5a",yol:"dedektif-zinciri/index.html",resim:"site/img/dedektif-zinciri.png",
+  ozet:"Günde bir vaka, üç dakikada çözülür ve çözüm bir sonrakini açar. Sırdaş kimdir? 60 hikâye vakası, üç sezon ve her gün yeni bir kanca.",
+  beceri:{mantik:3,planlama:2,uzamsal:1,oruntu:2,sabir:2},ozellik:["60 hikâye vakası, tek çözümlü","Yalancı, alibi, zaman çizelgesi","Sırdaş mozaiği ve arşiv"],yas:"16+"},
+ {id:"pixel-duello",seviye:"orta",ad:"Pixel Düello",tur:"İki kişilik hızlı bulmaca",renk:"#a02f3a",yol:"pixel-duello/index.html",resim:"site/img/pixel-duello.png",
+  ozet:"İki taraf aynı bulmacayı aynı anda çözer, ilk bitiren turu alır. Bota karşı, aynı cihazda iki kişi ya da arkadaşına link at.",
+  beceri:{mantik:2,planlama:1,uzamsal:1,oruntu:2,sabir:1},ozellik:["Bot, iki kişi, günlük düello","Meydan okuma linki","Rövanş ve galibiyet serisi"],yas:"12+"},
+ {id:"eksik-parca",seviye:"orta",ad:"Eksik Parça",tur:"Örüntü ve çoklu kural",renk:"#1f7a7a",yol:"eksik-parca/index.html",resim:"site/img/eksik-parca.png",
+  ozet:"3×3 desenin bir karesi boş. Satırlara ve sütunlara bak, kuralı çöz, alttaki dört parçadan doğrusunu seç. Zorlaştıkça aynı anda iki, üç, dört kural çalışır.",
+  beceri:{mantik:3,planlama:1,uzamsal:2,oruntu:3,sabir:2},ozellik:["120 bölüm ve sonsuz zincir","Günün bulmacası ve seri","Renk, şekil, boyut, adet, doku kuralları"],yas:"10+"},
+ {id:"zincir-reaksiyon",seviye:"orta",ad:"Zincir Reaksiyon",tur:"Neden-sonuç ve patlama zinciri",renk:"#140f1c",yol:"zincir-reaksiyon/index.html",resim:"site/img/zincir-reaksiyon.png",
+  ozet:"Bomba, dinamit, yağ fıçısı ve roketler ızgarada dizili. Tek bir kıvılcımı nereye atacağını seç; zincirin hepsini patlatmasını sağla.",
+  beceri:{mantik:3,planlama:3,uzamsal:2,oruntu:2,sabir:1},ozellik:["1000 bölüm, günlük bulmaca","Bomba, dinamit, yağ, tuz, roket","Yıldız ve seri sistemi"],yas:"12+"},
+ {id:"cift-parmak",seviye:"orta",ad:"Çift Parmak",tur:"İki elle eş güdüm",renk:"#2a6fb0",yol:"cift-parmak/index.html",resim:"site/img/cift-parmak.png",
+  ozet:"Sol elin kargoyu halkaya taşırken sağ elin nabız hücrelerine dokunur. İki el, iki görev, tek dikkat. Eller uyum yakalarsa bonus büyür.",
+  beceri:{mantik:1,planlama:1,uzamsal:3,oruntu:2,sabir:2},ozellik:["100 bölüm ve günlük bulmaca","Sol, sağ ve çift antrenman","Çok dokunuşlu ve klavye desteği"],yas:"10+"},
+ {id:"sakin-aynisi",seviye:"orta",ad:"Sakın Aynısı",tur:"Mantık bulmacası",renk:"#7c3aed",yol:"sakin-aynisi/index.html",resim:"site/img/sakin-aynisi.png",
+  ozet:"Bütün taşları topla; ama sıradaki taş son taşla ne aynı renkte ne aynı şekilde olabilir. Tek cümlelik kural, son taşta çıkmaza girmemek için gerçek plan ister.",
+  beceri:{mantik:3,planlama:3,uzamsal:1,oruntu:2,sabir:2},ozellik:["120 bölüm, günlük bulmaca ve serbest seri","Örnek oynama izleme, ipucu ve geri al","16 dil, çevrimdışı çalışır, renk körü ve az hareket desteği"],yas:"8+"},
+ {id:"sicak-iz",seviye:"orta",ad:"Sıcak İz",tur:"Ağ ve mesafe bulmacası",renk:"#0e7490",yol:"sicak-iz/index.html",resim:"site/img/sicak-iz.png",
+  ozet:"Ağda saklı hazineyi bul: dokunduğun her düğüm hazineye kaç adım uzakta olduğunu söyler ve çelişen düğümler solar. Sınırlı dokunuşla hazineye ulaş; ilk dokunuşunu akıllıca seç.",
+  beceri:{mantik:3,planlama:2,uzamsal:2,oruntu:2,sabir:1},ozellik:["120 bölüm, günün üç duraklı izi ve serbest iz","Sayılarla akıl yürüt: kanıta dayalı eleme, ipucu ve yıldızlar","16 dil, çevrimdışı çalışır, renk körü ve az hareket desteği"],yas:"10+"},
+ {id:"hangi-torba",seviye:"orta",ad:"Hangi Torba",tur:"Olasılık bulmacası",renk:"#be185d",yol:"hangi-torba/index.html",resim:"site/img/hangi-torba.png",
+  ozet:"Bilyeler tek tek çekilirken gizli bilyenin hangi torbadan geldiğini en az bilyeyle bul. Kanıtı tart, doğru anda karar ver; yanılırsan can gider.",
+  beceri:{mantik:3,planlama:2,uzamsal:1,oruntu:2,sabir:2},ozellik:["120 bölüm, günlük bulmaca ve sonsuz mod","Hata sonrası idealle karşılaştırma, kavram köşesi","16 dil, çevrimdışı çalışır, renk körü ve az hareket desteği"],yas:"8+"},
+ {id:"bukalemun",seviye:"orta",ad:"Bukalemun",tur:"El çabukluğu ve sayma",renk:"#15803d",yol:"bukalemun/index.html",resim:"site/img/bukalemun.png",
+  ozet:"Bukalemun renkli şeritlerde yürür; her dokunuş rengini çarkta bir adım ilerletir. Şeride girmeden doğru sayıda dokunup o renge dön: geri dönüş yok, saymak zorundasın.",
+  beceri:{mantik:2,planlama:3,uzamsal:1,oruntu:3,sabir:2},ozellik:["100 bölüm, günlük koşu ve sonsuz mod","Her renk kendi desenini taşır (renk körü dostu), ses ve titreşim ayarı","16 dil, çevrimdışı çalışır, dokunmatik öncelikli"],yas:"10+"},
+ {id:"tam-yari",seviye:"orta",ad:"Tam Yarı",tur:"El çabukluğu",renk:"#dc2626",yol:"tam-yari/index.html",resim:"site/img/tam-yari.png",
+  ozet:"Düzensiz bir şekil çizginin altından kayar; tek dokunuşla tam hedef oranında kesmeye çalışırsın. Göz kararı, alan sezgisi ve zamanlamanı sınayan 120 bölüm, günlük bulmaca ve sonsuz mod var.",
+  beceri:{mantik:1,planlama:1,uzamsal:3,oruntu:2,sabir:2},ozellik:["120 bölüm, günlük bulmaca ve sonsuz kesim","Tek dokunuşla oynanır, çevrimdışı çalışır","16 dil, renk körü ve az hareket desteği"],yas:"10+"},
+ {id:"yorunge-sekmesi",seviye:"orta",ad:"Yörünge Sekmesi",tur:"El çabukluğu / zamanlama",renk:"#4338ca",yol:"yorunge-sekmesi/index.html",resim:"site/img/yorunge-sekmesi.png",
+  ozet:"Kuyruklu yıldız bir gezegenin çevresinde döner; doğru anda dokunup onu sıradaki gezegenin çekim halkasına fırlat. Teğetin nereye gideceğini önceden sez, ipek gibi girişlerle çarpanı büyüt.",
+  beceri:{mantik:1,planlama:2,uzamsal:3,oruntu:2,sabir:2},ozellik:["120 bölüm, günün bulmacası ve sonsuz koşu","Tek dokunuş, ipek serisi, kalkan ve yakıt baskısı","16 dil, renk körü ve az hareket desteği"],yas:"10+"},
+ {id:"yanki",seviye:"orta",ad:"Yankı",tur:"Refleks / planlama",renk:"#0369a1",yol:"yanki/index.html",resim:"site/img/yanki.png",
+  ozet:"Verdiğin şerit değiştirme komutları birkaç vuruş sonra uygulanır: şimdiyi değil geleceği sürersin. Hayaleti izleyip önden planla, çarptığında hatayı kaç vuruş önce yaptığını gör.",
+  beceri:{mantik:2,planlama:3,uzamsal:2,oruntu:1,sabir:2},ozellik:["120 bölüm, günün parkuru ve sonsuz yol","Gecikme 2'den 4'e çıkar, hayalet ve pullar kapanır","16 dil, renk körü ve az hareket desteği"],yas:"10+"},
+ {id:"kor-tunel",seviye:"orta",ad:"Kör Tünel",tur:"Zamanlama bulmacası",renk:"#475569",yol:"kor-tunel/index.html",resim:"site/img/kor-tunel.png",
+  ozet:"Top tünele girip gözden kaybolur; zemin işaretlerinden hızını hesapla ve görünmez çizginin tam üstünde dokun. Tünel saydamlaşınca ne kadar kaçırdığını milisaniyeyle görürsün.",
+  beceri:{mantik:2,planlama:3,uzamsal:2,oruntu:1,sabir:3},ozellik:["120 bölüm, günlük bulmaca ve sonsuz kip","Buz, çamur ve düz zemin: hızı oku, süreyi say","16 dil, öğretici ve örnek oynama, ritim kalibrasyonu"],yas:"10+"},
+ {id:"terazi-telasi",seviye:"orta",ad:"Terazi Telaşı",tur:"Karma · zihinden işlem",renk:"#ca8a04",yol:"terazi-telasi/index.html",resim:"site/img/terazi-telasi.png",
+  ozet:"Yukarıdan düşen sayılı yükleri sol ya da sağ kefeye yolla, teraziyi devirmeden dengede tut. Fark sıfırlandığı her an tam denge puanı yağar ve zincir çarpanı büyür.",
+  beceri:{mantik:2,planlama:3,uzamsal:1,oruntu:2,sabir:2},ozellik:["Her bölümde garantili çözüm ve 'mümkün olan en iyi' hesabı","Günlük bulmaca, sonsuz kip ve örnek oynama","16 dil, renk körü ve az hareket desteği"],yas:"10+"},
+ {id:"inatci-karinca",seviye:"orta",ad:"İnatçı Karınca",tur:"Mantık",renk:"#b45309",yol:"inatci-karinca/index.html",resim:"site/img/inatci-karinca.png",
+  ozet:"Karınca hep en kısa yoldan şekere gider; sen taş koyarak yolunu kırıntıların üzerinden geçecek şekilde bükersin. 120 bölüm, günlük harita ve maraton modu ile planlama ve mantık becerini sınar.",
+  beceri:{mantik:3,planlama:3,uzamsal:2,oruntu:1,sabir:2},ozellik:["120 bölüm, günlük harita ve maraton modu","16 dil, çevrimdışı çalışır (PWA)","İpucu, geri alma ve öğretici ile her yaşa uygun"],yas:"10+"}
+];
+var SEVIYE_NOT = {
+ basit:"<b>Basit seviye:</b> ortaokul ve lise öğrencileri için. Kısa bölümler, anlaşılır kurallar, yavaş yükselen zorluk. İlk kez oynayanlar için ideal.",
+ orta:"<b>Orta seviye:</b> basit oyunları bitirenler için. Daha uzun düşünmeyi, birden fazla kuralı bir arada tutmayı gerektirir.",
+ gelismis:"<b>Gelişmiş seviye:</b> daha kapsamlı ve derin oyunlar. Uzun soluklu stratejiler, zengin sistemler ve ciddi zihin egzersizi."
+};
+var YAKINDA = {};
+var NOKTA = function(n){return "●".repeat(n)+"○".repeat(3-n)};
+
+var seviye = "basit", beceri = "hepsi";
+function ciz(){
+  var g = document.getElementById("izgara"), html = "";
+  var liste = OYUNLAR.filter(function(o){return o.seviye===seviye && (beceri==="hepsi" || o.beceri[beceri]>=3)});
+  liste.forEach(function(o){
+    var etk = Object.keys(o.beceri).filter(function(k){return o.beceri[k]>=3}).map(function(k){return "<span>"+BECERI[k]+"</span>"}).join("");
+    html += '<article class="kart" style="--renk:'+o.renk+'"><div class="gor"><img src="'+o.resim+'" alt="'+o.ad+' oyununun ana ekranı" loading="lazy"></div>'+
+      '<div class="ic"><div class="tur">'+o.tur+'</div><h3>'+o.ad+'</h3><div class="beceri" aria-label="Öne çıkan beceriler">'+etk+'</div><p>'+o.ozet+'</p>'+
+      '<ul>'+o.ozellik.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'+
+      '<div class="alt"><a class="btn ana" href="'+o.yol+'">▶ Oyna</a><span class="yas">'+o.yas+'</span></div></div></article>';
+  });
+  if(!liste.length && OYUNLAR.some(function(o){return o.seviye===seviye})){
+    html += '<div class="kart yakinda"><div class="b">🔍</div><h3>Bu beceride oyun yok</h3><p>Süzgeci değiştirin ya da "Hepsi" seçin.</p></div>';
+  }
+  if(YAKINDA[seviye]) YAKINDA[seviye].forEach(function(y){
+    html += '<div class="kart yakinda"><span class="tag">Yakında</span><div class="b">'+y.b+'</div><h3>'+y.h+'</h3><p>'+y.p+'</p></div>';
+  });
+  g.innerHTML = html;
+  document.getElementById("seviyeNot").innerHTML = SEVIYE_NOT[seviye];
+  document.getElementById("filtre").style.display = OYUNLAR.some(function(o){return o.seviye===seviye}) ? "flex" : "none";
+}
+function sekmeSec(s, odak){
+  seviye = s; beceri = "hepsi";
+  document.querySelectorAll(".sekme").forEach(function(b){var a=b.dataset.seviye===s;b.setAttribute("aria-selected",a);b.tabIndex=a?0:-1;if(a&&odak)b.focus()});
+  document.querySelectorAll(".fil").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.b==="hepsi")});
+  ciz();
+  history.replaceState(null,"","#"+(s==="basit"?"oyunlar":"seviye-"+s));
+}
+document.getElementById("sekmeler").addEventListener("click",function(e){var b=e.target.closest(".sekme");if(b)sekmeSec(b.dataset.seviye)});
+document.getElementById("sekmeler").addEventListener("keydown",function(e){
+  var sira=["basit","orta","gelismis"],i=sira.indexOf(seviye);
+  if(e.key==="ArrowRight")sekmeSec(sira[(i+1)%3],true);
+  if(e.key==="ArrowLeft")sekmeSec(sira[(i+2)%3],true);
+});
+document.getElementById("filtre").addEventListener("click",function(e){
+  var b=e.target.closest(".fil");if(!b)return;beceri=b.dataset.b;
+  document.querySelectorAll(".fil").forEach(function(x){x.setAttribute("aria-pressed",x===b)});ciz();
+});
+/* beceri tablosu */
+document.getElementById("tabloGovde").innerHTML = OYUNLAR.map(function(o){
+  return "<tr><td>"+o.ad+"</td>"+["mantik","planlama","uzamsal","oruntu","sabir"].map(function(k){return '<td><span class="nokta" aria-label="'+o.beceri[k]+' / 3">'+NOKTA(o.beceri[k])+"</span></td>"}).join("")+"</tr>";
+}).join("");
+/* tema */
+var kok = document.documentElement, td = document.getElementById("temaDugme");
+function temaUygula(t){kok.dataset.tema=t;td.textContent=t==="koyu"?"☀️":"🌙";document.querySelector('meta[name=theme-color]').content=t==="koyu"?"#12162a":"#f6f3ec"}
+var kayit = null; try{kayit=localStorage.getItem("zb-tema")}catch(e){}
+temaUygula(kayit || (matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik"));
+td.addEventListener("click",function(){var t=kok.dataset.tema==="koyu"?"acik":"koyu";temaUygula(t);try{localStorage.setItem("zb-tema",t)}catch(e){}});
+/* başlangıç */
+var h = location.hash.replace("#","");
+sekmeSec(h==="seviye-orta"?"orta":h==="seviye-gelismis"?"gelismis":"basit");
+</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

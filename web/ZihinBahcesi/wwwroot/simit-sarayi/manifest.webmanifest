@@ -1,0 +1,13 @@
+{
+  "name": "Simit Sarayı",
+  "short_name": "Simit Sarayı",
+  "description": "İstanbul'da bir simit tezgâhı: aynı ürünleri birleştir, müşterilere yetiştir.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a1810",
+  "theme_color": "#2a1810",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.pixelduello",
+    "appName":  "Pixel Düello",
+    "webDir":  "www",
+    "backgroundColor":  "#0a0f2a",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0a0f2a"
+            }
+}

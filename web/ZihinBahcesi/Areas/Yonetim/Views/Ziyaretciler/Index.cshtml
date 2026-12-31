@@ -1,0 +1,35 @@
+@model ZiyaretciListe
+@{ ViewData["Baslik"] = "Ziyaretçiler"; }
+<form class="filtre-y" method="get">
+  <input name="q" value="@Model.Q" placeholder="IP, tarayıcı, dil, kaynak ara…" aria-label="Ara">
+  <select name="cihaz" aria-label="Cihaz">
+    <option value="">Tüm cihazlar</option>
+    @foreach (var c in new[] { "Telefon", "Tablet", "Bilgisayar" }) { <option value="@c" selected="@(Model.Cihaz == c)">@c</option> }
+  </select>
+  <label class="onay"><input type="checkbox" name="bot" value="true" checked="@Model.Bot"> Botları göster</label>
+  <button class="dugme" type="submit">Süz</button>
+  <a class="dugme ikincil" href="/yonetim/ziyaretciler/csv?q=@Uri.EscapeDataString(Model.Q ?? "")&cihaz=@Model.Cihaz&bot=@Model.Bot.ToString().ToLower()">⬇ CSV indir</a>
+</form>
+<p class="soluk">@Model.Toplam.ToString("N0") ziyaretçi · yalnızca çerez izni verenler tek tek listelenir.</p>
+<div class="tablo-y"><table>
+  <thead><tr><th>#</th><th>Son ziyaret</th><th>IP</th><th>Cihaz</th><th>Tarayıcı / İşletim</th><th>Dil</th><th>Kaynak</th><th>Sayfa</th><th>Oturum</th></tr></thead>
+  <tbody>
+  @foreach (var z in Model.Satirlar)
+  {
+      <tr><td><a href="/yonetim/ziyaretciler/@z.Id">@z.Id</a></td><td title="@z.SonZiyaret.Tarihle()">@z.SonZiyaret.Goreli()</td><td>@z.Ip</td>
+          <td>@z.Cihaz@(z.Bot ? " 🤖" : "")</td><td>@z.Tarayici · @z.Isletim</td><td>@z.Dil</td>
+          <td>@(z.UtmKaynak ?? Yardimci.Host(z.IlkReferrer))</td><td>@z.SayfaSayisi</td><td>@z.OturumSayisi</td></tr>
+  }
+  @if (!Model.Satirlar.Any()) { <tr><td colspan="9" class="bos">Kayıt yok.</td></tr> }
+  </tbody></table></div>
+@if (Model.SayfaSayisi > 1)
+{
+    <nav class="sayfalar" aria-label="Sayfalama">
+      @for (var i = 1; i <= Model.SayfaSayisi; i++)
+      {
+          if (i == 1 || i == Model.SayfaSayisi || Math.Abs(i - Model.Sayfa) <= 2)
+          { <a class="@(i == Model.Sayfa ? "sec" : "")" href="?q=@Uri.EscapeDataString(Model.Q ?? "")&cihaz=@Model.Cihaz&bot=@Model.Bot.ToString().ToLower()&sayfa=@i">@i</a> }
+          else if (Math.Abs(i - Model.Sayfa) == 3) { <span>…</span> }
+      }
+    </nav>
+}

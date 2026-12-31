@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Simit Sarayı</string>
+    <string name="title_activity_main">Simit Sarayı</string>
+    <string name="package_name">com.bygatech.simitsarayi</string>
+    <string name="custom_url_scheme">com.bygatech.simitsarayi</string>
+</resources>

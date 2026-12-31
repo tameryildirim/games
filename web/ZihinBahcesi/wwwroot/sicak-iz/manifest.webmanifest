@@ -1,0 +1,13 @@
+{
+  "name": "Sıcak İz",
+  "short_name": "Sıcak İz",
+  "description": "Ağda saklı hazineyi bul: her dokunuş hazineye kaç adım kaldığını söyler. Günün izi, 120 bölüm, serbest iz.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#083344",
+  "theme_color": "#083344",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

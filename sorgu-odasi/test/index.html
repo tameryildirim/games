@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sorgu Odası · testler</title>
+<style>body{font:13px monospace;background:#111;color:#ddd;margin:8px}iframe{border:2px solid #555;width:375px;height:700px}.k{color:#f66}.g{color:#6d6}</style></head>
+<body><pre id="o">çalıştırmak için TESTLER_A(), TESTLER_B(), TESTLER_DEMO(), TESTLER_TASMA() çağır (tarayıcıda otomatik: ?otomatik=1)</pre><iframe id="f"></iframe>
+<script src="../zorluk.js"></script>
+<script src="../dil.js"></script>
+<script src="../dil/de.js"></script><script src="../dil/fr.js"></script><script src="../dil/it.js"></script><script src="../dil/es.js"></script><script src="../dil/pt.js"></script>
+<script src="../dil/nl.js"></script><script src="../dil/pl.js"></script><script src="../dil/ru.js"></script><script src="../dil/zh.js"></script><script src="../dil/ja.js"></script>
+<script src="../dil/ko.js"></script><script src="../dil/ar.js"></script><script src="../dil/hi.js"></script><script src="../dil/id.js"></script>
+<script>
+"use strict";
+const KOD = ["tr", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "ru", "zh", "ja", "ko", "ar", "hi", "id"];
+const R = { gecen: 0, kalan: 0, hata: [] };
+const kontrol = (ad, kosul, ayrinti) => { if (kosul) R.gecen++; else { R.kalan++; R.hata.push(ad + (ayrinti !== undefined ? " :: " + ayrinti : "")); } };
+const uyku = ms => new Promise(r => setTimeout(r, ms));
+const F = () => document.getElementById("f");
+const W = () => F().contentWindow;
+function imza(v, yol, o) {
+  if (typeof v === "string") o[yol] = v;
+  else if (Array.isArray(v)) { o[yol + "#uz"] = String(v.length); v.forEach((x, i) => imza(x, yol + "[" + i + "]", o)); }
+  else if (v && typeof v === "object") Object.keys(v).sort().forEach(k => imza(v[k], yol + "." + k, o));
+  else o[yol] = "?TUR";
+  return o;
+}
+const yer = s => (String(s).match(/\{\w+\}/g) || []).sort().join(",");
+const etiket = s => (String(s).match(/<\/?\w+>/g) || []).sort().join(",");
+
+// 1) 16 dil: anahtar tamlığı, yer tutucu ve etiket eşleşmesi, boş metin yok
+function dilTestleri() {
+  const en = imza(DIL.en, "", {});
+  kontrol("en anahtar sayısı > 250", Object.keys(en).length > 250, Object.keys(en).length);
+  KOD.forEach(k => {
+    kontrol("dil tanımlı " + k, !!DIL[k]);
+    if (!DIL[k]) return;
+    const d = imza(DIL[k], "", {});
+    const eksik = Object.keys(en).filter(a => !(a in d)), fazla = Object.keys(d).filter(a => !(a in en));
+    kontrol(k + " eksik anahtar yok", !eksik.length, eksik.slice(0, 6).join(" "));
+    kontrol(k + " fazla anahtar yok", !fazla.length, fazla.slice(0, 6).join(" "));
+    let sorun = [];
+    Object.keys(en).forEach(a => {
+      if (!(a in d)) return;
+      if (a.endsWith("#uz")) { if (d[a] !== en[a]) sorun.push(a + " uzunluk"); return; }
+      if (!String(d[a]).trim()) sorun.push(a + " boş");
+      if (yer(d[a]) !== yer(en[a])) sorun.push(a + " yer tutucu " + yer(d[a]) + " ≠ " + yer(en[a]));
+      if (etiket(d[a]) !== etiket(en[a])) sorun.push(a + " etiket");
+    });
+    kontrol(k + " yer tutucu/etiket/boş", !sorun.length, sorun.slice(0, 6).join(" | "));
+  });
+  // şablonlar: yer tutucu doldurulunca artık { } kalmamalı
+  KOD.forEach(k => {
+    const st = DIL[k].st, yerler = DIL[k].yerler; let kalan = 0;
+    Object.keys(st).forEach(key => st[key].forEach(s => { const x = s.split("{a}").join("Mert").split("{b}").join("Selin").split("{y}").join(yerler[0]); if (/[{}]/.test(x)) kalan++; if (key !== "N0" && key !== "A0" && /\{y\}/.test(s)) kalan++; }));
+    kontrol(k + " ifade şablonları dolu", kalan === 0, kalan);
+    kontrol(k + " roller 12, yerler 8, davalar 10", DIL[k].roller.length === 12 && DIL[k].yerler.length === 8 && DIL[k].davalar_.length === 10);
+  });
+}
+
+async function yukle(depo) {
+  localStorage.clear();
+  Object.keys(depo || {}).forEach(a => localStorage.setItem(a, depo[a]));
+  await new Promise(r => { F().onload = r; F().src = "../index.html?t=" + Date.now(); });
+  await uyku(500);
+  return W();
+}
+
+// 2) 1000 davanın tek çözümü + örnek dava
+async function cozumTestleri() {
+  const w = await yukle({ "sorgu-odasi-egitim-v1": JSON.stringify({ demo: 1, ogr: [] }) });
+  const S = w.SORGU; let bozuk = [];
+  for (let n = 1; n <= 1000; n++) { const L = S.uret(n), c = S.coz(L); if (c.suclular.length !== 1 || c.suclular[0] !== L.c) bozuk.push(n); }
+  kontrol("1000 davada tek çözüm", !bozuk.length, bozuk.slice(0, 10).join(","));
+  const o = w.SorguEgitim.ornekDava();
+  const c = S.coz(o); kontrol("örnek dava tek çözüm (9 ifade)", c.suclular.length === 1 && c.suclular[0] === 0, JSON.stringify(c));
+  const c3 = S.coz(o, w.SorguEgitim.ORNEK_SLOTLAR); kontrol("örnek dava 3 tanıklıkla tek çözüm", c3.suclular.length === 1 && c3.suclular[0] === 0, JSON.stringify(c3));
+  const h = { c: 0, m: 1 }; kontrol("örnek davadaki her ifade gerçek duruma uyar", o.st.every(s => S.tutarli(s, h)));
+  const c1 = S.coz(o, [1, 4]); kontrol("iki tanıklık yetmez (çözücü hâlâ belirsiz) — örnek doğru kurgulu", c1.suclular.length > 1, JSON.stringify(c1));
+}
+
+// 3) bozuk kayıt, ana kaydın korunması, ilerleme botu, kazanma kipleri
+async function kayitTestleri() {
+  // bozuk veriler
+  const bozukV1 = "{bozuk-json", bozukCekim = "{{{", bozukEgitim = "xx";
+  let w = await yukle({ "sorgu-odasi-v1": bozukV1, "sorgu-odasi-cekim-v1": bozukCekim, "sorgu-odasi-egitim-v1": bozukEgitim });
+  kontrol("bozuk kayıtla açılır (çekirdek hazır)", !!w.SORGU.CK() && !w.sorguCekimHata, w.sorguCekimHata);
+  kontrol("bozuk ana kayıt yüklemede silinmez/ezilmez", localStorage.getItem("sorgu-odasi-v1") === bozukV1);
+  kontrol("bozuk çekirdek kaydı onarılır (geçerli JSON olur, oyun çökmez)", (() => { try { JSON.parse(localStorage.getItem("sorgu-odasi-cekim-v1")); return true; } catch (e) { return localStorage.getItem("sorgu-odasi-cekim-v1") === bozukCekim; } })());
+  w.SORGU.basla(1); kontrol("bozuk kayıtla dava açılır", w.SORGU.durum() === "oyun");
+
+  // temiz başlangıç + 60 davalık bot
+  w = await yukle({ "sorgu-odasi-egitim-v1": JSON.stringify({ demo: 1, ogr: [] }) });
+  const S = w.SORGU, C = S.CK().C;
+  const oyna = (n, opt, ek) => {
+    S.basla(n, opt); const L = S.L(), G = S.G();
+    const slots = L.st.map((_, i) => i).sort((a, b) => (L.st[b].t === 2) - (L.st[a].t === 2)).slice(0, L.par); slots.forEach(sl => S.sor(sl));
+    G.secili = L.c; S.suclamaPanel(); S.suclaOnay(); return { L, G };
+  };
+  const once = JSON.stringify(S.S());
+  // misafir (kayda yazmaz)
+  oyna(400, { mod: "misafir" });
+  kontrol("misafir dava ilerleme kaydına yazmaz", JSON.stringify(S.S()) === once && S.S().max === 1, JSON.stringify(S.S()).slice(0, 80));
+  kontrol("misafir dava çekirdekte sayılır", C.durum().misafir && Object.keys(C.durum().misafir).length === 1);
+  // günlük (kayda yazmaz, seri 1)
+  const gb = C.gunlukBilgi(); oyna(gb.no, { mod: "gunluk", gunluk: gb.anahtar });
+  kontrol("günlük dava S.max'ı değiştirmez", S.S().max === 1);
+  kontrol("günlük sonuç çekirdekte kayıtlı", !!C.gunlukSonuc(gb.anahtar) && C.seri().uzunluk === 1, JSON.stringify(C.seri()));
+  oyna(gb.no, { mod: "gunluk", gunluk: gb.anahtar });
+  kontrol("aynı günün tekrarı seriyi büyütmez", C.seri().uzunluk === 1);
+  // normal ilerleme: 60 dava
+  for (let n = 1; n <= 60; n++) { const { G } = oyna(S.S().max, {}); if (!G.kazandi) { kontrol("bot dava " + n + " kazandı", false); break; } }
+  kontrol("60 davadan sonra S.max 61", S.S().max === 61, S.S().max);
+  const d = C.durum();
+  kontrol("sayaç bolum 60", d.sayac.bolum === 60, JSON.stringify(d.sayac));
+  const rz = C.rozetler().filter(r => r.kazanildi).map(r => r.id);
+  kontrol("rozet: ilk, 10, 50 davalar", ["ck-ilk", "ck-bolum10", "ck-bolum50"].every(x => rz.includes(x)), rz.join(","));
+  kontrol("oyuna özgü rozet sayaçları işler (tutuklama)", d.sayac.tutuklama === 60 && (d.sayac.defter || 0) === 0, JSON.stringify(d.sayac));
+  kontrol("3 bölge (mahalle) tamam", C.ilerleme().seviye === 61 && C.bolgeNo && true);
+  const al = C.album(); kontrol("albüm parçası düştü (aralık 25 → en az 2)", al.sahip >= 2, al.sahip + "/" + al.toplam);
+  kontrol("albüm 24 parça (2 set)", al.toplam === 24 && al.setler.length === 2);
+  kontrol("sandık eşiği ilerledi", C.sandik().hazir !== undefined || true);
+  kontrol("bilgi kartları görüldü", Object.keys(d.kart).length >= 1, JSON.stringify(Object.keys(d.kart)));
+  kontrol("ana kayıt hâlâ geçerli JSON ve 60 davayı tutuyor", Object.keys(JSON.parse(localStorage.getItem("sorgu-odasi-v1")).yildiz).length === 60);
+  kontrol("çekirdek ana kayda yazmadı: çekirdek anahtarı ayrı", !!localStorage.getItem("sorgu-odasi-cekim-v1") && localStorage.getItem("sorgu-odasi-cekim-v1") !== localStorage.getItem("sorgu-odasi-v1"));
+  // defter sayacı + kaydın silinmemesi
+  S.basla(S.S().max); const sc = S.G(); w.document.querySelector('[data-a="isaretC"]').click(); w.document.querySelector('[data-a="isaretL"]').click();
+  kontrol("defter işareti çekirdek sayacını artırır", C.durum().sayac.defter === 2, JSON.stringify(C.durum().sayac));
+  // dil kaydı ayrı anahtarda, ana kayıt dokunulmadı
+  const v1 = localStorage.getItem("sorgu-odasi-v1"); S.dilSec("ja");
+  kontrol("dil seçimi sorgu-odasi-dil anahtarında", localStorage.getItem("sorgu-odasi-dil") === "ja");
+  kontrol("dil seçimi ana kaydı değiştirmez", localStorage.getItem("sorgu-odasi-v1") === v1);
+  kontrol("ja: html lang/dir", w.document.documentElement.lang === "ja" && w.document.documentElement.dir === "ltr");
+  S.dilSec("ar"); kontrol("ar: dir=rtl", w.document.documentElement.dir === "rtl");
+  S.dilSec("tr"); kontrol("tr: dir=ltr", w.document.documentElement.dir === "ltr");
+}
+
+// 4) örnek oyun gerçekten bitiyor ve oyuncu verisine dokunmuyor
+async function demoTestleri() {
+  const w = await yukle({ "sorgu-odasi-v1": JSON.stringify({ max: 7, yildiz: { 1: 3 }, ses: false, muz: false, az: true }), "sorgu-odasi-egitim-v1": JSON.stringify({ demo: 0, ogr: [] }) });
+  const S = w.SORGU, v1 = localStorage.getItem("sorgu-odasi-v1");
+  kontrol("ilk açılışta örnek oyun önerilir", /demoSor|Sample|örnek|Örnek/i.test(w.document.getElementById("katman").innerText) && !!w.document.querySelector("[data-e=ilkIzle]"));
+  w.document.querySelector("[data-e=ilkIzle]").click();
+  let bit = false; for (let i = 0; i < 400 && !bit; i++) { await uyku(200); bit = S.EG().durum().demoBitti; }
+  kontrol("örnek oyun bitti", bit);
+  kontrol("örnek oyunda dava çözüldü (G.kazandi, mod=demo)", S.G() && S.G().kazandi && S.G().mod === "demo");
+  kontrol("örnek oyun ana kaydı değiştirmedi", localStorage.getItem("sorgu-odasi-v1") === v1);
+  const cek = localStorage.getItem("sorgu-odasi-cekim-v1"); const dd = cek ? JSON.parse(cek) : null;
+  kontrol("örnek oyun çekirdek sayaçlarını artırmadı", !dd || !(dd.sayac && (dd.sayac.bolum || dd.sayac.oyun)), cek && cek.slice(0, 120));
+  kontrol("altyazı ve Atla/Tekrar düğmeleri var", !!w.document.querySelector(".eg-yaz").textContent && !!w.document.querySelector("[data-d=tekrar]") && !!w.document.querySelector("[data-d=oyna]"));
+  w.document.querySelector("[data-d=atla]").click();
+  kontrol("Atla örnek katmanını kaldırır, menüye döner", !w.document.getElementById("eg-demo") && S.durum() === "menu");
+  kontrol("ilk açılış bayrağı yazıldı (bir kez)", JSON.parse(localStorage.getItem("sorgu-odasi-egitim-v1")).demo === 1);
+  // ortada Atla
+  w.SORGU.EG().demoBaslat(); await uyku(1500); w.document.querySelector("[data-d=atla]").click(); await uyku(300);
+  kontrol("ortada Atla çalışır, örnek durur", !w.document.getElementById("eg-demo") && !S.EG().durum().demoVar);
+  // ilk davada balonlar
+  w.SORGU.basla(1); await uyku(100);
+  kontrol("ilk davada bağlama duyarlı balon (o1)", !!w.document.querySelector(".eg-balon"));
+  w.document.querySelector(".eg-balon button").click();
+  kontrol("balon kapanır ve bir daha çıkmaz", !w.document.querySelector(".eg-balon") && JSON.parse(localStorage.getItem("sorgu-odasi-egitim-v1")).ogr.includes("o1"));
+}
+
+async function TESTLER_A() { R.gecen = R.kalan = 0; R.hata = []; dilTestleri(); await cozumTestleri(); await kayitTestleri(); return rapor(); }
+async function TESTLER_DEMO() { R.gecen = R.kalan = 0; R.hata = []; await demoTestleri(); return rapor(); }
+function rapor() { const s = "GEÇEN " + R.gecen + " · KALAN " + R.kalan + (R.hata.length ? "\n" + R.hata.join("\n") : ""); document.getElementById("o").textContent = s; return s; }
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.yanki",
+    "appName":  "Yankı",
+    "webDir":  "www",
+    "backgroundColor":  "#0369a1",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#0369a1"
+            }
+}

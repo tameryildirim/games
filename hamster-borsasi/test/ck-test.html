@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Hamster Borsası · çekicilik testleri</title>
+<style>body{font:14px monospace;background:#111;color:#ddd;padding:12px}.ok{color:#7c7}.k{color:#f66}h3{color:#fc6}iframe{width:400px;height:700px;border:1px solid #444;display:none}</style>
+</head><body>
+<h2>Hamster Borsası — çekicilik / dil / öğretici testleri</h2>
+<div id="cikti"></div><div id="ozet"></div>
+<iframe id="oyun"></iframe>
+<script src="../dil.js"></script>
+<script src="../dil/tr.js"></script><script src="../dil/en.js"></script><script src="../dil/de.js"></script><script src="../dil/fr.js"></script>
+<script src="../dil/it.js"></script><script src="../dil/es.js"></script><script src="../dil/pt.js"></script><script src="../dil/nl.js"></script>
+<script src="../dil/pl.js"></script><script src="../dil/ru.js"></script><script src="../dil/zh.js"></script><script src="../dil/ja.js"></script>
+<script src="../dil/ko.js"></script><script src="../dil/ar.js"></script><script src="../dil/hi.js"></script><script src="../dil/id.js"></script>
+<script>
+"use strict";
+let gecti = 0, kaldi = 0;
+const out = document.getElementById("cikti");
+function bas(b) { const h = document.createElement("h3"); h.textContent = b; out.append(h); }
+function dene(ad, f) {
+  let r; try { r = f(); } catch (e) { r = "İSTİSNA " + e.message; }
+  const d = document.createElement("div");
+  if (r === true || r === undefined) { gecti++; d.className = "ok"; d.textContent = "✓ " + ad; } else { kaldi++; d.className = "k"; d.textContent = "✗ " + ad + " → " + r; }
+  out.append(d);
+}
+const KODLAR = ["tr","en","de","fr","it","es","pt","nl","pl","ru","zh","ja","ko","ar","hi","id"];
+const yer = s => { const m = String(s).match(/\{\w+\}/g) || []; return m.slice().sort().join(","); };
+
+bas("16 dil — anahtar tamlığı ve yer tutucular");
+dene("DIL ve DIL_ADLARI 16 dil", () => KODLAR.every(k => DIL[k] && DIL_ADLARI[k]) || "eksik dil: " + KODLAR.filter(k => !DIL[k]).join(","));
+const trK = Object.keys(DIL.tr);
+dene("tr anahtar sayısı > 300", () => trK.length > 300 || trK.length);
+KODLAR.forEach(k => {
+  dene(k + ": tr'deki her anahtar var ve boş değil", () => { const e = trK.filter(a => typeof DIL[k][a] !== "string" || !DIL[k][a].trim()); return e.length ? "eksik: " + e.slice(0, 8).join(",") + " (" + e.length + ")" : true; });
+  dene(k + ": yer tutucular tr ile aynı", () => { const e = trK.filter(a => DIL[k][a] && yer(DIL[k][a]) !== yer(DIL.tr[a])); return e.length ? e.slice(0, 6).map(a => a + " [" + yer(DIL.tr[a]) + " ≠ " + yer(DIL[k][a]) + "]").join("; ") : true; });
+  dene(k + ": fazladan (tr'de olmayan) anahtar yok", () => { const e = Object.keys(DIL[k]).filter(a => !(a in DIL.tr)); return e.length ? e.join(",") : true; });
+});
+dene("öğretici sayfaları rh.1..11 her dilde", () => { for (const k of KODLAR) for (let i = 1; i <= 11; i++) if (!DIL[k]["rh." + i + ".b"] || !DIL[k]["rh." + i + ".m"]) return k + " rh." + i; return true; });
+dene("demo altyazıları d1..d8 + balonlar her dilde", () => { for (const k of KODLAR) { for (let i = 1; i <= 8; i++) if (!DIL[k]["d" + i]) return k + " d" + i; for (const b of ["og_siparis","og_depo","og_tezgah","og_haber"]) if (!DIL[k][b]) return k + " " + b; } return true; });
+dene("bilgi kartları: 8 kart × (b,m,q,a1..a3) her dilde", () => { const a = ["dalga","alsat","komisyon","haber","baski","siparis","cirak","cesit"]; for (const k of KODLAR) for (const x of a) for (const s of ["b","m","q","a1","a2","a3"]) if (!DIL[k]["kt." + x + "." + s]) return k + " kt." + x + "." + s; return true; });
+dene("rh.11 örnek hesabı: {n}{a}{b}{c}{e}{g}{k} yer tutucuları her dilde", () => { for (const k of KODLAR) if (yer(DIL[k]["rh.11.m"]) !== yer(DIL.tr["rh.11.m"])) return k; return true; });
+
+function oyunYukle(fn) {
+  const f = document.getElementById("oyun");
+  return new Promise(res => { f.onload = () => setTimeout(() => res(f.contentWindow), 700); f.src = "../index.html?t=" + Date.now(); });
+}
+const AN = ["hamster-borsasi-v1", "hamster-borsasi-cekim-v1", "hamster-borsasi-dil"];
+const yedek = {}; AN.forEach(a => yedek[a] = localStorage.getItem(a));
+const geriAl = () => AN.forEach(a => yedek[a] === null ? localStorage.removeItem(a) : localStorage.setItem(a, yedek[a]));
+
+(async () => {
+  try {
+    bas("Bozuk kayıt");
+    localStorage.setItem("hamster-borsasi-v1", "{bozuk json"); localStorage.setItem("hamster-borsasi-cekim-v1", "}}}");
+    let w = await oyunYukle();
+    dene("bozuk kayıtla oyun açılıyor, durum nesnesi var", () => !!(w.__hb && w.__hb.S() && typeof w.__hb.S().cg === "number") || "S yok");
+    dene("bozuk kayıtta çekirdek kuruldu (Cekicilik var)", () => w.eval("typeof Cekicilik") === "object");
+
+    bas("Çekirdek tanımları");
+    localStorage.removeItem("hamster-borsasi-v1"); localStorage.removeItem("hamster-borsasi-cekim-v1");
+    w = await oyunYukle();
+    const T = w.HBCekim.tanimlar();
+    const tekil = (a, ad) => { const s = new Set(a.map(x => x.id)); return s.size === a.length || ad + " yinelenen id"; };
+    dene("rozet id'leri tekil", () => tekil(T.rozetler, "rozet"));
+    dene("rozet sayısı = 14 oyun + 2 seri + 4 ünvan + 3 yeni = 23", () => T.rozetler.length === 23 || T.rozetler.length);
+    dene("bölge 8, ödül süsü tanımlı", () => T.bolgeler.length === 8 && T.bolgeler.every(b => b.odul && w.HBCekim.SUS.some(s => s[0] === b.odul.sus)) || "bölge/süs uyumsuz");
+    dene("albüm setlerinde id tekil", () => T.setler.every(s => tekil(s.ogeler, s.id) === true) || "yinelenen albüm id");
+    dene("8 bilgi kartı; 3 seçenek; doğru ∈ {0,1,2}", () => T.bilgiKartlari.length === 8 && T.bilgiKartlari.every(k => k.soru.secenekler.length === 3 && [0, 1, 2].includes(k.soru.dogru)) || "kart hatası");
+    dene("her süs için her dilde ad var", () => { for (const k of KODLAR) for (const s of w.HBCekim.SUS) if (!DIL[k]["ck.s." + s[0]]) return k + " " + s[0]; return true; });
+    dene("her rozet için ad (r_/unvan) + açıklama (rd_) her dilde", () => { for (const k of KODLAR) for (const r of T.rozetler) { if (typeof r.ad === "string" && !DIL[k][r.ad]) return k + " " + r.ad; if (typeof r.aciklama === "string" && !DIL[k][r.aciklama]) return k + " " + r.aciklama; } return true; });
+    dene("toplamBolum 160 = 8 bölge × 20 gün", () => w.HBCekim.TOPLAM_BOLUM === 8 * 20);
+
+    bas("İlerleme botu (160 aktif gün)");
+    const S = w.__hb.S();
+    const eskiAlanlar = ["seri", "seriEn", "ist", "para"].filter(a => a in S);
+    let y3 = 0, hata = null;
+    try { for (let i = 0; i < 160; i++) { const y = w.HBCekim.gunBitti({ fark: i % 3 === 0 ? 40 : i % 3 === 1 ? 2 : -5 }); if (y < 1 || y > 3) hata = "yıldız aralık dışı " + y; y3 += y; } } catch (e) { hata = e.message; }
+    dene("160 gün hatasız bitti, yıldız 1–3", () => hata || true);
+    dene("S.cg = 160", () => w.__hb.S().cg === 160 || w.__hb.S().cg);
+    dene("S.cy 160 girdi, değerler 1..3", () => { const v = Object.values(w.__hb.S().cy); return v.length === 160 && v.every(x => x >= 1 && x <= 3) || v.length; });
+    dene("zarar günü bile ≥1 yıldız (cezalandırma yok)", () => w.__hb.S().cy[3] >= 1);
+    dene("eski kayıt alanları (seri, ist, para…) korunuyor", () => eskiAlanlar.every(a => a in w.__hb.S()) || "alan kayboldu");
+    dene("eski anahtar hamster-borsasi-v1 yazıldı (silinmedi)", () => { try { return !!JSON.parse(localStorage.getItem("hamster-borsasi-v1")).cg; } catch (e) { return "okunamadı"; } });
+    dene("çekirdek kaydı hamster-borsasi-cekim-v1 ayrı anahtarda", () => localStorage.getItem("hamster-borsasi-cekim-v1") !== null || "yok");
+    dene("çekirdek rozet 'gun10' (bolum≥10) kazanıldı", () => { const c = JSON.parse(localStorage.getItem("hamster-borsasi-cekim-v1") || "{}"); return JSON.stringify(c).includes("gun10") || "gun10 kayıtta yok"; });
+
+    bas("Örnek oynanış (demo) gerçekten bitiyor");
+    const ana = w.__hb.S().cg;
+    delete w.__ornekSonuc;
+    const p = w.HBOgren.ornek({ hizli: true }); if (p && p.then) await p;
+    await new Promise(r => setTimeout(r, 1500));
+    const sn = w.__ornekSonuc;
+    dene("demo bitti (bitti=true)", () => !!(sn && sn.bitti));
+    dene("demo ucuza aldı, pahalıya sattı (kâr > 0)", () => !!sn && sn.kar > 0 && sn.p1 > sn.p0 && sn.sat > 0 || JSON.stringify(sn));
+    dene("demo kayda/çekirdeğe yazmadı (cg değişmedi)", () => w.__hb.S().cg === ana || "cg değişti");
+    try { w.HBOgren.kapat(); } catch (e) {}
+    dene("demo kapatılınca gerçek oyun durumu geri döndü (G.mod ≠ ornek)", () => w.__hb.G.mod !== "ornek" || "mod ornek kaldı");
+  } catch (e) { kaldi++; out.append("İSTİSNA: " + e.stack); }
+  document.getElementById("oyun").src = "about:blank"; await new Promise(r => setTimeout(r, 300));
+  geriAl();
+  document.getElementById("ozet").innerHTML = "<h2 class='" + (kaldi ? "k" : "ok") + "'>" + gecti + " geçti, " + kaldi + " kaldı</h2>";
+  document.title = "SONUC " + gecti + "/" + (gecti + kaldi);
+})();
+</script></body></html>

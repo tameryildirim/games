@@ -1,0 +1,24 @@
+# Zihin Bahçesi · iOS derleme (macOS gerekir). Bu dosyayı deponun .github/workflows/ klasörüne koy.
+# Simülatör için imzasız derler; App Store/TestFlight için Xcode'da takım (Team) ve imzalama gerekir.
+name: ios-simulator
+on: workflow_dispatch
+jobs:
+  ios:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        oyun: [kok, fener-adasi, gece-treni, simit-sarayi, uykucu, varil-dagi, tapinak, sorgu-odasi, gizli-kural, kule-kum, hamster-borsasi, uc-saniye, koloni-gecesi, dedektif-zinciri, pixel-duello, eksik-parca, zincir-reaksiyon, cift-parmak, sakin-aynisi, inatci-karinca, sicak-iz, hangi-torba, bukalemun, tam-yari, yorunge-sekmesi, yanki, kor-tunel, terazi-telasi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Capacitor bağımlılıkları
+        working-directory: mobil
+        run: npm install
+      - name: iOS projesini eşitle (SPM symlink'leri burada oluşur)
+        working-directory: mobil/uygulamalar/${{ matrix.oyun }}
+        run: ../../node_modules/.bin/cap sync ios
+      - name: Simülatör için derle
+        working-directory: mobil/uygulamalar/${{ matrix.oyun }}/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

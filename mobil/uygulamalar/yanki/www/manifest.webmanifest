@@ -1,0 +1,13 @@
+{
+  "name": "Yankı",
+  "short_name": "Yankı",
+  "description": "Verdiğin komut birkaç vuruş sonra uygulanır: şimdiyi değil geleceği sür.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071a2b",
+  "theme_color": "#071a2b",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

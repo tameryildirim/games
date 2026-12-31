@@ -1,0 +1,46 @@
+"use strict";
+DIL.nl = {
+  ad: "Tonnenberg", alt: "Klim naar de top en red de kat!",
+  oyna: "SPELEN", seviyeler: "SCHERMEN", ayarlar: "INSTELLINGEN", seviye: "Scherm {n}", dunyaNo: "Wereld {w}", anaSayfa: "Startpagina",
+  ses: "Geluid", muzik: "Muziek", dil: "Taal", acik: "Aan", kapali: "Uit", geri: "Terug",
+  devam: "Verder", yenidenBasla: "Opnieuw", menu: "Menu", duraklat: "Pauze",
+  sonraki: "Volgend scherm", tekrar: "Nog eens", kazandin: "Scherm gehaald!", kaybettin: "Helaas!",
+  skor: "SCORE", rekor: "RECORD", bonus: "BONUS", toplam: "Totaal", sure: "Tijdbonus",
+  zipla: "SPRING", ipucu1: "◀ ▶ lopen · SPRING over tonnen", ipucu2: "Pak de hamer: sla tonnen en vlammen kapot!", ipucu3: "Lopende banden trekken je mee",
+  ipucuMerdiven: "Houd ▲ ingedrukt onderaan een ladder",
+  kontrol: "Pijltjes / WASD: bewegen · Spatie: springen · P: pauze",
+  bitti: "Je hebt alle 100 schermen gehaald. Legende!", kilitli: "Vergrendeld",
+  nasil: "Hoe speel je?", demo: "Demo bekijken", atla: "Overslaan", tekrarIzle: "Nog eens kijken", ileri: "Volgende", kapat: "Sluiten",
+  izle: "Kijken", simdiDegil: "Nu niet", ilkBaslik: "Voor het eerst?", ilkMetin: "Wil je een korte demo zien om te leren hoe het werkt?",
+  misafirKip: "Scherm van een vriend: je voortgang verandert niet", gunlukKip: "Scherm van de dag", demoBitti: "Demo afgelopen. Jouw beurt!", hasarsiz: "Geen treffer",
+  dunya: ["Bouwplaats", "Brandende verdiepingen", "Lopendebandfabriek", "De gaten", "Stuiterende tonnen", "Twee gooiers", "Laddersdoolhof", "Smalle richels", "IJsbalken", "De top"],
+  dunyaIpucu: ["Spring over tonnen, klim de ladders op.", "Vlammen jagen je de ladders op.", "Lopende banden trekken je mee.", "Spring over de gaten in de vloeren.", "Tonnen stuiteren en sommige zijn snel!", "Een tweede gooier in het midden!", "De meeste ladders zijn kapot. Vind de goede.", "Smalle richels, veel gaten, vlammen.", "IJs: geen rem!", "Alles tegelijk. De top wacht op je!"],
+  yardim: [
+    ["Doel", "Klim naar de top en red de kat! De beer helemaal bovenaan rolt steeds tonnen naar je toe."],
+    ["Besturing", "Touch: ◀ ▶ lopen, ▲ ▼ klimmen, SPRING springt. Toetsenbord: pijltjes of WASD, spatie springt, P pauzeert."],
+    ["Over tonnen springen", "Komt een ton dichtbij, SPRING er precies overheen. Elke ton die je haalt is 100 punten waard. Te vroeg of te laat en je wordt geraakt."],
+    ["Ladders", "Houd ▲ ingedrukt onderaan een ladder om te klimmen. Sommige ladders zijn kapot en niet te beklimmen: vind de goede."],
+    ["De hamer", "Met de hamer sla je 8 seconden lang tonnen en vlammen kapot (300 punten). Met hamer kun je geen ladder op."],
+    ["Vlammen", "Vlammen dwalen over de vloeren en jagen je de ladders op. Spring eroverheen of sla ze kapot met de hamer."],
+    ["Vloeren", "Een lopende band trekt je mee in zijn richting. IJs is glad: stoppen en draaien kost tijd."],
+    ["Nieuwe gevaren", "Spring over de gaten. Pas op voor stuiterende tonnen en de tweede gooier: bekijk eerst hun bewegingen."],
+    ["Sterren en fouten", "Voor 3 sterren verlies je geen hartje en houd je meer dan de helft van de tijdbonus. Veelgemaakte fouten: op de ladder door een ton geraakt worden en van te hoog vallen."]
+  ],
+  demoYazi: ["Doel: naar de top en de kat redden!", "Loop met de ▶-knop.", "Er komt een ton! SPRING eroverheen.", "Houd ▲ ingedrukt onderaan de ladder.", "Je hebt de hamer: sla tonnen kapot!", "Je bent bij de kat! Snel en zonder treffer: 3 sterren."],
+  rAs: "Spring over {n} tonnen", rKir: "Sla {n} tonnen of vlammen kapot met de hamer", rKusur: "Haal {n} schermen zonder geraakt te worden", rZirve: "Haal scherm 100 en red de kat",
+  setAd: ["Tonnencollectie", "Bouwgereedschap", "Vrienden van de top"],
+  oge: ["Eikenhouten ton", "IJzeren ton", "Gouden ton", "Bevroren ton", "Vurige ton", "Roze ton", "Hamer", "Bouwhelm", "Ladder", "Boor", "Kraan", "Troffel", "Kat", "Berenwelp", "Vogel", "Ster", "Wolk", "Berg"],
+  yuva: ["Hoofddeksel", "Bril", "Sjaal"],
+  sus: ["Kroon", "Hoge hoed", "Rode bouwhelm", "Zonnebril", "Veiligheidsbril", "Rode sjaal", "Blauwe sjaal", "Groene sjaal"],
+  refleks: "Reflexen", maskotAd: "Helmpje",
+  kart: [
+    ["Zwaartekracht", "Als je springt ga je omhoog, daarna trekt de zwaartekracht je weer omlaag.", "Een bal die je omhoog gooit valt om dezelfde reden terug.", "Wat trekt je omlaag na een sprong?", ["De zwaartekracht", "De wind", "De muziek"]],
+    ["Rollen", "Ronde dingen rollen vanzelf van een helling, en hoe steiler, hoe sneller.", "Daarom rollen wielen en ballen zo makkelijk bergaf.", "Waarom rolt een ton op een helling?", ["Helling en zwaartekracht", "Omdat hij bruin is", "Door de muziek"]],
+    ["Ladderveiligheid", "Klim rustig en gelijkmatig en houd je stevig vast met handen en voeten.", "Op een echte ladder voorkomen drie steunpunten dat je valt.", "Wat is de veiligste manier om te klimmen?", ["Rustig en stevig vasthouden", "Rennend", "Op één voet"]],
+    ["Beschermingsmiddelen", "Op een bouwplaats beschermen werkers hun hoofd met een helm. De juiste uitrusting voorkomt ongelukken.", "Een helm op de fiets werkt net zo.", "Wat draag je op je hoofd op een bouwplaats?", ["Een bouwhelm", "Een strik", "Een handdoek"]],
+    ["Brandveiligheid", "Blijf bij brand kalm, ga bij het vuur weg en vraag een volwassene of de hulpdiensten om hulp.", "Bel het lokale alarmnummer. Speel nooit met vuur.", "Wat doe je bij brand?", ["Kalm blijven, weggaan, hulp roepen", "Naar het vuur gaan", "Je verstoppen"]],
+    ["Lopende band", "Een band voert alles mee in zijn richting. Loop je mee, dan ga je sneller; ertegenin langzamer.", "Zo reizen koffers op het vliegveld.", "Wat gebeurt er als de band jouw kant op gaat?", ["Je gaat sneller", "Je gaat langzamer", "Niets"]],
+    ["Wrijving", "Op ijs is er weinig wrijving: je voeten grijpen niet en stoppen is lastig.", "Daarom loop je in de winter voorzichtig op bevroren wegen.", "Waarom glij je op ijs?", ["Heel weinig wrijving", "IJs is warm", "De zwaartekracht verdwijnt"]],
+    ["Afstand schatten", "Kijk vóór het springen hoe breed het gat is. Te vroeg of te laat springen laat je vallen.", "Ook voor een beek of plas schatten we eerst de afstand.", "Wat doe je voor je springt?", ["Goed naar de afstand kijken", "Je ogen dichtdoen", "Nooit kijken"]]
+  ]
+};

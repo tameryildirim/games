@@ -1,0 +1,13 @@
+{
+  "name": "Eksik Parça",
+  "short_name": "Eksik Parça",
+  "description": "3×3 desenin eksik parçasını bul. Satır, sütun ve çoklu kural örüntü oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a2a",
+  "theme_color": "#0b1a2a",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

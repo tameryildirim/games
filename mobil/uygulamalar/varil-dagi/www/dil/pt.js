@@ -1,0 +1,46 @@
+"use strict";
+DIL.pt = {
+  ad: "Monte Barril", alt: "Suba ao topo e salve o gato!",
+  oyna: "JOGAR", seviyeler: "TELAS", ayarlar: "AJUSTES", seviye: "Tela {n}", dunyaNo: "Mundo {w}", anaSayfa: "Início",
+  ses: "Som", muzik: "Música", dil: "Idioma", acik: "Ligado", kapali: "Desligado", geri: "Voltar",
+  devam: "Continuar", yenidenBasla: "Recomeçar", menu: "Menu", duraklat: "Pausar",
+  sonraki: "Próxima tela", tekrar: "Tentar de novo", kazandin: "Tela concluída!", kaybettin: "Ai!",
+  skor: "PONTOS", rekor: "RECORDE", bonus: "BÔNUS", toplam: "Total", sure: "Bônus de tempo",
+  zipla: "PULAR", ipucu1: "◀ ▶ andar · PULAR sobre os barris", ipucu2: "Pegue o martelo: quebre barris e chamas!", ipucu3: "As esteiras arrastam você",
+  ipucuMerdiven: "Segure ▲ ao pé de uma escada",
+  kontrol: "Setas / WASD: mover · Espaço: pular · P: pausar",
+  bitti: "Você concluiu as 100 telas. Lenda!", kilitli: "Bloqueado",
+  nasil: "Como jogar", demo: "Ver uma demo", atla: "Pular", tekrarIzle: "Ver de novo", ileri: "Próximo", kapat: "Fechar",
+  izle: "Ver", simdiDegil: "Agora não", ilkBaslik: "Primeira vez?", ilkMetin: "Quer ver uma demo rápida para saber como se joga?",
+  misafirKip: "Tela de um amigo: seu progresso não muda", gunlukKip: "Tela do dia", demoBitti: "Demo encerrada. Sua vez!", hasarsiz: "Sem batidas",
+  dunya: ["Obra", "Andares em chamas", "Fábrica de esteiras", "Os vãos", "Barris saltitantes", "Dois lançadores", "Labirinto de escadas", "Beirais estreitos", "Vigas de gelo", "O topo"],
+  dunyaIpucu: ["Pule os barris, suba as escadas.", "As chamas perseguem você pelas escadas.", "As esteiras arrastam você.", "Pule os vãos dos andares.", "Os barris quicam e alguns são rápidos!", "Um segundo lançador no meio!", "A maioria das escadas está quebrada. Ache a certa.", "Beirais estreitos, muitos vãos, chamas.", "Gelo: sem freio!", "Tudo junto. O topo espera por você!"],
+  yardim: [
+    ["Objetivo", "Suba ao topo e salve o gato! O urso lá em cima rola barris em você sem parar."],
+    ["Controles", "Toque: ◀ ▶ andar, ▲ ▼ subir, PULAR pula. Teclado: setas ou WASD, Espaço pula, P pausa."],
+    ["Pule os barris", "Quando um barril chegar perto, PULE bem por cima. Cada barril superado vale 100 pontos. Cedo ou tarde demais e ele acerta você."],
+    ["Escadas", "Segure ▲ ao pé de uma escada para subir. Algumas estão quebradas e não dá para subir: ache a certa."],
+    ["O martelo", "Com o martelo você quebra barris e chamas por 8 segundos (300 pontos). Com ele não dá para subir escadas."],
+    ["Chamas", "As chamas passeiam pelos andares e perseguem você nas escadas. Pule por cima ou quebre com o martelo."],
+    ["Pisos", "Uma esteira arrasta você na direção dela. O gelo escorrega: parar e virar leva tempo."],
+    ["Novos perigos", "Pule os vãos. Cuidado com os barris saltitantes e o segundo lançador: observe antes os movimentos deles."],
+    ["Estrelas e erros", "Para 3 estrelas, não perca nenhum coração e guarde mais da metade do bônus de tempo. Erros comuns: ser pego por um barril na escada e cair de muito alto."]
+  ],
+  demoYazi: ["Objetivo: chegar ao topo e salvar o gato!", "Ande com o botão ▶.", "Vem um barril! PULE por cima.", "Segure ▲ ao pé da escada.", "Pegou o martelo: quebre os barris!", "Você chegou ao gato! Rápido e sem batidas: 3 estrelas."],
+  rAs: "Pule {n} barris", rKir: "Quebre {n} barris ou chamas com o martelo", rKusur: "Conclua {n} telas sem ser atingido", rZirve: "Conclua a tela 100 e salve o gato",
+  setAd: ["Coleção de barris", "Ferramentas de obra", "Amigos do topo"],
+  oge: ["Barril de carvalho", "Barril de ferro", "Barril de ouro", "Barril gelado", "Barril em chamas", "Barril rosa", "Martelo", "Capacete", "Escada", "Furadeira", "Guindaste", "Colher de pedreiro", "Gato", "Ursinho", "Passarinho", "Estrela", "Nuvem", "Montanha"],
+  yuva: ["Chapéu", "Óculos", "Cachecol"],
+  sus: ["Coroa", "Cartola", "Capacete vermelho", "Óculos de sol", "Óculos de proteção", "Cachecol vermelho", "Cachecol azul", "Cachecol verde"],
+  refleks: "Reflexos", maskotAd: "Capacete",
+  kart: [
+    ["Gravidade", "Ao pular você sobe, e depois a gravidade puxa você de volta para baixo.", "Uma bola jogada para cima cai de volta pelo mesmo motivo.", "O que puxa você para baixo depois do pulo?", ["A gravidade", "O vento", "A música"]],
+    ["Rolar", "Coisas redondas rolam sozinhas numa ladeira, e quanto mais íngreme, mais rápido.", "Por isso rodas e bolas descem a ladeira com facilidade.", "Por que um barril rola numa ladeira?", ["A ladeira e a gravidade", "Porque é marrom", "Por causa da música"]],
+    ["Segurança na escada", "Suba devagar e com calma, segurando firme com mãos e pés.", "Em uma escada de verdade, três pontos de apoio evitam quedas.", "Qual é o jeito mais seguro de subir?", ["Devagar e bem firme", "Correndo", "Num pé só"]],
+    ["Equipamento de proteção", "Em obras, protege-se a cabeça com capacete. O equipamento certo evita acidentes.", "Na bicicleta, o capacete funciona do mesmo jeito.", "O que se usa na cabeça numa obra?", ["Capacete", "Um laço", "Uma toalha"]],
+    ["Segurança contra incêndio", "Num incêndio, mantenha a calma, afaste-se e peça ajuda a um adulto ou à emergência.", "Ligue para o número de emergência local. Nunca brinque com fogo.", "O que fazer se houver um incêndio?", ["Calma, afastar-se, pedir ajuda", "Chegar perto do fogo", "Se esconder"]],
+    ["Esteira", "Uma esteira leva o que está nela na sua direção. Se você anda a favor, acelera; contra, desacelera.", "As malas viajam assim no aeroporto.", "O que acontece se a esteira vai na sua direção?", ["Você vai mais rápido", "Você desacelera", "Nada"]],
+    ["Atrito", "No gelo há muito pouco atrito: os pés não agarram e é difícil parar.", "Por isso se anda devagar em ruas geladas no inverno.", "Por que se escorrega no gelo?", ["Muito pouco atrito", "O gelo é quente", "A gravidade some"]],
+    ["Calcular distâncias", "Antes de pular, veja a largura do vão. Pular cedo ou tarde demais faz você cair.", "Também calculamos a distância antes de atravessar um riacho ou uma poça.", "O que fazer antes de pular?", ["Olhar bem a distância", "Fechar os olhos", "Nunca olhar"]]
+  ]
+};

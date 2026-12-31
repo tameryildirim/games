@@ -1,0 +1,13 @@
+{
+  "name": "Terazi Telaşı",
+  "short_name": "Terazi Telaşı",
+  "description": "Düşen yükleri sol ya da sağ kefeye gönder, teraziyi devirme, tam denge zinciri kur.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17120a",
+  "theme_color": "#17120a",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,8 @@
+@model int
+@{ ViewData["Baslik"] = "Sayfa bulunamadı"; }
+<div class="kap hata-sayfa"><div>
+  <b>@(Model == 404 ? "404" : "Hata")</b>
+  <h1>@(Model == 404 ? "Bu sayfayı bulamadık" : "Bir şeyler ters gitti")</h1>
+  <p class="giris" style="margin-inline:auto">@(Model == 404 ? "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir." : "Lütfen biraz sonra tekrar deneyin.")</p>
+  <a class="btn ana" href="/">Ana sayfaya dön</a>
+</div></div>

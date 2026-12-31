@@ -1,0 +1,13 @@
+{
+  "name": "Kule Kum",
+  "short_name": "Kule Kum",
+  "description": "Blokları üst üste diz, puanı bankala ya da devir. Pixel kule oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1410",
+  "theme_color": "#1b1410",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

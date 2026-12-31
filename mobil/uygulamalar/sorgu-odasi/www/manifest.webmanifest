@@ -1,0 +1,13 @@
+{
+  "name": "Sorgu Odası",
+  "short_name": "Sorgu Odası",
+  "description": "Şüphelileri sorgula, yalancıyı bul, suçluyu yakala. Pixel noir mantık oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

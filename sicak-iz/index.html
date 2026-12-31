@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#083344">
+<meta name="description" content="Sıcak İz — ağda saklı hazineyi bul. Dokunduğun her düğüm hazineye kaç adım uzakta olduğunu söyler. Günün izi, 120 bölüm, serbest iz.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Sıcak İz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">SICAK İZ</div>
+    <div id="ust-ek" dir="ltr"></div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" dir="ltr" aria-live="off"></section>
+  <main id="alan">
+    <div id="oyun-kap" class="gizli">
+      <div id="gun-serit" class="gizli" role="status"></div>
+      <div id="geri-bildirim" role="status" aria-live="polite"></div>
+      <div id="tahta-kap"><div id="tahta" dir="ltr" role="group"></div></div>
+      <div id="araclar" dir="ltr">
+        <button id="b-ipucu" type="button" class="arac"><span class="ik">💡</span><span class="ad" id="b-ipucu-ad">İpucu</span><i id="b-ipucu-n"></i></button>
+        <button id="b-isaret" type="button" class="arac gizli" aria-pressed="false"><span class="ik">✕</span><span class="ad" id="b-isaret-ad">İşaret</span></button>
+        <button id="b-onay" type="button" class="arac onay gizli"><span class="ik">✓</span><span class="ad" id="b-onay-ad">Onayla</span></button>
+      </div>
+      <div id="gun-alt" class="gizli"></div>
+    </div>
+    <div id="ipucu" class="gizli" role="status"></div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="demo.js"></script>
+<script src="ogretici.js"></script>
+<script>SIIC.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>

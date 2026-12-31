@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Varil Dağı testleri</title></head>
+<body><pre id="s">çalışıyor…</pre>
+<iframe id="o" src="../index.html" style="width:420px;height:800px;border:0"></iframe>
+<script>
+document.getElementById("o").addEventListener("load", () => {
+  const w = document.getElementById("o").contentWindow, s = document.createElement("script");
+  const q = document.createElement("script"); q.src = "testler.js";
+  // test dosyası oyunun penceresinde çalışsın
+  fetch("testler.js").then(r => r.text()).then(t => { w.eval(t); document.getElementById("s").textContent = JSON.stringify(w.__SONUC, null, 1); window.__SONUC = w.__SONUC; });
+});
+</script></body></html>

@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.simitsarayi",
+    "appName":  "Simit Sarayı",
+    "webDir":  "www",
+    "backgroundColor":  "#2a1810",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#2a1810"
+            }
+}

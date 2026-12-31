@@ -1,0 +1,13 @@
+{
+  "name": "Zincir Reaksiyon",
+  "short_name": "Zincir Reaksiyon",
+  "description": "Tek kıvılcımla bütün patlayıcıları zincirleme patlat. Neden-sonuç bulmaca oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140f1c",
+  "theme_color": "#140f1c",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

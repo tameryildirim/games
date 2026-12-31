@@ -1,0 +1,17 @@
+﻿{
+    "appId":  "com.bygatech.hangitorba",
+    "appName":  "Hangi Torba",
+    "webDir":  "www",
+    "backgroundColor":  "#be185d",
+    "server":  {
+                   "androidScheme":  "https",
+                   "iosScheme":  "capacitor"
+               },
+    "android":  {
+                    "allowMixedContent":  false
+                },
+    "ios":  {
+                "contentInset":  "never",
+                "backgroundColor":  "#be185d"
+            }
+}

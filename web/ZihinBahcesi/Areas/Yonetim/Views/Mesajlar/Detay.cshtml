@@ -1,0 +1,12 @@
+@model Mesaj
+@{ ViewData["Baslik"] = "Mesaj"; }
+<p><a href="/yonetim/mesajlar">← Mesajlara dön</a></p>
+<section class="kart-y">
+<dl class="ozet"><dt>Gönderen</dt><dd>@Model.Ad</dd><dt>E-posta</dt><dd><a href="mailto:@Model.Eposta">@Model.Eposta</a></dd><dt>Rol</dt><dd>@Model.Rol</dd><dt>Tarih</dt><dd>@Model.Tarih.Tarihle()</dd><dt>IP</dt><dd>@Model.Ip</dd>
+@if (Model.ZiyaretciId != null) { <dt>Ziyaretçi</dt><dd><a href="/yonetim/ziyaretciler/@Model.ZiyaretciId">#@Model.ZiyaretciId</a></dd> }</dl>
+<div class="mesaj-metin">@Model.Metin</div>
+<div class="islem">
+  <a class="dugme" href="mailto:@Model.Eposta?subject=@Uri.EscapeDataString("Zihin Bahçesi iletişim")">Yanıtla</a>
+  <form method="post" action="/yonetim/mesajlar/@Model.Id/okunmadi">@Html.AntiForgeryToken()<button class="dugme ikincil" type="submit">Okunmadı yap</button></form>
+  <form method="post" action="/yonetim/mesajlar/@Model.Id/sil" data-onay="Mesaj silinecek. Emin misiniz?">@Html.AntiForgeryToken()<button class="dugme tehlike" type="submit">Sil</button></form>
+</div></section>

@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1a2a">
+<meta name="description" content="Eksik Parça — 3×3 desenin bir karesi boş. Satırlara ve sütunlara bak, kuralı çöz, doğru parçayı seç. Örüntü ve çoklu kural oyunu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Eksik Parça</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.svg">
+<link rel="stylesheet" href="/cekicilik/cekicilik.css">
+<link rel="stylesheet" href="style.css">
+<style>a#b-ana[href="/"]{visibility:hidden;pointer-events:none}a.ck-ana{display:none!important}</style></head>
+<body>
+<div id="sahne">
+  <header id="ust">
+    <a id="b-ana" href="/" aria-label="Ana sayfa" title="Ana sayfa"><span class="ik">🏠</span><span id="b-ana-ad">Ana sayfa</span></a>
+    <div id="ust-baslik">EKSİK PARÇA</div>
+    <button id="b-dur" type="button" aria-label="Duraklat" title="Duraklat">⏸</button>
+  </header>
+  <section id="hud" aria-live="off">
+    <div class="hb"><small id="l-puan">PUAN</small><b id="v-puan">0</b></div>
+    <div class="hb"><small id="l-desen">DESEN</small><b id="v-desen">1/5</b></div>
+    <div class="hb"><small id="l-zincir">ZİNCİR</small><b id="v-zincir">0</b></div>
+    <div class="hb can"><small id="l-can">CAN</small><b id="v-can">♥♥♥</b></div>
+  </section>
+  <div id="zincir" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-label="Zincir"><div id="zincir-ic"></div><span id="zincir-x"></span></div>
+  <main id="alan">
+    <div id="oyun-kap" class="gizli">
+      <div id="tahta" dir="ltr" role="group"></div>
+      <div id="geri-bildirim" role="status" aria-live="polite"></div>
+      <div id="secenekler" dir="ltr" role="group"></div>
+      <div id="araclar" dir="ltr">
+        <button id="b-ipucu" type="button" class="arac"><span class="ik">💡</span><span id="b-ipucu-ad">İpucu</span><i id="b-ipucu-n"></i></button>
+        <button id="b-onay" type="button" class="arac onay gizli"><span class="ik">✓</span><span id="b-onay-ad">Onayla</span></button>
+      </div>
+      <div id="geri" class="gizli"></div>
+    </div>
+    <div id="ipucu" class="gizli" role="status"></div>
+    <div id="katman"></div>
+  </main>
+</div>
+<script src="mantik.js"></script>
+<script src="ciz.js"></script>
+<script src="dil.js"></script>
+<script src="dil/tr.js"></script>
+<script src="dil/en.js"></script>
+<script src="dil/de.js"></script>
+<script src="dil/fr.js"></script>
+<script src="dil/it.js"></script>
+<script src="dil/es.js"></script>
+<script src="dil/pt.js"></script>
+<script src="dil/nl.js"></script>
+<script src="dil/pl.js"></script>
+<script src="dil/ru.js"></script>
+<script src="dil/zh.js"></script>
+<script src="dil/ja.js"></script>
+<script src="dil/ko.js"></script>
+<script src="dil/ar.js"></script>
+<script src="dil/hi.js"></script>
+<script src="dil/id.js"></script>
+<script src="/cekicilik/cekicilik.js"></script>
+<script src="game.js"></script>
+<script src="cekim.js"></script>
+<script src="demo.js"></script>
+<script src="ogretici.js"></script>
+<script>EPIC.boot();</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script src="/ortak/seri.js" defer></script>
+</body>
+</html>
+

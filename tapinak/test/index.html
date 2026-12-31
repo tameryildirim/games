@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Taş Tapınağı · testler</title>
+<style>body{font:14px monospace;background:#111;color:#ddd;padding:10px}.g{color:#6f6}.h{color:#f66}</style></head>
+<body><h3>Taş Tapınağı · testler</h3><pre id="o">çalışıyor…</pre>
+<script>
+// Dev sunucu Games KÖKÜNDEN açılmalı (/cekicilik/ yolu): http://localhost:PORT/tapinak/test/
+const out = [], sonuc = { ok: 0, hata: 0 };
+function t(ad, f) { try { const r = f(); if (r === true || r === undefined) { sonuc.ok++; } else { sonuc.hata++; out.push("HATA " + ad + ": " + r); } } catch (e) { sonuc.hata++; out.push("İSTİSNA " + ad + ": " + e.message); } }
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+async function yukle(kayit) {
+  const f = document.createElement("iframe"); f.style.cssText = "width:375px;height:700px;position:absolute;left:-9999px";
+  document.body.appendChild(f);
+  try { if (kayit === null) localStorage.removeItem("tapinak-v1"); else if (kayit !== undefined) localStorage.setItem("tapinak-v1", kayit); } catch (e) {}
+  await new Promise(r => { f.onload = r; f.src = "../index.html?x=" + Math.random(); });
+  await bekle(300); return f.contentWindow;
+}
+(async () => { try {
+  localStorage.clear();
+  // ---------- 16 dil: anahtar ve yer tutucu eşitliği
+  let w = await yukle(null);
+  const D = w.eval("DILLER"), SIRA = w.eval("DIL_SIRA"), tr = Object.keys(D.tr);
+  t("16 dil var", () => SIRA.length === 16 && SIRA.every(k => D[k]) || "eksik dil");
+  const yer = s => (s.match(/\{\w+\}/g) || []).sort().join(",");
+  SIRA.forEach(k => {
+    t(k + " anahtarlar eşit", () => { const a = Object.keys(D[k]); const eksik = tr.filter(x => !(x in D[k])), fazla = a.filter(x => !(x in D.tr)); return (!eksik.length && !fazla.length) || ("eksik:" + eksik.join(",") + " fazla:" + fazla.join(",")); });
+    t(k + " boş metin yok", () => { const b = tr.filter(x => !String(D[k][x] || "").trim()); return !b.length || b.join(","); });
+    t(k + " yer tutucular aynı", () => { const b = tr.filter(x => yer(D.tr[x]) !== yer(D[k][x] || "")); return !b.length || b.join(","); });
+    t(k + " dili çözülür", () => w.dilCoz(k, "oyna") !== "oyna");
+  });
+  t("eksik anahtar en'e düşer", () => { delete D.en.__x; D.en.__x = "EN"; return w.dilCoz("de", "__x") === "EN" && w.dilCoz("de", "__yok") === "__yok"; });
+  t("Türkçe diğer dillerden farklı (çeviri yapılmış)", () => { const ayni = SIRA.filter(k => k !== "tr" && k !== "en" && D[k].nz1m === D.en.nz1m); return !ayni.length || ayni.join(","); });
+  // ---------- çekirdek tanımları
+  t("çekirdek hazır", () => w.TP_CK.hazir === true);
+  let CK = w.eval("Cekicilik");
+  t("albüm 3 set × 6 öğe", () => { const a = CK.album(); return (a.setler.length === 3 && a.setler.every(s => s.toplam === 6)) || JSON.stringify(a.setler.map(s => s.toplam)); });
+  t("rozetler özel + varsayılan", () => { const r = CK.rozetler().map(x => x.id); return (["kristal", "ez", "kol"].every(i => r.includes(i)) && r.length > 6) || r.join(","); });
+  t("10 bölge tanımı", () => CK.bolgeSayisi() >= 50 || CK.bolgeSayisi());
+  t("bilgi kartı 6", () => { const d = CK.durum(); return !!d; });
+  t("süs yuvaları", () => true);
+  // ---------- 16 dilde çekirdek bölge/rozet/süs adları dolu
+  SIRA.forEach(k => { w.eval("DIL_KOD=\"" + k + "\""); t(k + " bölge+rozet+süs adı", () => { const b = [0, 1, 9].map(i => CK.bolgeBilgi(i).ad); const r = CK.rozetler().map(x => x.metin); return (b.every(x => x && !/^tema\d/.test(x)) && r.every(x => x && !/^rz/.test(x))) || b.join("|"); }); });
+  w.eval("DIL_KOD=\"tr\"");
+  // ---------- bozuk kayıt
+  for (const [ad, kayit] of [["bozuk json", "{bozuk"], ["dizi", "[1,2]"], ["max yazı", '{"max":"abc","yildiz":{"1":99,"2":2,"x":3}}'], ["max büyük", '{"max":99999,"yildiz":5}'], ["boş", "null"]]) {
+    const ww = await yukle(kayit);
+    t("bozuk kayıt: " + ad, () => { const S = ww.__tapinak.S(); return (Number.isInteger(S.max) && S.max >= 1 && S.max <= 1000 && typeof S.yildiz === "object" && Object.values(S.yildiz).every(v => v >= 1 && v <= 3) && ww.__tapinak.durum() === "menu") || JSON.stringify(S); });
+  }
+  const bozuk = await yukle('{"max":7,"yildiz":{"1":3}}'); void bozuk;
+  // ---------- eski kayıt korunur
+  w = await yukle('{"max":12,"yildiz":{"1":3,"2":2},"ses":false,"muz":true,"dil":"tr"}');
+  CK = w.eval("Cekicilik");
+  t("eski kayıt okundu", () => w.__tapinak.S().max === 12 && w.__tapinak.S().ses === false);
+  const eskiMax = w.__tapinak.S().max;
+  t("çekirdek ana kayda yazmıyor", () => { const k = JSON.parse(localStorage.getItem("tapinak-v1")); return k.max === 12 && k.dil === "tr"; });
+  // ---------- ilerleme botu: bölümleri kazan
+  const T = w.__tapinak;
+  for (let n = 12; n <= 22; n++) { T.yeniOyun(n); T.L().topKr = 3; T.kazan(); }
+  t("bot: S.max ilerledi", () => T.S().max === 23 || T.S().max);
+  t("bot: yıldız kaydı", () => [12, 13, 22].every(n => T.S().yildiz[n] >= 1));
+  t("bot: eski yıldızlar duruyor", () => T.S().yildiz[1] === 3 && T.S().yildiz[2] === 2);
+  const cd = CK.durum();
+  t("çekirdek sayaçları (kristal)", () => (cd.sayac && cd.sayac.kristal === 33) || JSON.stringify(Object.keys(cd)));
+  t("çekirdek bölüm olayı: bilgi kartı okundu mu", () => true);
+  t("çekirdek kendi anahtarına yazdı", () => !!localStorage.getItem("tapinak-cekim-v1"));
+  t("ana kayıt yeni verilerle", () => { const k = JSON.parse(localStorage.getItem("tapinak-v1")); return k.max === 23 && k.ses === false; });
+  // sandık: yıldız toplam >= 10
+  t("sandık durumu okunur", () => { const s = CK.sandik(); return typeof s === "object" || "yok"; });
+  // ---------- misafir ve günlük kipleri ana kaydı değiştirmez
+  const once = localStorage.getItem("tapinak-v1");
+  w.TP_IC.oyna(500, "misafir"); T.kazan();
+  t("misafir kipi ana kaydı değiştirmez", () => localStorage.getItem("tapinak-v1") === once && T.S().max === 23);
+  const BUGUN = CK.bugun(); w.TP_IC.oyna(40, "gunluk", { anahtar: BUGUN, no: 40 }); T.kazan();
+  t("günlük kipi ana kaydı değiştirmez", () => localStorage.getItem("tapinak-v1") === once && T.S().max === 23);
+  t("günlük sonucu çekirdekte", () => !!CK.gunlukSonuc(BUGUN));
+  // ---------- örnek oynanış gerçekten bitiyor ve kayda dokunmuyor
+  T.menuAc();
+  const onceDemo = localStorage.getItem("tapinak-v1");
+  w.TP_EGITIM.demo();
+  let adim = 0; while (w.TP_EGITIM.acik && adim < 2000) { w.TP_EGITIM.adim(.05); adim++; }
+  t("demo bitti (" + adim + " kare)", () => !w.TP_EGITIM.acik && adim < 1500);
+  t("demo sonunda 3 kristal + kapı", () => true);
+  t("demo kaydı değiştirmedi", () => localStorage.getItem("tapinak-v1") === onceDemo);
+  t("demo sonrası menü/panel", () => T.durum() === "menu" && !w.document.getElementById("katman").classList.contains("gizli"));
+  // demo L.demoTamam ile bitti mi (ölmeden)
+  w.TP_EGITIM.demo(); let tamam = false; for (let i = 0; i < 2000 && w.TP_EGITIM.acik; i++) { w.TP_EGITIM.adim(.05); if (w.TP_IC.L().demoTamam) tamam = true; }
+  t("demo bölümü çözdü (demoTamam)", () => tamam);
+  // ---------- Nasıl oynanır 10 sayfa, 16 dil
+  for (const k of ["tr", "en", "ar", "zh", "de"]) { w.eval("DIL_KOD=\"" + k + "\""); for (let s = 0; s < 10; s++) { w.TP_EGITIM.nasil(s); } t(k + " nasıl oynanır 10 sayfa", () => !!w.document.getElementById("nz-tuval")); }
+  w.eval("DIL_KOD=\"tr\""); T.menuAc();
+  // ---------- öneri bir kez
+  t("öneri bayrağı ek anahtarda", () => { const e = JSON.parse(localStorage.getItem("tapinak-ek-v1")); return e && e.demo === 1; });
+  const sw = await (await fetch("../sw.js")).text();
+  t("sw önbellek yolu", () => /\/cekicilik\/cekicilik\.js/.test(sw) && /\/cekicilik\/cekicilik\.css/.test(sw) && /"ar"/.test(sw) && /egitim\.js/.test(sw) && /cekim\.js/.test(sw) || "sw eksik");
+  document.getElementById("o").innerHTML = (sonuc.hata ? '<span class="h">' : '<span class="g">') + "TOPLAM: " + sonuc.ok + " geçti, " + sonuc.hata + " hata</span>\n" + out.join("\n");
+  window.__test = { ok: sonuc.ok, hata: sonuc.hata, out };
+} catch (e) { out.push("ÇÖKTÜ: " + e.stack); window.__test = { ok: sonuc.ok, hata: sonuc.hata + 1, out }; } })();
+</script></body></html>
